@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { BookCallButton } from "@/components/booking/book-call-button";
 import { RingIcon } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { HOME_HERO } from "@/content/home";
@@ -124,9 +125,9 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
         </h1>
         <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-white sm:text-xl">{copy.sub}</p>
         <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href={copy.primaryCta.href} variant="primaryOnDark">
+          <BookCallButton source="hero" variant="primaryOnDark">
             {copy.primaryCta.label}
-          </ButtonLink>
+          </BookCallButton>
           <ButtonLink href={copy.secondaryCta.href} variant="secondaryOnDark">
             {copy.secondaryCta.label}
           </ButtonLink>

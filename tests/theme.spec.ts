@@ -11,7 +11,7 @@ test.describe("theme switch", () => {
     await page.goto("/lab/styleguide");
     const html = page.locator("html");
 
-    await page.getByTitle("Light", { exact: true }).click();
+    await page.getByRole("main").getByTitle("Light", { exact: true }).click();
     await expect(html).toHaveAttribute("data-theme-pref", "light");
     await expect(html).toHaveAttribute("data-family", "light");
     await expect(html).toHaveAttribute("data-hero-set", "day");
@@ -21,12 +21,12 @@ test.describe("theme switch", () => {
     await expect(html).toHaveAttribute("data-theme-pref", "light");
     expect(await bodyBg(page)).toBe(WHITE);
 
-    await page.getByTitle("Dark", { exact: true }).click();
+    await page.getByRole("main").getByTitle("Dark", { exact: true }).click();
     await expect(html).toHaveAttribute("data-family", "dark");
     await expect(html).toHaveAttribute("data-hero-set", "night");
     expect(await bodyBg(page)).toBe(NAVY);
 
-    await page.getByTitle("Auto (Lagos time)", { exact: true }).click();
+    await page.getByRole("main").getByTitle("Auto (Lagos time)", { exact: true }).click();
     await expect(html).toHaveAttribute("data-theme-pref", "auto");
     expect(await page.evaluate(() => localStorage.getItem("bo:theme"))).toBeNull();
   });

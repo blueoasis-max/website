@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site/site-header";
 import { HERO_IMAGE_SETS } from "@/content/hero-images";
 import { HeroLab } from "./hero-lab";
 
@@ -10,11 +9,8 @@ export const metadata: Metadata = {
 
 export default function HeroLabPage() {
   return (
-    <>
-      <SiteHeader tone="onDark" />
-      <main id="main">
-        <HeroLab images={HERO_IMAGE_SETS} />
-      </main>
-    </>
+    <main id="main">
+      <HeroLab images={HERO_IMAGE_SETS} />
+    </main>
   );
 }

@@ -30,9 +30,12 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Where | Placeholder | Waiting for |
 | --- | --- | --- |
 | Hero Ask Oasis bar | Disabled, labelled "Coming soon" | AI provider and hosting for Ask Oasis |
-| `/contact` | "Page in progress" + public email | Booking tool, form delivery (email service / CRM) |
-| `/pricing` | "Page in progress" + public email | Pricing page build (prices already approved as tentative) |
-| Header | Logo, pause toggle, booking button only | Full navigation, mobile menu, theme switch (site-shell phase) |
+| Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | Booking tool choice → set `NEXT_PUBLIC_BOOKING_URL` |
+| Footer status line | Shows the current Lagos time only | Confirmed working hours (`STATUS.workingHours`) and Ask Oasis live (`STATUS.askOasisLive`) in `src/content/site.ts` |
+| Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
+| `/about`, `/services`, `/pricing`, `/insights`, `/contact` | "Page in progress" pages with a booking button | Built in later phases |
+| `/privacy`, `/terms` | "Awaiting approved text", not indexed | Approved legal text |
+| Analytics | `track()` does nothing | Provider choice + consent banner |
 
 ## Open items from the build document (section 12)
 

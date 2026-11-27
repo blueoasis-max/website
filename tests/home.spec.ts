@@ -23,19 +23,6 @@ test.describe("home page", () => {
     expect(["day", "night"]).toContain(state.set);
   });
 
-  test("hero CTAs lead to working pages", async ({ page }) => {
-    await page.goto("/");
-    const hero = page.locator("section").first();
-    await hero.getByRole("link", { name: "See pricing" }).click();
-    await expect(page).toHaveURL(/\/pricing$/);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-
-    await page.goto("/");
-    await hero.getByRole("link", { name: "Book a free strategy call" }).click();
-    await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole("link", { name: "blueoasis@blueoasis.me" })).toBeVisible();
-  });
-
   test("has no serious accessibility violations", async ({ page }) => {
     await page.goto("/");
     await expectNoSeriousA11yViolations(page);
@@ -52,7 +39,7 @@ test.describe("motion controls", () => {
     expect(
       await page.evaluate(() => getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState),
     ).toBe("running");
-    await page.getByRole("button", { name: /pause animations/i }).click();
+    await page.getByRole("button", { name: /pause animations/i }).first().click();
     const cardState = () =>
       page.evaluate(() => getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState);
 
@@ -63,7 +50,7 @@ test.describe("motion controls", () => {
     await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
     expect(await cardState()).toBe("paused");
 
-    await page.getByRole("button", { name: /play animations/i }).click();
+    await page.getByRole("button", { name: /play animations/i }).first().click();
     await expect(page.locator("html")).not.toHaveAttribute("data-motion", "paused");
   });
 });

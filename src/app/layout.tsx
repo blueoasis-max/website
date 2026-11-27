@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { BookingProvider } from "@/components/booking/booking-provider";
+import { MobileBookBar } from "@/components/site/mobile-book-bar";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 import { ThemeController } from "@/components/theme/theme-controller";
 import { motionPreferenceScript } from "@/lib/motion-script";
 import { themeScript } from "@/lib/theme";
@@ -44,7 +48,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ThemeController />
-        {children}
+        <BookingProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <MobileBookBar />
+        </BookingProvider>
       </body>
     </html>
   );
