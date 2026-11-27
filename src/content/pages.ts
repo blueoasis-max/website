@@ -1,6 +1,32 @@
 // Page-level copy (Blue_Oasis_Website_Build.md, section 7). Messages are the
 // approved page messages; supporting lines restate facts from the document.
 
+export const SERVICES_PAGE = {
+  metaDescription:
+    "AI follow-up that replies to every enquiry instantly, and growth retainers that run your strategy, content, ads and funnels as one system.",
+  eyebrow: "Services",
+  title: "Strategy, content, ads and systems — working as one.",
+  intro:
+    "Two offers, one aim: turn attention into paying customers. Start with AI follow-up so no enquiry is missed, or bring us in to run your growth as a monthly partner.",
+  jumpLinks: [
+    { href: "#ai-follow-up", label: "AI follow-up" },
+    { href: "#growth-retainers", label: "Growth retainers" },
+    { href: "#add-ons", label: "Add-ons" },
+    { href: "#onboarding", label: "How onboarding works" },
+  ],
+  channelsHeading: "Channels",
+  packagesHeading: "AI follow-up packages",
+  packagesNote: "Start with the one-time setup, then keep it running on a monthly plan.",
+  switcherHint: "Choose an area to see what's included at each level.",
+  tiersHeading: "Growth retainer levels",
+  addOnsHeading: "Add-ons",
+  addOnsIntro: "One-off projects, priced on request.",
+  onboardingHeading: "How onboarding works",
+  growthCheck:
+    "Not sure which fits? Our 60-second Growth check is coming soon — for now, book a free strategy call and we'll recommend one.",
+  comparePricing: "Compare every detail on the pricing page",
+} as const;
+
 export const PRICING_PAGE = {
   metaDescription:
     "AI follow-up and growth retainer packages from Blue Oasis, in naira or US dollars. Every package starts with a free strategy call.",

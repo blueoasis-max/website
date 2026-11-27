@@ -1,19 +1,165 @@
 import type { Metadata } from "next";
-import { PageInProgress } from "@/components/site/page-in-progress";
+import { CalculatorSection } from "@/components/calculator/calculator-section";
+import { FinalCta } from "@/components/home/proof-and-cta";
+import { AI_SUMMARY, PackageSummary, RETAINER_SUMMARY } from "@/components/services/package-summary";
+import { ServicesSwitcher } from "@/components/services/services-switcher";
+import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
+import { TextLink } from "@/components/ui/text-link";
+import { WatchItWork } from "@/components/watch-it-work/watch-it-work";
+import { AI_FOLLOW_UP, GROWTH_RETAINERS, ONBOARDING_STEPS } from "@/content/offers";
+import { SERVICES_PAGE as copy } from "@/content/pages";
+import { PRICING } from "@/content/pricing";
 
 export const metadata: Metadata = {
   title: "Services",
-  robots: { index: false, follow: true },
+  description: copy.metaDescription,
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
   return (
-    <PageInProgress title="Strategy, content, ads and systems — working as one.">
-      <p>
-        We offer AI follow-up that replies to every enquiry instantly, and growth retainers that run your strategy,
-        content, ads and funnels as one system.
-      </p>
-      <p>The full Services page is being built.</p>
-    </PageInProgress>
+    <main id="main">
+      <section aria-labelledby="services-title" className="bg-bg pt-16 pb-12 sm:pt-24">
+        <Container>
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
+          <h1
+            id="services-title"
+            className="mt-4 max-w-[22ch] text-balance font-heading text-[2rem] leading-[1.1] font-bold text-heading sm:text-5xl lg:text-[3.5rem]"
+          >
+            {copy.title}
+          </h1>
+          <Lead className="mt-6 max-w-2xl">{copy.intro}</Lead>
+          <nav aria-label="On this page" className="mt-8 border-t border-line pt-6">
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {copy.jumpLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Container>
+      </section>
+
+      {/* AI follow-up */}
+      <Section tone="alt" id="ai-follow-up" labelledBy="ai-title" className="scroll-mt-20">
+        <Eyebrow>{AI_FOLLOW_UP.name}</Eyebrow>
+        <Heading id="ai-title" className="mt-4">
+          {AI_FOLLOW_UP.headline}
+        </Heading>
+        <Lead className="mt-5 max-w-2xl">{AI_FOLLOW_UP.summary}</Lead>
+
+        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          {AI_FOLLOW_UP.howItWorks.map((s, i) => (
+            <li key={s.step} className="border-t-2 border-btn pt-5">
+              <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>
+              <p className="mt-2 text-lg leading-relaxed">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-12">
+          <Heading as="h3" size="md">
+            {copy.channelsHeading}
+          </Heading>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {Object.values(AI_FOLLOW_UP.channels).map((c) => (
+              <div key={c.market} className="rounded-brand border border-line bg-surface p-6">
+                <h4 className="font-heading text-lg font-semibold text-heading">{c.market}</h4>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {c.list.map((ch) => (
+                    <li key={ch} className="rounded-full border border-line px-3 py-1 text-sm">
+                      {ch}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-muted">{c.fees}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 max-w-2xl text-muted">{AI_FOLLOW_UP.firstFit}</p>
+        </div>
+      </Section>
+
+      <WatchItWork id="services-watch-it-work" />
+
+      <Section tone="alt" labelledBy="ai-packages-title">
+        <Heading id="ai-packages-title" size="md">
+          {copy.packagesHeading}
+        </Heading>
+        <p className="mt-3 text-lg">{copy.packagesNote}</p>
+        <div className="mt-8">
+          <PackageSummary items={AI_SUMMARY} source="services-ai-package" />
+        </div>
+        <p className="mt-6">
+          <TextLink href="/pricing#ai-follow-up">{copy.comparePricing}</TextLink>
+          <span className="ml-3 text-sm text-muted">{PRICING.disclaimer}</span>
+        </p>
+      </Section>
+
+      <CalculatorSection source="services-calculator" tone="base" />
+
+      {/* Growth retainers */}
+      <Section tone="alt" id="growth-retainers" labelledBy="retainers-title" className="scroll-mt-20">
+        <Eyebrow>{GROWTH_RETAINERS.name}</Eyebrow>
+        <Heading id="retainers-title" className="mt-4">
+          {GROWTH_RETAINERS.headline}
+        </Heading>
+        <Lead className="mt-5 max-w-2xl">{GROWTH_RETAINERS.summary}</Lead>
+        <p className="mt-3 text-muted">{copy.switcherHint}</p>
+        <div className="mt-10">
+          <ServicesSwitcher />
+        </div>
+
+        <div className="mt-16">
+          <Heading as="h3" size="md">
+            {copy.tiersHeading}
+          </Heading>
+          <div className="mt-6">
+            <PackageSummary items={RETAINER_SUMMARY} source="services-retainer" headingLevel={4} />
+          </div>
+          <p className="mt-6">
+            <TextLink href="/pricing#growth-retainers">{copy.comparePricing}</TextLink>
+          </p>
+        </div>
+      </Section>
+
+      <Section id="add-ons" labelledBy="addons-title" className="scroll-mt-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+          <div>
+            <Heading id="addons-title">{copy.addOnsHeading}</Heading>
+            <p className="mt-3 text-lg">{copy.addOnsIntro}</p>
+          </div>
+          <ul className="flex flex-wrap gap-3">
+            {PRICING.addOns.items.map((a) => (
+              <li key={a} className="rounded-brand border border-line bg-surface px-4 py-3">
+                {a}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section tone="alt" id="onboarding" labelledBy="onboarding-title" className="scroll-mt-20">
+        <Heading id="onboarding-title">{copy.onboardingHeading}</Heading>
+        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {ONBOARDING_STEPS.map((s, i) => (
+            <li key={s.title} className="rounded-brand border border-line bg-surface p-5">
+              <span className="grid size-9 place-items-center rounded-full border-2 border-btn font-heading font-bold text-heading">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 font-heading text-lg font-semibold text-heading">{s.title}</h3>
+              <p className="mt-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10 max-w-2xl text-lg">{copy.growthCheck}</p>
+      </Section>
+
+      <FinalCta source="services-final" />
+    </main>
   );
 }

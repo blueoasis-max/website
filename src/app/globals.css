@@ -157,6 +157,39 @@ html[data-theme-animating] *::after {
   }
 }
 
+/* Services switcher illustration: the selected area's lines draw in slowly;
+   others fade out. Instant for reduced motion and paused animations. */
+.bo-ill {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bo-ill[data-active] {
+  opacity: 1;
+}
+
+.bo-ill [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease-water);
+}
+
+.bo-ill[data-active] [pathLength] {
+  stroke-dashoffset: 0;
+}
+
+html[data-motion="paused"] .bo-ill,
+html[data-motion="paused"] .bo-ill [pathLength] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-ill,
+  .bo-ill [pathLength] {
+    transition: none;
+  }
+}
+
 /* Hero image corridor. One photo set at a time, chosen by data-hero-set on
    <html> (Lagos time, set before first paint). Day is the no-JavaScript default. */
 .bo-corridor-set {
