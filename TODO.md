@@ -37,7 +37,11 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | Booking tool choice → set `NEXT_PUBLIC_BOOKING_URL` |
 | Footer status line | Shows the current Lagos time only | Confirmed working hours (`STATUS.workingHours`) and Ask Oasis live (`STATUS.askOasisLive`) in `src/content/site.ts` |
 | Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
-| `/about`, `/services`, `/insights`, `/contact` | "Page in progress" pages with a booking button | Built in later phases |
+| Contact form | Validates and protects against spam; then says plainly that online sending isn't on yet and offers a pre-filled email to blueoasis@blueoasis.me | Email service (and CRM) → implement `deliverEnquiry` in `src/lib/contact-delivery.ts` |
+| Contact page booking panel | "Online booking is coming soon" + email | Booking tool → `NEXT_PUBLIC_BOOKING_URL` shows the calendar inline |
+| `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
+| `/case-studies` | Hidden (not in nav, sitemap or search); empty state | Client-approved case studies (`src/content/case-studies.ts`) |
+| Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
 | Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Ask Oasis live (then they open answers in the assistant) |
 | Hero question chips | Not shown yet | Added with Ask Oasis (Phase 11) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |

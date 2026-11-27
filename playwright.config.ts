@@ -7,8 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  // Headless rendering is CPU-bound (no GPU); more parallel pages starve each other and time out.
-  workers: process.env.CI ? 1 : 2,
+  // Headless rendering is CPU-bound (no GPU); parallel pages starve each other and time out on a busy machine.
+  workers: 1,
   timeout: 60_000,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
