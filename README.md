@@ -24,6 +24,7 @@ npm run dev          # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then TypeScript check |
 | `npm run check:contrast` | WCAG contrast checks for brand colours and the hero over every Lagos-time palette |
+| `npm test` | Playwright end-to-end and axe accessibility tests (builds and serves the site on port 3200). First run: `npx playwright install chromium` |
 
 ## Where things live
 
