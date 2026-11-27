@@ -1,3 +1,4 @@
+import { CalculatorSection } from "@/components/calculator/calculator-section";
 import { HomeHero } from "@/components/hero/home-hero";
 import { OffersSection } from "@/components/home/offers-section";
 import { ProblemSection } from "@/components/home/problem-section";
@@ -12,6 +13,7 @@ export default function Home() {
     <main id="main">
       <HomeHero images={HERO_IMAGE_SETS} variant="combined" />
       <ProblemSection />
+      <CalculatorSection source="home-calculator" />
       <OffersSection />
       <WhySection />
       <ValuesSection />

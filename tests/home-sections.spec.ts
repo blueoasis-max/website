@@ -17,6 +17,7 @@ test.describe("homepage sections", () => {
     const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
     expect(headings).toEqual([
       "Missed enquiries and slow replies cost customers.",
+      "What could missed enquiries be costing you?",
       "Two ways to grow, both measured in leads and revenue.",
       "Growth architects for ambitious businesses.",
       "How we work with you.",
