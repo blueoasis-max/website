@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { HeroImage } from "@/content/hero-images";
 
 /*
@@ -52,14 +52,18 @@ function keyframes(dir: 1 | -1, name: string) {
 }
 
 const RAILS = ["bo-rail-r", "bo-rail-l"] as const;
+
+function subscribeHeroSet(onChange: () => void) {
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-hero-set"] });
+  return () => mo.disconnect();
+}
+
+const readHeroSet = () => document.documentElement.dataset.heroSet ?? "day";
 const CORRIDOR_CSS = keyframes(1, RAILS[0]) + keyframes(-1, RAILS[1]);
 
 type Props = {
-  /**
-   * One image sequence per set. Only the set matching `data-hero-set` on
-   * <html> is displayed (see globals.css); hidden sets are display:none, so
-   * their lazy images are never downloaded.
-   */
+  /** One image sequence per set; only the set matching `data-hero-set` on <html> is rendered. */
   sets: Record<string, HeroImage[]>;
   /** Cards per rail. @default 9 */
   cards?: number;
@@ -78,6 +82,18 @@ type Props = {
  */
 export function ImageCorridor({ sets, cards = 9, speed = 34, source, className = "" }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const activeSet = useSyncExternalStore(subscribeHeroSet, readHeroSet, () => null);
+  const [ready, setReady] = useState(false);
+
+  // Cards mount once the browser is idle after hydration, so the headline, text
+  // and buttons paint and become interactive first. Only the set on show is
+  // rendered (the theme picks it on <html data-hero-set>).
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setReady(true), { timeout: 1500 });
+    return () => cancel(id);
+  }, []);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -89,6 +105,7 @@ export function ImageCorridor({ sets, cards = 9, speed = 34, source, className =
     return () => io.disconnect();
   }, []);
 
+  const shown = ready && activeSet && sets[activeSet] ? { [activeSet]: sets[activeSet] } : {};
   const p = PATH;
   return (
     <div
@@ -101,7 +118,7 @@ export function ImageCorridor({ sets, cards = 9, speed = 34, source, className =
         className="absolute inset-0"
         style={{ perspective: `${p.perspective}cqw`, perspectiveOrigin: "50% var(--axis, 55%)" }}
       >
-        {Object.entries(sets).map(([setName, images]) => (
+        {Object.entries(shown).map(([setName, images]) => (
         <div key={setName} data-set={setName} className="bo-corridor-set absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
           {RAILS.map((rail) =>
             Array.from({ length: cards }, (_, i) => {

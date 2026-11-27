@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { BookingProvider } from "@/components/booking/booking-provider";
+import { RippleTransition } from "@/components/motion/ripple-transition";
 import { CurrencyController } from "@/components/pricing/currency-controller";
 import { currencyScript } from "@/lib/currency";
 import { MobileBookBar } from "@/components/site/mobile-book-bar";
@@ -30,6 +31,14 @@ export const metadata: Metadata = {
   },
   description:
     "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative.",
+  applicationName: "Blue Oasis",
+  openGraph: {
+    type: "website",
+    siteName: "Blue Oasis",
+    locale: "en_GB",
+    url: "https://blueoasis.me",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -56,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
           <MobileBookBar />
+          <RippleTransition />
         </BookingProvider>
       </body>
     </html>

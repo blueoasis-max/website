@@ -23,6 +23,7 @@ export function BookCallButton({ source, packageName, variant = "primary", class
   return (
     <a
       href="/contact"
+      data-no-ripple
       className={buttonClasses(variant, className)}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

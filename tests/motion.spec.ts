@@ -6,8 +6,11 @@ import { expect, test } from "./fixtures";
 test.use({ motion: "on" });
 test.describe.configure({ timeout: 120_000 });
 
-const cardState = (page: import("@playwright/test").Page) =>
-  page.evaluate(() => getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState);
+// Corridor cards mount once the browser is idle after hydration.
+const cardState = async (page: import("@playwright/test").Page) => {
+  await page.locator(".bo-corridor-card").first().waitFor({ state: "attached" });
+  return page.evaluate(() => getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState);
+};
 
 test("pause animations stops motion and survives a reload", async ({ page }) => {
   await page.goto("/");
@@ -45,8 +48,34 @@ test("Watch it work advances step by step as the visitor scrolls", async ({ page
   await expect(section).toContainText("Illustrative example with a fictional business.");
 });
 
+test("a blue ripple covers the page on navigation, then clears", async ({ page }) => {
+  await page.goto("/about");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Pricing" }).click();
+  await expect(page.locator(".bo-ripple")).toBeAttached();
+  await expect(page).toHaveURL(/\/pricing$/);
+  await expect(page.locator(".bo-ripple")).toHaveCount(0, { timeout: 6000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Start where you are. Scale as you grow.");
+});
+
+test("booking buttons and same-page links never trigger the ripple", async ({ page }) => {
+  await page.goto("/services");
+  await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Add-ons" }).click();
+  await expect(page).toHaveURL(/\/services#add-ons$/);
+  await expect(page.locator(".bo-ripple")).toHaveCount(0);
+  await page.getByRole("main").getByRole("link", { name: "Book a free strategy call" }).last().click();
+  await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
+  await expect(page.locator(".bo-ripple")).toHaveCount(0);
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
+
+  test("page changes are instant, with no ripple", async ({ page }) => {
+    await page.goto("/about");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Pricing" }).click();
+    await expect(page).toHaveURL(/\/pricing$/);
+    await expect(page.locator(".bo-ripple")).toHaveCount(0);
+  });
 
   test("Watch it work shows the whole conversation as a static sequence", async ({ page }) => {
     await page.goto("/");
@@ -58,6 +87,7 @@ test.describe("reduced motion", () => {
 
   test("freezes the corridor and skips the headline reveal", async ({ page }) => {
     await page.goto("/");
+    await page.locator(".bo-corridor-card").first().waitFor({ state: "attached" });
     const state = await page.evaluate(() => ({
       card: getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState,
       reveal: getComputedStyle(document.querySelector(".bo-reveal-line > span")!).animationName,

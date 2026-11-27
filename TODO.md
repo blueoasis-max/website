@@ -4,7 +4,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 ## Decisions made (27 Nov 2026)
 
-- Custom-code build: Next.js + Tailwind CSS (+ GSAP/Lenis when scroll motion is built).
+- Custom-code build: Next.js + Tailwind CSS. No GSAP or Lenis (see the "Watch it work" note below).
 - Night/dusk theme: links and buttons on Deep Navy use White or Mist Blue (Oasis Blue fails contrast there).
 - Theme switch offers Auto (Lagos time) / Light / Dark.
 - Day-to-night refinement (for accessibility): colours blend gradually within the light family (dawn → day) and the
@@ -27,7 +27,6 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [x] Slightly soft largest cards on retina laptops (~736 px source images) accepted by the founders.
 - [ ] Confirm the licence of the `hero section 1` component source (copied from a component gallery) before launch.
 - [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
-- [ ] Remove `/lab/hero` before launch (it is `noindex` and not linked).
 
 ## Placeholders in the build
 
@@ -45,14 +44,42 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Ask Oasis live (then they open answers in the assistant) |
 | Hero question chips | Not shown yet | Added with Ask Oasis (Phase 11) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
+| `/privacy`, `/terms` | "Awaiting approved text", not indexed | Approved legal text |
+| Analytics | `track()` does nothing | Provider choice + consent banner |
+
+## Still to build (blocked on decisions)
+
+- **Phase 10 — Integrations:** booking embed (tool choice), form delivery + auto-confirmation email (email service,
+  DNS records on blueoasis.me with approval), CRM, analytics + consent banner.
+- **Phase 11 — Ask Oasis:** needs the AI provider and hosting decision (recommendation: a current Claude model via a
+  Next.js route on Vercel).
+
+## Launch checklist
+
+- [ ] Remove `/lab/hero` and `/lab/styleguide` (both `noindex` and blocked in `robots.txt` meanwhile).
+- [ ] Hero photo licences cleared or images replaced.
+- [ ] Approved privacy policy and terms; remove their `noindex`.
+- [ ] Integrations configured and tested (booking, email, CRM, analytics with consent).
+- [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
+- [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
+- [ ] With approval: private GitHub repository under the Blue Oasis organisation; Vercel project (Pro plan before
+      going live); domain and DNS (keep the existing email MX records).
+
+## Measured results (27 Nov 2026, local production build)
+
+- Lighthouse mobile (simulated slow 4G and 4× slower CPU, on a busy development machine): home performance 65–70,
+  pricing 85; accessibility, best practices and SEO 100 on both. In the actual (unthrottled) run the home page's
+  largest content painted at 0.34 s; the simulated delay comes mostly from React hydration and Lighthouse's own script.
+  Re-measure on the deployed site before deciding on further performance work.
+- Page weight: home about 0.55 MB on first load (budget 2 MB); pricing about 0.47 MB.
+- Contrast: every text and control pair passes WCAG AA at every 5 minutes of the Lagos day and in Light/Dark.
 
 ## Privacy notes for the policy (when written)
 
 - `bo-country` cookie: country code from the host's geo header, 1 day, used only to choose NGN or USD. No personal data.
 - localStorage on the visitor's device: theme choice (`bo:theme`), animation pause (`bo:motion`), currency choice
   (`bo:currency`). Nothing is sent to a server.
-| `/privacy`, `/terms` | "Awaiting approved text", not indexed | Approved legal text |
-| Analytics | `track()` does nothing | Provider choice + consent banner |
+- Contact form: details are validated on the server and not stored; until an email service is set up, nothing is sent.
 
 ## Open items from the build document (section 12)
 

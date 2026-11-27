@@ -102,6 +102,20 @@ export function RippleField({ palette, animate, hostRef, sourceRef, sourceEvery 
   }, [palette, animate]);
 
   useEffect(() => {
+    // Start WebGL once the browser is idle after hydration (shader compiling is
+    // main-thread work); the CSS background shows until the first frame.
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
+    let teardown: (() => void) | undefined;
+    const handle = idle(() => {
+      teardown = setup();
+    }, { timeout: 1500 });
+    return () => {
+      cancelIdle(handle);
+      teardown?.();
+    };
+
+    function setup(): (() => void) | undefined {
     const canvas = canvasRef.current;
     const host = hostRef.current;
     if (!canvas || !host) return;
@@ -277,6 +291,7 @@ export function RippleField({ palette, animate, hostRef, sourceRef, sourceEvery 
       io.disconnect();
       ro.disconnect();
     };
+    }
   }, [hostRef, sourceRef, sourceEvery]);
 
   return (

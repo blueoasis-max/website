@@ -119,6 +119,35 @@ html[data-theme-animating] *::after {
   }
 }
 
+/* Ripple page transition: the circle grows from the clicked link, then fades
+   to reveal the new page. Only mounted when motion is allowed. */
+.bo-ripple {
+  animation: bo-ripple-in 380ms var(--ease-water) forwards;
+}
+
+.bo-ripple-clear {
+  transform: scale(1);
+  animation: bo-ripple-out 450ms ease forwards;
+}
+
+@keyframes bo-ripple-in {
+  from {
+    transform: scale(0.02);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bo-ripple-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 /* "Watch it work": new messages rise in gently; typing dots pulse. Only used
    in story mode, which is off for reduced motion and paused animations. */
 .bo-msg[data-animate] {
@@ -199,6 +228,26 @@ html[data-motion="paused"] .bo-ill [pathLength] {
 html:not([data-hero-set="night"]) .bo-corridor-set[data-set="day"],
 html[data-hero-set="night"] .bo-corridor-set[data-set="night"] {
   display: block;
+}
+
+.bo-corridor-set {
+  animation: bo-fade-in 0.9s ease both;
+}
+
+@keyframes bo-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html[data-motion="paused"] .bo-corridor-set {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-corridor-set {
+    animation: none;
+  }
 }
 
 .bo-corridor-card {
