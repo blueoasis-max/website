@@ -1,5 +1,6 @@
 // Approved statistics (Blue_Oasis_Website_Build.md, section 11). Use only these,
-// and always show the source link next to the number.
+// and always show the source link next to the number. `claim` reads on from
+// `figure` ("37.8%" + "of calls to small businesses reach a live person").
 
 export type Stat = { id: string; figure: string; claim: string; source: string; url: string };
 
@@ -14,7 +15,7 @@ export const STATS: Stat[] = [
   {
     id: "live-person",
     figure: "37.8%",
-    claim: "Only 37.8% of calls to small businesses reach a live person",
+    claim: "of calls to small businesses reach a live person",
     source: "411 Locals, via dev.to",
     url: "https://dev.to/connor_gallic/how-to-stop-missing-business-calls-7-fixes-that-actually-work-38k1",
   },
@@ -28,15 +29,14 @@ export const STATS: Stat[] = [
   {
     id: "five-minutes",
     figure: "~21×",
-    claim:
-      "Responding within 5 minutes makes a business about 21 times more likely to qualify a lead than waiting 30 minutes",
+    claim: "more likely to qualify a lead when a business responds within 5 minutes rather than waiting 30",
     source: "Callingly (Lead Response Management study)",
     url: "https://callingly.com/blog/state-of-speed-to-lead",
   },
   {
     id: "three-percent",
     figure: "3%",
-    claim: "Only 3% of teams respond to new leads within 5 minutes",
+    claim: "of teams respond to new leads within 5 minutes",
     source: "Neil Patel",
     url: "https://neilpatel.com/marketing-stats/response-time-new-leads/",
   },

@@ -1,10 +1,23 @@
 import { HomeHero } from "@/components/hero/home-hero";
+import { OffersSection } from "@/components/home/offers-section";
+import { ProblemSection } from "@/components/home/problem-section";
+import { FinalCta, ProofSection } from "@/components/home/proof-and-cta";
+import { ValuesSection } from "@/components/home/values-section";
+import { WhoSection } from "@/components/home/who-section";
+import { WhySection } from "@/components/home/why-section";
 import { HERO_IMAGE_SETS } from "@/content/hero-images";
 
 export default function Home() {
   return (
     <main id="main">
       <HomeHero images={HERO_IMAGE_SETS} variant="combined" />
+      <ProblemSection />
+      <OffersSection />
+      <WhySection />
+      <ValuesSection />
+      <WhoSection />
+      <ProofSection />
+      <FinalCta source="home-final" />
     </main>
   );
 }

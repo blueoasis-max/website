@@ -18,8 +18,27 @@ export default defineConfig({
     launchOptions: { args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] },
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    {
+      name: "desktop",
+      testIgnore: /motion\.spec/,
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
+    },
+    { name: "mobile", testIgnore: /motion\.spec/, use: { ...devices["Pixel 7"] } },
+    // Animation-on tests run last and one browser at a time (see tests/motion.spec.ts).
+    {
+      name: "motion-desktop",
+      testMatch: /motion\.spec/,
+      dependencies: ["desktop", "mobile"],
+      fullyParallel: false,
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
+    },
+    {
+      name: "motion-mobile",
+      testMatch: /motion\.spec/,
+      dependencies: ["motion-desktop"],
+      fullyParallel: false,
+      use: { ...devices["Pixel 7"] },
+    },
   ],
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,

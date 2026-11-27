@@ -1,0 +1,40 @@
+import { expect, test } from "./fixtures";
+
+test.describe("homepage sections", () => {
+  test("every statistic shows its source link", async ({ page }) => {
+    await page.goto("/");
+    const problem = page.locator("section", { has: page.getByRole("heading", { name: /Missed enquiries/ }) });
+    await expect(problem.getByText("Source:")).toHaveCount(3);
+    for (const name of ["411 Locals, via dev.to", "Callingly (Lead Response Management study)", "Neil Patel"]) {
+      const link = problem.getByRole("link", { name: new RegExp(name.replace(/[()]/g, "\\$&")) });
+      await expect(link).toHaveAttribute("href", /^https:\/\//);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+
+  test("shows the approved sections in order", async ({ page }) => {
+    await page.goto("/");
+    const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
+    expect(headings).toEqual([
+      "Missed enquiries and slow replies cost customers.",
+      "Two ways to grow, both measured in leads and revenue.",
+      "Growth architects for ambitious businesses.",
+      "How we work with you.",
+      "Owner-led businesses with 2–10 people, in Nigeria and worldwide.",
+      "Strategy first. Results always.",
+    ]);
+  });
+
+  test("offer buttons open booking with the offer pre-selected", async ({ page }) => {
+    await page.goto("/");
+    const card = page.getByRole("article", { name: "Never lose an enquiry again." });
+    await card.getByRole("link", { name: "Book a call to get started" }).click();
+    const dialog = page.getByRole("dialog", { name: "Book your free strategy call" });
+    await expect(dialog).toContainText("You're interested in: AI follow-up");
+  });
+
+  test("never shows testimonials or invented proof", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("main")).not.toContainText(/testimonial|clients served|\d+\+? clients/i);
+  });
+});
