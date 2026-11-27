@@ -6,7 +6,11 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 - Custom-code build: Next.js + Tailwind CSS (+ GSAP/Lenis when scroll motion is built).
 - Night/dusk theme: links and buttons on Deep Navy use White or Mist Blue (Oasis Blue fails contrast there).
-- Theme switch will offer Auto (Lagos time) / Light / Dark.
+- Theme switch offers Auto (Lagos time) / Light / Dark.
+- Day-to-night refinement (for accessibility): colours blend gradually within the light family (dawn → day) and the
+  dark family (dusk → night); the switch between light and dark at 05:00 and 17:00 Lagos is a 1.2-second colour fade,
+  because no gradual blend from a white page to a navy one keeps text at WCAG AA contrast. The hero water still blends
+  continuously all day.
 - Hero experiment: combine the ripple water with the image corridor from `hero section 1.md` (see below).
 
 ## Hero experiment (in progress)

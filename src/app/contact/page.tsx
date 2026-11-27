@@ -11,7 +11,7 @@ export default function ContactPage() {
     <PageInProgress title="Let's talk growth.">
       <p>
         Online booking for your free strategy call is being set up. Until it is ready, email us at{" "}
-        <a href="mailto:blueoasis@blueoasis.me" className="font-semibold text-primary underline underline-offset-4">
+        <a href="mailto:blueoasis@blueoasis.me" className="font-semibold text-link underline underline-offset-4">
           blueoasis@blueoasis.me
         </a>{" "}
         and we&apos;ll arrange a time.

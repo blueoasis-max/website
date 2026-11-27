@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
-import { lagosThemeScript } from "@/lib/lagos-time";
+import { ThemeController } from "@/components/theme/theme-controller";
 import { motionPreferenceScript } from "@/lib/motion-script";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -33,15 +34,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${montserrat.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + lagosThemeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + themeScript }} />
       </head>
       <body className="min-h-full">
         <a
           href="#main"
-          className="sr-only z-50 rounded-brand bg-white px-4 py-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-brand border border-line bg-bg px-4 py-3 font-semibold text-link focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
+        <ThemeController />
         {children}
       </body>
     </html>

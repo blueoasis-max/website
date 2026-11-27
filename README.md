@@ -31,7 +31,10 @@ npm run dev          # http://localhost:3000
 | Path | Contents |
 | --- | --- |
 | `src/content/` | Editable copy and data (hero text, hero images). Prices will go in `src/content/pricing.json`. |
-| `src/lib/lagos-time.ts` | Day-to-night palette driven by Lagos time (Africa/Lagos) |
+| `src/lib/lagos-time.ts` | Lagos clock (Africa/Lagos), stage anchors and hero water colours |
+| `src/lib/theme.ts` | Site colour roles per stage, Auto/Light/Dark resolution, the pre-paint `<head>` script |
+| `src/components/ui/` | Building blocks: buttons, sections, headings, cards, links |
+| `/lab/styleguide` | Unlisted page showing every colour role and component in all four palettes |
 | `src/lib/motion.ts` | Reduced-motion and "Pause animations" preference |
 | `src/components/hero/` | Ripple water (WebGL), image corridor, and the composed homepage hero |
 | `src/components/brand/` | Inline logo components (colour follows `currentColor`) |

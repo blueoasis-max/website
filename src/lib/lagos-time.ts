@@ -2,6 +2,9 @@ export type RGB = readonly [number, number, number];
 
 export type Stage = "dawn" | "day" | "dusk" | "night";
 
+export type StageKeys = ReadonlyArray<readonly [number, Stage]>;
+
+/** Hero water colours. */
 export type Palette = {
   deep: RGB;
   base: RGB;
@@ -28,12 +31,13 @@ export const WATER_HIGHLIGHT = 0.12;
 export const RIPPLE_GLINT = 0.07;
 
 /**
- * Minute-of-day anchors (Lagos time). Between two anchors of the same stage the
- * palette holds; between different stages it blends, so the change is gradual.
- * Stage windows follow the build document: dawn 05–08, day 08–17, dusk 17–20,
- * night 20–05, with each blend centred on the boundary.
+ * Hero minute-of-day anchors (Lagos time). Between two anchors of the same
+ * stage the palette holds; between different stages it blends. Stage windows
+ * follow the build document: dawn 05–08, day 08–17, dusk 17–20, night 20–05,
+ * with each blend centred on the boundary. The hero is always dark, so it can
+ * blend continuously all day.
  */
-export const LAGOS_KEYS: ReadonlyArray<readonly [number, Stage]> = [
+export const HERO_KEYS: StageKeys = [
   [0, "night"],
   [270, "night"],
   [330, "dawn"],
@@ -46,9 +50,9 @@ export const LAGOS_KEYS: ReadonlyArray<readonly [number, Stage]> = [
   [1440, "night"],
 ];
 
-// The functions from here to paletteCssVars are also serialised into the inline <head> script
-// (see lagosThemeScript), so they must stay self-contained: no imports, no
-// references to anything outside their own bodies.
+// The functions from here to the end of the file are also serialised into the
+// inline <head> script (see theme.ts), so each must stay self-contained: no
+// imports and no references to anything outside its own body or parameters.
 
 export function lagosMinutes(date: Date = new Date()): number {
   try {
@@ -66,11 +70,15 @@ export function lagosMinutes(date: Date = new Date()): number {
   return ((date.getUTCHours() + 1) % 24) * 60 + date.getUTCMinutes();
 }
 
-export function paletteAtMinute(
+/**
+ * Blends any per-stage palette (numbers and number arrays) at a minute of the
+ * day, using minute anchors. Smoothstep easing between anchors.
+ */
+export function blendAt<T extends Record<string, number | readonly number[]>>(
   minute: number,
-  keys: ReadonlyArray<readonly [number, Stage]>,
-  palettes: Record<Stage, Palette>,
-): Palette {
+  keys: StageKeys,
+  palettes: Record<Stage, T>,
+): T {
   const m = ((minute % 1440) + 1440) % 1440;
   for (let i = 0; i < keys.length - 1; i++) {
     const a = keys[i];
@@ -80,46 +88,22 @@ export function paletteAtMinute(
     const t = raw * raw * (3 - 2 * raw);
     const pa = palettes[a[1]];
     const pb = palettes[b[1]];
-    const mix = (x: RGB, y: RGB): RGB => [
-      x[0] + (y[0] - x[0]) * t,
-      x[1] + (y[1] - x[1]) * t,
-      x[2] + (y[2] - x[2]) * t,
-    ];
-    return {
-      deep: mix(pa.deep, pb.deep),
-      base: mix(pa.base, pb.base),
-      light: mix(pa.light, pb.light),
-      warm: mix(pa.warm, pb.warm),
-      warmAmt: pa.warmAmt + (pb.warmAmt - pa.warmAmt) * t,
-      glow: pa.glow + (pb.glow - pa.glow) * t,
-    };
+    const out: Record<string, number | number[]> = {};
+    for (const k in pa) {
+      const x = pa[k];
+      const y = pb[k];
+      out[k] =
+        typeof x === "number"
+          ? x + ((y as number) - x) * t
+          : (x as readonly number[]).map((v, j) => v + ((y as readonly number[])[j] - v) * t);
+    }
+    return out as T;
   }
   return palettes.night;
 }
 
-/** Which hero photo set to show: daytime photos 05:00–17:00 Lagos, night photos otherwise. */
-export function heroSetAtMinute(minute: number): "day" | "night" {
+/** Light family 05:00–17:00 Lagos (dawn, day); dark family otherwise (dusk, night). */
+export function familyAtMinute(minute: number): "light" | "dark" {
   const m = ((minute % 1440) + 1440) % 1440;
-  return m >= 300 && m < 1020 ? "day" : "night";
+  return m >= 300 && m < 1020 ? "light" : "dark";
 }
-
-export const STAGE_HERO_SET: Record<Stage, "day" | "night"> = {
-  dawn: "day",
-  day: "day",
-  dusk: "night",
-  night: "night",
-};
-
-export function paletteCssVars(p: Palette): Record<string, string> {
-  const c = (x: RGB) => `${Math.round(x[0])} ${Math.round(x[1])} ${Math.round(x[2])}`;
-  return {
-    "--hero-deep": c(p.deep),
-    "--hero-base": c(p.base),
-    "--hero-light": c(p.light),
-  };
-}
-
-/** Runs in <head> before first paint so the hero opens in the right colours. */
-export const lagosThemeScript = `(function(){try{var d=document.documentElement,m=(${lagosMinutes.toString()})(new Date());var p=(${paletteAtMinute.toString()})(m,${JSON.stringify(
-  LAGOS_KEYS,
-)},${JSON.stringify(STAGE_PALETTES)});var v=(${paletteCssVars.toString()})(p);for(var k in v)d.style.setProperty(k,v[k]);d.dataset.heroSet=(${heroSetAtMinute.toString()})(m);}catch(e){}})();`;

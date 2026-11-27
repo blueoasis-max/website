@@ -13,19 +13,47 @@
   --ease-water: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Theme roles (see src/lib/theme.ts). Values change with Lagos time and the
+   visitor's Auto/Light/Dark choice, so components use these, not raw brand colours. */
 @theme inline {
   --font-heading: var(--font-montserrat), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --color-bg: rgb(var(--c-bg));
+  --color-alt: rgb(var(--c-alt));
+  --color-surface: rgb(var(--c-surface));
+  --color-ink: rgb(var(--c-ink));
+  --color-muted: rgb(var(--c-muted));
+  --color-heading: rgb(var(--c-heading));
+  --color-link: rgb(var(--c-link));
+  --color-line: rgb(var(--c-line));
+  --color-btn: rgb(var(--c-btn));
+  --color-btn-ink: rgb(var(--c-btn-ink));
+  --color-btn2: rgb(var(--c-btn2));
 }
 
 :root {
-  /* Hero water palette (RGB triplets). Day values; the inline <head> script
-     and the hero component replace them with the current Lagos-time blend. */
+  /* Day values (RGB triplets) for visitors without JavaScript. The inline
+     <head> script replaces them with the Lagos-time or chosen theme. */
+  --c-bg: 255 255 255;
+  --c-alt: 232 240 250;
+  --c-surface: 255 255 255;
+  --c-ink: 11 31 63;
+  --c-muted: 61 79 107;
+  --c-heading: 0 74 173;
+  --c-link: 0 74 173;
+  --c-line: 208 222 240;
+  --c-btn: 0 74 173;
+  --c-btn-ink: 255 255 255;
+  --c-btn2: 0 74 173;
+  --c-focus: 0 74 173;
+
   --hero-deep: 0 52 130;
   --hero-base: 0 74 173;
   --hero-light: 150 190 240;
-  --focus-ring: var(--color-primary);
+
+  --focus-ring: rgb(var(--c-focus));
 }
 
 @layer base {
@@ -35,8 +63,8 @@
   }
 
   body {
-    background: var(--color-white);
-    color: var(--color-navy);
+    background: rgb(var(--c-bg));
+    color: rgb(var(--c-ink));
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
@@ -45,6 +73,18 @@
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
+}
+
+/* Light/dark switch at 05:00 and 17:00 Lagos (or a theme choice): a short
+   colour fade, applied only while data-theme-animating is set. */
+html[data-theme-animating] *,
+html[data-theme-animating] *::before,
+html[data-theme-animating] *::after {
+  transition:
+    color 1.2s ease,
+    background-color 1.2s ease,
+    border-color 1.2s ease,
+    fill 1.2s ease !important;
 }
 
 /* Headline reveal: each line rises once on load. Skipped for reduced motion

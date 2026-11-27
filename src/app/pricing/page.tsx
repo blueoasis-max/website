@@ -11,7 +11,7 @@ export default function PricingPage() {
     <PageInProgress title="Start where you are. Scale as you grow.">
       <p>
         Our pricing page is being built. To find the right package for your business, email{" "}
-        <a href="mailto:blueoasis@blueoasis.me" className="font-semibold text-primary underline underline-offset-4">
+        <a href="mailto:blueoasis@blueoasis.me" className="font-semibold text-link underline underline-offset-4">
           blueoasis@blueoasis.me
         </a>{" "}
         to arrange a free strategy call.

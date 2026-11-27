@@ -5,9 +5,10 @@ import { RingIcon } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { HOME_HERO } from "@/content/home";
 import type { HeroImageSets } from "@/content/hero-images";
-import { paletteCssVars, type Stage } from "@/lib/lagos-time";
+import { STAGE_PALETTES, type Stage } from "@/lib/lagos-time";
 import { useMotionPreference } from "@/lib/motion";
-import { useLagosHero } from "@/lib/use-lagos-palette";
+import { heroCssVars } from "@/lib/theme";
+import { useResolvedTheme } from "@/lib/use-theme";
 import { ImageCorridor } from "./image-corridor";
 import { RippleField } from "./ripple-field";
 
@@ -19,27 +20,34 @@ const SPEED = 34;
 type Props = {
   images: HeroImageSets;
   variant?: HeroVariant;
-  /** Fixes the Lagos time stage (for previews). Live Lagos time when omitted. */
+  /** Fixes the Lagos time stage (for previews). Follows the site theme when omitted. */
   stage?: Stage;
 };
+
+const STAGE_SET: Record<Stage, "day" | "night"> = { dawn: "day", day: "day", dusk: "night", night: "night" };
 
 export function HomeHero({ images, variant = "combined", stage }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const sourceRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const askRef = useRef<HTMLDivElement>(null);
-  const { palette, heroSet } = useLagosHero(stage);
+  const theme = useResolvedTheme();
+  const palette = stage ? STAGE_PALETTES[stage] : (theme?.hero ?? STAGE_PALETTES.day);
   const { motionAllowed } = useMotionPreference();
 
+  // Normally the hero inherits its colours and photo set from <html> (set by
+  // the theme). A fixed preview stage overrides both locally.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    for (const [k, v] of Object.entries(paletteCssVars(palette))) el.style.setProperty(k, v);
-  }, [palette]);
-
-  useEffect(() => {
-    if (heroSet) document.documentElement.dataset.heroSet = heroSet;
-  }, [heroSet]);
+    const vars = heroCssVars(STAGE_PALETTES[stage ?? "day"]);
+    for (const [k, v] of Object.entries(vars)) {
+      if (stage) el.style.setProperty(k, v);
+      else el.style.removeProperty(k);
+    }
+    if (stage) document.documentElement.dataset.heroSet = STAGE_SET[stage];
+    else if (theme) document.documentElement.dataset.heroSet = theme.family === "light" ? "day" : "night";
+  }, [stage, theme]);
 
   // On large screens the corridor sits behind the hero. Its vanishing point is
   // placed below the text (cards grow with width, hence the width term) so no
