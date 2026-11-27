@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { BookingProvider } from "@/components/booking/booking-provider";
+import { CurrencyController } from "@/components/pricing/currency-controller";
+import { currencyScript } from "@/lib/currency";
 import { MobileBookBar } from "@/components/site/mobile-book-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -38,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${montserrat.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + themeScript + currencyScript }} />
       </head>
       <body className="min-h-full">
         <a
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ThemeController />
+        <CurrencyController />
         <BookingProvider>
           <SiteHeader />
           {children}

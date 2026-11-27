@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const STAGES: { stage: Stage; label: string; when: string }[] = [
-  { stage: "dawn", label: "Dawn", when: "05:00â€“08:00 Lagos" },
-  { stage: "day", label: "Day", when: "08:00â€“17:00 Lagos Â· Light choice" },
-  { stage: "dusk", label: "Dusk", when: "17:00â€“20:00 Lagos" },
-  { stage: "night", label: "Night", when: "20:00â€“05:00 Lagos Â· Dark choice" },
+  { stage: "dawn", label: "Dawn", when: "05:00–08:00 Lagos" },
+  { stage: "day", label: "Day", when: "08:00–17:00 Lagos · Light choice" },
+  { stage: "dusk", label: "Dusk", when: "17:00–20:00 Lagos" },
+  { stage: "night", label: "Night", when: "20:00–05:00 Lagos · Dark choice" },
 ];
 
 const ROLES: (keyof SiteTokens)[] = ["bg", "alt", "surface", "ink", "muted", "heading", "link", "line", "btn", "btnInk", "btn2", "focus"];
@@ -35,7 +35,7 @@ function Specimen({ title }: { title: string }) {
         Body text in Inter. We run your social, ads and email as one system, and show the numbers every month.{" "}
         <TextLink href="/pricing">See pricing</TextLink>.
       </p>
-      <p className="text-base text-muted">Secondary text â€” notes, captions and small print.</p>
+      <p className="text-base text-muted">Secondary text — notes, captions and small print.</p>
       <div className="flex flex-wrap gap-3">
         <Button>Book a free strategy call</Button>
         <Button variant="secondary">See pricing</Button>
@@ -57,7 +57,7 @@ export default function StyleGuidePage() {
     <>
       <main id="main" className="py-12">
         <Container className="space-y-6">
-          <Eyebrow>Internal Â· not public</Eyebrow>
+          <Eyebrow>Internal · not public</Eyebrow>
           <h1 className="font-heading text-[2rem] font-bold text-heading sm:text-5xl">Style guide</h1>
           <Lead>
             Brand tokens and building blocks in each Lagos-time palette. Colours are roles, not raw values, so every
@@ -78,7 +78,7 @@ export default function StyleGuidePage() {
               className="rounded-brand border border-line bg-bg p-6 text-ink sm:p-8"
             >
               <p className="mb-6 text-sm font-semibold text-muted">
-                {label} Â· {when}
+                {label} · {when}
               </p>
               <Specimen title={`${label} palette`} />
               <ul className="mt-8 grid grid-cols-4 gap-2 text-xs sm:grid-cols-6">

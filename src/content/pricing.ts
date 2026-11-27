@@ -1,7 +1,7 @@
+import type { Currency } from "@/lib/currency";
 import data from "./pricing.json";
 
-export type Currency = "NGN" | "USD";
-export const CURRENCIES: Currency[] = ["NGN", "USD"];
+export type { Currency };
 
 export type PriceCell = { amount: number; prefix?: string; suffix?: string } | { text: string };
 export type Priced = Record<Currency, PriceCell | null>;

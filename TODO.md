@@ -33,7 +33,16 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | Booking tool choice → set `NEXT_PUBLIC_BOOKING_URL` |
 | Footer status line | Shows the current Lagos time only | Confirmed working hours (`STATUS.workingHours`) and Ask Oasis live (`STATUS.askOasisLive`) in `src/content/site.ts` |
 | Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
-| `/about`, `/services`, `/pricing`, `/insights`, `/contact` | "Page in progress" pages with a booking button | Built in later phases |
+| `/about`, `/services`, `/insights`, `/contact` | "Page in progress" pages with a booking button | Built in later phases |
+| Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Ask Oasis live (then they open answers in the assistant) |
+| Hero question chips | Not shown yet | Added with Ask Oasis (Phase 11) |
+| Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
+
+## Privacy notes for the policy (when written)
+
+- `bo-country` cookie: country code from the host's geo header, 1 day, used only to choose NGN or USD. No personal data.
+- localStorage on the visitor's device: theme choice (`bo:theme`), animation pause (`bo:motion`), currency choice
+  (`bo:currency`). Nothing is sent to a server.
 | `/privacy`, `/terms` | "Awaiting approved text", not indexed | Approved legal text |
 | Analytics | `track()` does nothing | Provider choice + consent banner |
 
