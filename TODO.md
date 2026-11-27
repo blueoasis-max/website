@@ -55,4 +55,10 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 ## Noted inconsistencies (founders to fix in the build document)
 
 - Rate card, last row: "Quoted after discovery call" — under the naming rule this should be either "after your free
-  strategy call" or "after a discovery workshop".
+  strategy call" or "after a discovery workshop". **The site currently says "Quoted after your free strategy call"**
+  (`src/content/pricing.json`) — please confirm or correct.
+
+## Interim wording on the site (please confirm)
+
+- Pricing FAQ "Are there long contracts?": until Nigerian contract terms are confirmed, the answer says terms are
+  gone through on the free strategy call (`src/content/faqs.ts`).
