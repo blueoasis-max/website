@@ -51,6 +51,10 @@ pnpm-debug.log*
 # Local Claude Code settings
 .claude/settings.local.json
 
+# Founders' source drops (their contents are copied into logo/ and public/hero/)
+blue-oasis-logo-files.zip
+hero 1 images/
+
 # OS and editor files
 .DS_Store
 Thumbs.db

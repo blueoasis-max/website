@@ -1,0 +1,51 @@
+# TODO — Blue Oasis website
+
+Open items, placeholders and decisions. Source of truth for business facts: `Blue_Oasis_Website_Build.md`.
+
+## Decisions made (27 Nov 2026)
+
+- Custom-code build: Next.js + Tailwind CSS (+ GSAP/Lenis when scroll motion is built).
+- Night/dusk theme: links and buttons on Deep Navy use White or Mist Blue (Oasis Blue fails contrast there).
+- Theme switch will offer Auto (Lagos time) / Light / Dark.
+- Hero experiment: combine the ripple water with the image corridor from `hero section 1.md` (see below).
+
+## Hero experiment (in progress)
+
+- [x] Hero images supplied (`hero 1 images/`): 11 day + 12 night photos in use, switching with Lagos time
+      (day set 05:00–17:00).
+- [x] Founders chose the combined "ripple corridor" hero; `Blue_Oasis_Website_Build.md` sections 6, 7, 8.4 and 12
+      updated to match.
+- [ ] Hero photo licences — founders will handle closer to launch (`docs/hero-image-sources.md`). Not blocking.
+- [x] Slightly soft largest cards on retina laptops (~736 px source images) accepted by the founders.
+- [ ] Confirm the licence of the `hero section 1` component source (copied from a component gallery) before launch.
+- [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
+- [ ] Remove `/lab/hero` before launch (it is `noindex` and not linked).
+
+## Placeholders in the build
+
+| Where | Placeholder | Waiting for |
+| --- | --- | --- |
+| Hero Ask Oasis bar | Disabled, labelled "Coming soon" | AI provider and hosting for Ask Oasis |
+| `/contact` | "Page in progress" + public email | Booking tool, form delivery (email service / CRM) |
+| `/pricing` | "Page in progress" + public email | Pricing page build (prices already approved as tentative) |
+| Header | Logo, pause toggle, booking button only | Full navigation, mobile menu, theme switch (site-shell phase) |
+
+## Open items from the build document (section 12)
+
+- [ ] WhatsApp, Telegram, Instagram and TikTok handles/numbers
+- [ ] Designer's original vector logo, if one exists (traced SVGs in `logo/` are in use)
+- [ ] Case studies and testimonials (from founding clients)
+- [ ] Naira pricing for growth retainers
+- [ ] Contract terms for Nigerian clients
+- [ ] Booking/calendar tool and CRM choice
+- [ ] AI provider and hosting for Ask Oasis
+- [ ] Lagos working hours for the status line
+- [ ] GitHub organisation/account for the repository
+- [ ] Domain registrar and DNS access for blueoasis.me (and where its email is hosted)
+- [ ] Length of the free strategy call
+- [ ] Privacy policy and terms text
+
+## Noted inconsistencies (founders to fix in the build document)
+
+- Rate card, last row: "Quoted after discovery call" — under the naming rule this should be either "after your free
+  strategy call" or "after a discovery workshop".
