@@ -119,6 +119,44 @@ html[data-theme-animating] *::after {
   }
 }
 
+/* "Watch it work": new messages rise in gently; typing dots pulse. Only used
+   in story mode, which is off for reduced motion and paused animations. */
+.bo-msg[data-animate] {
+  animation: bo-msg-in 0.6s var(--ease-water) both;
+}
+
+@keyframes bo-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bo-dot {
+  animation: bo-dot 1s ease-in-out infinite;
+}
+
+@keyframes bo-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-msg[data-animate],
+  .bo-dot {
+    animation: none;
+  }
+}
+
 /* Hero image corridor. One photo set at a time, chosen by data-hero-set on
    <html> (Lagos time, set before first paint). Day is the no-JavaScript default. */
 .bo-corridor-set {

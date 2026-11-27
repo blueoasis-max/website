@@ -12,6 +12,10 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   because no gradual blend from a white page to a navy one keeps text at WCAG AA contrast. The hero water still blends
   continuously all day.
 - Hero experiment: combine the ripple water with the image corridor from `hero section 1.md` (see below).
+- "Watch it work" is built with native browser features (CSS sticky, IntersectionObserver, CSS transitions) instead
+  of GSAP + Lenis, following WORKFLOW.md's "lightest suitable technology" rule: no extra JavaScript, and native
+  scrolling keeps keyboard, anchor and screen-reader behaviour reliable. Lenis-style smooth scrolling can still be
+  added site-wide if the founders want that feel (it would be switched off for reduced motion and paused animations).
 
 ## Hero experiment (in progress)
 

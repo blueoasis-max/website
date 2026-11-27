@@ -18,6 +18,7 @@ test.describe("homepage sections", () => {
     expect(headings).toEqual([
       "Missed enquiries and slow replies cost customers.",
       "What could missed enquiries be costing you?",
+      "See an enquiry turn into a booking.",
       "Two ways to grow, both measured in leads and revenue.",
       "Growth architects for ambitious businesses.",
       "How we work with you.",
