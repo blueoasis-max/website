@@ -50,8 +50,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   video arrives); the About founders section removed; the OASIS values and Services "How it works" animate once.
   New packages: `motion` and `lucide-react` (both named in the founders' component files).
 - Colours back to the original brand palette (founders, 28 Nov): the trial `Blue_Oasis_Colours.md` system ("Desert
-  Dusk" / "Desert Night", adopted and toned down earlier the same day) was reverted. Buttons keep the brand colours at
-  rest and show button.md's blue gradient (#56CCF2 → #2F80ED) on hover/focus with a deep navy label; the footer hills
+  Dusk" / "Desert Night", adopted and toned down earlier the same day) was reverted. Buttons now follow button.md as is
+  (white pills, the file's five gradients mixed per label on hover/focus, labels always shown, deep navy on hover); the footer hills
   are brand blues instead of green (`src/lib/footer-palettes.ts`); the hero uses the page ground with a faint glow.
   Kept from the same day: Ask Oasis as a chat window, the overlap-free hero, the ring ripple and the ripple ending.
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'

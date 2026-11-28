@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import { buttonClasses } from "@/components/ui/button-link";
 import { CONTACT } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/public-config";
@@ -102,14 +103,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={mailto(request ?? { source: "dialog" })}
-                className="bo-btn bo-btn-primary inline-flex min-h-12 items-center justify-center rounded-brand bg-btn px-6 font-semibold text-btn-ink"
+                className={buttonClasses("primary", "", `Email ${CONTACT.email}`)}
               >
                 Email {CONTACT.email}
               </a>
               <a
                 href="/contact"
                 onClick={close}
-                className="inline-flex min-h-12 items-center justify-center rounded-brand border border-btn2 px-6 font-semibold text-btn2 hover:bg-alt"
+                className={buttonClasses("secondary", "", "Go to the contact page")}
               >
                 Go to the contact page
               </a>

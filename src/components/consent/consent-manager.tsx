@@ -97,10 +97,10 @@ export function ConsentManager() {
             </p>
           ) : null}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <button type="button" onClick={() => choose("granted")} className={buttonClasses("secondary", "w-full")}>
+            <button type="button" onClick={() => choose("granted")} className={buttonClasses("secondary", "w-full", "Accept analytics")}>
               Accept analytics
             </button>
-            <button type="button" onClick={() => choose("denied")} className={buttonClasses("secondary", "w-full")}>
+            <button type="button" onClick={() => choose("denied")} className={buttonClasses("secondary", "w-full", "Decline")}>
               Decline
             </button>
           </div>

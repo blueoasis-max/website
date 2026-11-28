@@ -77,14 +77,20 @@ for (const [stage, tk] of Object.entries(SITE_TOKENS)) {
   console.log(`info  ${stage.padEnd(5)}  ink/bg ${ratio(tk.ink, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/alt ${ratio(tk.link, tk.alt).toFixed(2)}  button ${ratio(tk.btnInk, tk.btn).toFixed(2)}`);
 }
 
-// Button hover (globals.css, .bo-btn): button.md's blue gradient fades in and the label
-// turns a deep navy (#071226), on both ends of the gradient, for every button style.
+// Buttons (globals.css, .bo-btn): button.md as is. A white pill with a gray-500 label at
+// rest; on hover and focus one of the file's five gradients with a deep navy label (#071226).
 const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
-console.log("\nButton hover gradient (button.md, #56CCF2 to #2F80ED)");
+console.log("\nButtons (button.md): label at rest and on each gradient's two ends");
+row("Label at rest (gray-500 on the white pill)", ratio(hex("#6b7280"), C.white), 4.5);
 const hoverInk = hex("#071226");
-row("Label on the gradient's light end (#56CCF2)", ratio(hoverInk, hex("#56ccf2")), 4.5);
-row("Label on the gradient's dark end (#2F80ED)", ratio(hoverInk, hex("#2f80ed")), 4.5);
-console.log("info  White on #56CCF2:", ratio(C.white, hex("#56ccf2")).toFixed(2), "and Deep Navy on #2F80ED:", ratio(C.navy, hex("#2f80ed")).toFixed(2), "(why the label turns #071226)");
+const GRADIENTS = [["Home purple", "#a955ff", "#ea51ff"], ["Video blue", "#56ccf2", "#2f80ed"], ["Photo orange", "#ff9966", "#ff5e62"], ["Share green-aqua", "#80ff72", "#7ee8fa"], ["Tym pink", "#ffa9c6", "#f434e2"]];
+for (const [name, from, to] of GRADIENTS) {
+  row(`${name}: label on ${from}`, ratio(hoverInk, hex(from)), 4.5);
+  row(`${name}: label on ${to}`, ratio(hoverInk, hex(to)), 4.5);
+}
+const worstWhite = Math.min(...GRADIENTS.flatMap(([, x, y]) => [ratio(C.white, hex(x)), ratio(C.white, hex(y))]));
+console.log(`info  The file's white labels would measure as low as ${worstWhite.toFixed(2)}:1 on these gradients (why they turn #071226).`);
+console.log("info  The white pill is identified by its label and shadow (WCAG 1.4.11 needs no outline when the label identifies the button).");
 
 // The founders' components keep their own colours (build document, section 5). Values
 // copied from src/app/globals.css (.bo-p7, .bo-form) and
@@ -95,7 +101,7 @@ const over = (fg, alpha, bg) => mix(bg, hex(fg), alpha);
 // (src/components/hero/home-hero.tsx). Checked at full glow, the worst case.
 console.log("\nHero text over the hero glow: worst case across every palette");
 const heroBg = (t) => mix(t.site.bg, t.site.heading, 0.1);
-for (const [fg, what] of [["heading", "Headline"], ["ink", "Opening line"], ["muted", "Subheading"], ["btn2", "Outline button text"], ["focus", "Focus ring"]]) {
+for (const [fg, what] of [["heading", "Headline"], ["ink", "Opening line"], ["muted", "Subheading"], ["focus", "Focus ring"]]) {
   let worst = { r: Infinity, label: "" };
   for (const { label, t } of themes) {
     const r = ratio(t.site[fg], heroBg(t));

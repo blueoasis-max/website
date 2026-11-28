@@ -77,21 +77,34 @@
   }
 }
 
-/* Buttons, from button.md (the gradient menu): on hover and keyboard focus the file's
-   blue gradient (#56CCF2 → #2F80ED, its "Video" item; founders' choice, 28 November 2026)
-   fades in over the button, with a blurred glow beneath it. At rest buttons keep the brand
-   colours. Labels always show; while the gradient shows they turn a deep navy (#071226),
-   which keeps WCAG AA on both ends (checked in check-contrast; white text would fail on the
-   light end). In the components layer, so utilities such as `fixed` on a button still win;
-   the label colour rule below is unlayered so it beats the text utilities. */
+/* Buttons, from button.md (the gradient menu), applied as is (founders, 28 November 2026):
+   a white rounded pill with a soft shadow and a small uppercase, letter-spaced label. On
+   hover and keyboard focus the item's gradient fades in over 500 ms with a blurred glow
+   beneath it, and the shadow drops away. Each button takes one of the file's five
+   gradients (.bo-g-0 to .bo-g-4; chosen per label in src/components/ui/button-link.tsx).
+   Fixes for use on a website, each needed for accessibility: the label is always shown
+   (the file reveals it only on hover, which phones don't have), it is gray-500 at rest
+   (the file's icon colour) and turns a deep navy (#071226) on the gradient, because the
+   file's white fails WCAG AA on all five gradients. Checked in check-contrast. */
 @layer components {
   .bo-btn {
     position: relative;
     isolation: isolate;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transition:
+      color 500ms ease,
+      box-shadow 500ms ease;
     --btn-from: #56ccf2;
     --btn-to: #2f80ed;
-    --btn-glow: 0.5;
-    transition: color 500ms var(--ease-water);
   }
   .bo-btn::before,
   .bo-btn::after {
@@ -101,7 +114,7 @@
     pointer-events: none;
     opacity: 0;
     background: linear-gradient(45deg, var(--btn-from), var(--btn-to));
-    transition: opacity 500ms var(--ease-water);
+    transition: opacity 500ms ease;
   }
   .bo-btn::before {
     inset: 0;
@@ -112,56 +125,67 @@
     z-index: -2;
     filter: blur(15px);
   }
+
+  /* The file's five gradients, in its order: Home, Video, Photo, Share, Tym. */
+  .bo-g-0 {
+    --btn-from: #a955ff;
+    --btn-to: #ea51ff;
+  }
+  .bo-g-1 {
+    --btn-from: #56ccf2;
+    --btn-to: #2f80ed;
+  }
+  .bo-g-2 {
+    --btn-from: #ff9966;
+    --btn-to: #ff5e62;
+  }
+  .bo-g-3 {
+    --btn-from: #80ff72;
+    --btn-to: #7ee8fa;
+  }
+  .bo-g-4 {
+    --btn-from: #ffa9c6;
+    --btn-to: #f434e2;
+  }
+
   @media (hover: hover) {
-    .bo-btn:hover::before {
+    .bo-btn:not(:disabled):hover::before {
       opacity: 1;
     }
-    .bo-btn:hover::after {
-      opacity: var(--btn-glow);
+    .bo-btn:not(:disabled):hover::after {
+      opacity: 0.5;
     }
   }
   .bo-btn:focus-visible::before {
     opacity: 1;
   }
   .bo-btn:focus-visible::after {
-    opacity: var(--btn-glow);
-  }
-  .bo-btn:disabled::before,
-  .bo-btn:disabled::after {
-    opacity: 0;
-  }
-  .bo-btn-secondary,
-  .bo-btn-secondary-on-dark {
-    --btn-glow: 0.35;
+    opacity: 0.5;
   }
   @media (prefers-reduced-motion: reduce) {
+    .bo-btn,
     .bo-btn::before,
     .bo-btn::after {
       transition: none;
     }
   }
+  html[data-motion="paused"] .bo-btn,
   html[data-motion="paused"] .bo-btn::before,
   html[data-motion="paused"] .bo-btn::after {
     transition: none;
   }
 }
 
-/* The label colour while the button.md gradient shows (see Buttons above). */
+/* Unlayered, so they win over text and shadow utilities on a button. */
 @media (hover: hover) {
   .bo-btn:not(:disabled):hover {
     color: #071226;
+    box-shadow: none;
   }
 }
 .bo-btn:not(:disabled):focus-visible {
   color: #071226;
-}
-@media (prefers-reduced-motion: reduce) {
-  .bo-btn {
-    transition: none;
-  }
-}
-html[data-motion="paused"] .bo-btn {
-  transition: none;
+  box-shadow: none;
 }
 
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */

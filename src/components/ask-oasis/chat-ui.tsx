@@ -3,6 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { RingIcon } from "@/components/brand/logo";
+import { gradientFor } from "@/components/ui/button-link";
 import { ASK_OASIS, type AskChip } from "@/content/ask-oasis";
 import { LIMITS } from "@/lib/ask-oasis/protocol";
 import { AssistantReply } from "./assistant-reply";
@@ -184,7 +185,7 @@ export function Composer({
         <button
           type="submit"
           disabled={busy || !value.trim()}
-          className="bo-btn bo-btn-primary grid size-10 shrink-0 place-items-center rounded-full bg-btn text-btn-ink disabled:cursor-not-allowed disabled:opacity-50"
+          className={`bo-btn bo-g-${gradientFor(ASK_OASIS.send)} grid size-10 shrink-0 place-items-center disabled:cursor-not-allowed disabled:opacity-50`}
         >
           <ArrowUp aria-hidden="true" className="size-5" strokeWidth={2.25} />
           <span className="sr-only">{busy ? ASK_OASIS.sending : ASK_OASIS.send}</span>

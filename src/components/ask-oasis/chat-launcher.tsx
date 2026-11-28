@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { RingIcon } from "@/components/brand/logo";
+import { gradientFor } from "@/components/ui/button-link";
 import { ASK_OASIS } from "@/content/ask-oasis";
 import { useAskOasis } from "./ask-oasis-provider";
 
@@ -43,7 +44,7 @@ export function ChatLauncher() {
         aria-expanded={panelOpen}
         aria-haspopup="dialog"
         onClick={() => (panelOpen ? closePanel() : openPanel("bubble"))}
-        className={`bo-ask-launcher bo-btn bo-btn-primary fixed right-4 bottom-20 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-btn px-4 font-semibold text-btn-ink shadow-[0_6px_24px_rgb(11_31_63/0.25)] lg:bottom-6 lg:right-6 ${panelOpen ? "max-sm:hidden" : ""}`}
+        className={`bo-ask-launcher bo-btn bo-g-${gradientFor(ASK_OASIS.openChat)} fixed right-4 bottom-20 z-30 inline-flex min-h-12 items-center gap-2 px-4 font-semibold lg:bottom-6 lg:right-6 ${panelOpen ? "max-sm:hidden" : ""}`}
       >
         <RingIcon title={null} className="size-5" />
         {ASK_OASIS.openChat}

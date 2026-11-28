@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { buttonClasses, type ButtonVariant } from "@/components/ui/button-link";
+import { buttonClasses, labelOf, type ButtonVariant } from "@/components/ui/button-link";
 import { CTA } from "@/content/site";
 import { useBooking } from "./booking-provider";
 
@@ -25,7 +25,7 @@ export function BookCallButton({ source, packageName, variant = "primary", class
       href="/contact"
       data-no-ripple
       data-cta={source}
-      className={buttonClasses(variant, className)}
+      className={buttonClasses(variant, className, labelOf(children ?? CTA.primary))}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();

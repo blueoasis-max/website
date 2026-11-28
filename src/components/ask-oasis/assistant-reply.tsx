@@ -116,7 +116,7 @@ function BookingAction({ packageId, inPanel, id }: { packageId: string | null; i
     return (
       <button
         type="button"
-        className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm")}
+        className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm", ASK_OASIS.showTimes)}
         onClick={() => {
           setShowCalendar(true);
           track("booking_opened", { source: SOURCE, package: pkg?.bookingName ?? "" });
@@ -151,7 +151,7 @@ function HandoffAction({ action }: { action: Extract<AskAction, { type: "handoff
           href={direct}
           target="_blank"
           rel="noopener noreferrer"
-          className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm")}
+          className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm", ASK_OASIS.handoff[action.channel === "whatsapp" ? "whatsapp" : "sms"])}
         >
           {ASK_OASIS.handoff[action.channel === "whatsapp" ? "whatsapp" : "sms"]}
           <span className="sr-only"> (opens in a new tab)</span>
@@ -159,7 +159,7 @@ function HandoffAction({ action }: { action: Extract<AskAction, { type: "handoff
       ) : (
         <>
           <p className="text-sm">{ASK_OASIS.handoff.notConnected[action.channel]}</p>
-          <a href={mailto} className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm")}>
+          <a href={mailto} className={buttonClasses("primary", "min-h-11 w-full px-4 text-sm", ASK_OASIS.handoff.email)}>
             {ASK_OASIS.handoff.email}
           </a>
           {action.channel !== "email" ? (
