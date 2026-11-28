@@ -9,9 +9,10 @@ const BASE =
 // The hover and focus effect (a soft gradient fill with a glow beneath, adapted
 // from button.md) lives in globals.css under .bo-btn; each variant sets its colours.
 const VARIANTS: Record<ButtonVariant, string> = {
-  // Blue_Oasis_Colours.md: the accent (Tangerine by day, Ember by night) with Deep Navy
-  // text, and outline buttons in Oasis Blue by day, Sky Blue by night.
-  primary: "bo-btn-primary bg-accent text-accent-ink",
+  // Filled buttons in calm brand colours (Oasis Blue with white text by day, Sand with
+  // Deep Navy text by night; the founders asked on 28 Nov 2026 for less Tangerine), and
+  // outline buttons in Oasis Blue by day, Sky Blue by night (Blue_Oasis_Colours.md).
+  primary: "bo-btn-primary bg-cta text-cta-ink",
   secondary: "bo-btn-secondary border border-outline text-outline",
 };
 

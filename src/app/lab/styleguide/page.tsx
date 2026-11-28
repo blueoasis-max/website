@@ -23,7 +23,7 @@ const STAGES: { stage: Stage; label: string; when: string }[] = [
 
 /** The semantic roles of Blue_Oasis_Colours.md, section 3. */
 const ROLES: Exclude<keyof SiteTokens, "borderAlpha">[] = [
-  "bg", "surface", "text", "textMuted", "heading", "link", "accent", "accentInk", "highlight",
+  "bg", "surface", "text", "textMuted", "heading", "link", "cta", "ctaInk", "accent", "accentInk", "highlight",
   "highlightInk", "panel", "panelInk", "outline", "border", "focusRing", "bubble",
 ];
 

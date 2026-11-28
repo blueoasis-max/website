@@ -34,7 +34,11 @@ export type SiteTokens = {
   heading: RGB;
   /** Links (always underlined in running text) */
   link: RGB;
-  /** Primary button and headline highlight, and the text on it */
+  /** Filled buttons (book a call, send), and the text on them. Calm brand colours:
+   *  the founders asked on 28 Nov 2026 for the accent to be less prominent. */
+  cta: RGB;
+  ctaInk: RGB;
+  /** Tangerine / Ember: small details only (status dot, the hero dusk glow), and the text on it */
   accent: RGB;
   accentInk: RGB;
   /** Badges and chips, and the text on them */
@@ -67,6 +71,8 @@ const DAY: SiteTokens = {
   textMuted: [74, 74, 85],
   heading: BLUE,
   link: BLUE,
+  cta: BLUE,
+  ctaInk: WHITE,
   accent: [255, 122, 61],
   accentInk: NAVY,
   highlight: WHITE,
@@ -88,6 +94,8 @@ const NIGHT: SiteTokens = {
   textMuted: [185, 195, 214],
   heading: WHITE,
   link: [111, 168, 255],
+  cta: SAND,
+  ctaInk: NAVY,
   accent: [255, 138, 76],
   accentInk: NAVY,
   highlight: [255, 210, 63],

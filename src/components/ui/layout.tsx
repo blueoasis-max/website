@@ -59,7 +59,7 @@ export function Card({ className = "", ...props }: ComponentProps<"div">) {
 export function Badge({ className = "", ...props }: ComponentProps<"span">) {
   return (
     <span
-      className={`inline-flex items-center rounded-[6px] border border-line bg-bg px-2.5 py-1 text-sm font-semibold text-ink night:border-transparent night:bg-highlight night:text-highlight-ink ${className}`}
+      className={`inline-flex items-center rounded-[6px] border border-line bg-bg px-2.5 py-1 text-sm font-semibold text-ink ${className}`}
       {...props}
     />
   );

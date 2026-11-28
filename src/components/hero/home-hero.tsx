@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
@@ -13,10 +13,10 @@ import { useResolvedTheme } from "@/lib/use-theme";
 
 /**
  * The Home hero (build document, section 6, moment 1), built from the
- * founders' "hero - 1.md" (scroll-morph hero), kept to its layout, colours and
- * timing. Photo cards scatter in, line up and close into a circle around a
- * short line, then, as the visitor scrolls, open into an arc along the bottom
- * while the headline, supporting line and buttons fade in above it.
+ * founders' "hero - 1.md" (scroll-morph hero), kept to its layout and timing.
+ * Photo cards scatter in, line up and close into a circle around a short line,
+ * then, as the visitor scrolls, open into an arc along the bottom while the
+ * headline, supporting line and buttons fade in above it.
  *
  * Changes from the original, each for usability or honesty:
  * - Scrolling drives the morph through a sticky section, not by capturing the
@@ -26,8 +26,15 @@ import { useResolvedTheme } from "@/lib/use-theme";
  *   stock images, and their backs show the ring O instead of "View Details"
  *   (the cards don't link anywhere).
  * - With reduced motion or Pause, the finished arc is shown still.
- * - Colours follow the site theme (Blue_Oasis_Colours.md, 28 November 2026): the
- *   founders' approved palette replaces the component's own greys.
+ * - Colours follow the site theme (Blue_Oasis_Colours.md).
+ * - The layout is measured so nothing overlaps (founders, 28 November 2026):
+ *   the opening line is sized to fit inside the ring, "Scroll to explore" sits
+ *   below it, and the arc is placed under the headline and buttons (with
+ *   smaller cards on short screens).
+ * - A ripple ending (founders, 28 November 2026; the brand idea "The ripple"):
+ *   over the last stretch of scrolling the cards sink into rings of water that
+ *   spread from the arc, and the glow fades into the page colour, so the hero
+ *   flows into the next section without an edge.
  */
 
 export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
@@ -37,23 +44,56 @@ type Target = { x: number; y: number; rotation: number; scale: number; opacity: 
 const IMG_WIDTH = 60;
 const IMG_HEIGHT = 85;
 const TOTAL_IMAGES = 20;
-/** Virtual scroll range of the original component. */
-const MAX_SCROLL = 3000;
-/** Page scroll (px) that plays the whole virtual range. */
-const TRACK = 2000;
+/** Virtual scroll range: the original component's 3000, plus 600 for the ripple ending. */
+const MAX_SCROLL = 3600;
+const SHUFFLE_END = 3000;
+/** Page scroll (px) that plays the whole virtual range (2000 px per 3000, as before). */
+const TRACK = 2400;
+/** The ripple rings: when each starts within the ending (0–1). */
+const RINGS = [0, 0.2, 0.4];
 
 const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * t;
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+/** Rounded so the server and the browser write the same transform (no hydration mismatch). */
+const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
- * Hero background (Blue_Oasis_Colours.md, section 4): the page ground with a soft glow
+ * Hero glow (Blue_Oasis_Colours.md, section 4), over the page ground: a soft glow
  * rising from the bottom edge — blue water by day, a tangerine glow at dusk, a faint
  * ember in early night and Sky Blue moonlight at night. Values come from the theme
  * (--hero-base, --hero-glow, --hero-glow-amt; STAGE_PALETTES in src/lib/lagos-time.ts).
  */
-const HERO_BACKGROUND: CSSProperties = {
+const HERO_GLOW: CSSProperties = {
   background:
-    "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--hero-glow) calc(var(--hero-glow-amt) * 100%), transparent), transparent 70%), var(--hero-base)",
+    "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--hero-glow) calc(var(--hero-glow-amt) * 100%), transparent), transparent 70%)",
 };
+
+/** One ripple ring: grows from the arc and fades as the ending plays. */
+function Ripple({
+  progress,
+  delay,
+  x,
+  y,
+  width,
+  height,
+}: {
+  progress: MotionValue<number>;
+  delay: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}) {
+  const p = useTransform(progress, [delay, delay + 0.6], [0, 1], { clamp: true });
+  const scale = useTransform(p, [0, 1], [0.04, 1]);
+  const opacity = useTransform(p, [0, 0.02, 1], [0, 0.55, 0]);
+  return (
+    <motion.div
+      className="absolute rounded-[50%] border-[1.5px] border-heading"
+      style={{ left: x, top: y, width, height, x: "-50%", y: "-50%", scale, opacity }}
+    />
+  );
+}
 
 function FlipCard({ src, target, still }: { src: string; target: Target; still: boolean }) {
   return (
@@ -100,19 +140,11 @@ export function HomeHero({ images }: Props) {
 
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [introPhase, setIntroPhase] = useState<AnimationPhase>("scatter");
-  const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
-
-  // --- Container size ---
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) setContainerSize({ width: entry.contentRect.width, height: entry.contentRect.height });
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const [containerSize, setContainerSize] = useState({ width: 0, height: 0, visible: 0 });
+  /** Bottom edge of the headline, line and buttons, measured from the top of the stage. */
+  const [contentBottom, setContentBottom] = useState(0);
 
   // The sticky stage sits below the site header.
   useEffect(() => {
@@ -124,6 +156,35 @@ export function HomeHero({ images }: Props) {
     ro.observe(header);
     update();
     return () => ro.disconnect();
+  }, []);
+
+  // --- Stage size, and where the arc content ends ---
+  useEffect(() => {
+    const el = containerRef.current;
+    const content = contentRef.current;
+    if (!el || !content) return;
+    const measure = () => {
+      const header = parseFloat(sectionRef.current?.style.getPropertyValue("--hdr") || "0") || 0;
+      // The phone "Book a call" bar covers the bottom of the screen.
+      const bar = document.querySelector<HTMLElement>(".bo-book-bar");
+      const covered = bar && bar.offsetParent !== null ? bar.offsetHeight : 0;
+      setContainerSize({
+        width: el.clientWidth,
+        height: el.clientHeight,
+        visible: Math.min(el.clientHeight, window.innerHeight - header - covered),
+      });
+      // offsetTop/offsetHeight ignore the fade-in transform.
+      setContentBottom(content.offsetTop + content.offsetHeight);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(content);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   // --- Virtual scroll, driven by how far the page has scrolled through the section ---
@@ -156,8 +217,12 @@ export function HomeHero({ images }: Props) {
   const morphProgress = useTransform(virtualScroll, [0, 600], [0, 1]);
   const smoothMorph = useSpring(morphProgress, { stiffness: 40, damping: 20 });
   // 2. Scroll rotation (shuffling) after the morph.
-  const scrollRotate = useTransform(virtualScroll, [600, 3000], [0, 360]);
+  const scrollRotate = useTransform(virtualScroll, [600, SHUFFLE_END], [0, 360]);
   const smoothScrollRotate = useSpring(scrollRotate, { stiffness: 40, damping: 20 });
+  // 3. The ripple ending: 0 -> 1 over the last stretch.
+  const endProgress = useTransform(virtualScroll, [SHUFFLE_END, MAX_SCROLL], [0, 1]);
+  const smoothEnd = useSpring(endProgress, { stiffness: 40, damping: 20 });
+  const glowOpacity = useTransform(smoothEnd, [0, 1], [1, 0]);
 
   // --- Mouse parallax ---
   const mouseX = useMotionValue(0);
@@ -197,7 +262,13 @@ export function HomeHero({ images }: Props) {
           const v = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
           return v - Math.floor(v);
         };
-        return { x: (r(1) - 0.5) * 1500, y: (r(2) - 0.5) * 1000, rotation: (r(3) - 0.5) * 180, scale: 0.6, opacity: 0 };
+        return {
+          x: round1((r(1) - 0.5) * 1500),
+          y: round1((r(2) - 0.5) * 1000),
+          rotation: round1((r(3) - 0.5) * 180),
+          scale: 0.6,
+          opacity: 0,
+        };
       }),
     [],
   );
@@ -206,24 +277,51 @@ export function HomeHero({ images }: Props) {
   const [morphValue, setMorphValue] = useState(0);
   const [rotateValue, setRotateValue] = useState(0);
   const [parallaxValue, setParallaxValue] = useState(0);
+  const [endValue, setEndValue] = useState(0);
   useEffect(() => {
     const a = smoothMorph.on("change", setMorphValue);
     const b = smoothScrollRotate.on("change", setRotateValue);
     const c = smoothMouseX.on("change", setParallaxValue);
+    const d = smoothEnd.on("change", setEndValue);
     return () => {
       a();
       b();
       c();
+      d();
     };
-  }, [smoothMorph, smoothScrollRotate, smoothMouseX]);
+  }, [smoothMorph, smoothScrollRotate, smoothMouseX, smoothEnd]);
   const morph = still ? 1 : morphValue;
   const rotate = still ? 0 : rotateValue;
   const parallax = still ? 0 : parallaxValue;
+  const end = still ? 0 : clamp(endValue, 0, 1);
 
   // --- Content opacity: fades in once the arc has formed ---
   const contentOpacity = useTransform(smoothMorph, [0.8, 1], [0, 1]);
   const contentY = useTransform(smoothMorph, [0.8, 1], [20, 0]);
   const contentShown = morph > 0.6;
+
+  // --- Layout (measured, so nothing overlaps) ---
+  const { width: W, height: H, visible: visibleH } = containerSize;
+  const isMobile = W < 768;
+  const minDimension = Math.min(W, H);
+  // The ring stays inside the screen, and the opening line fits inside the ring.
+  const circleRadius = Math.max(0, Math.min(minDimension * (isMobile ? 0.37 : 0.35), 350, W / 2 - IMG_HEIGHT / 2 - 8));
+  const innerRadius = Math.max(0, circleRadius - IMG_HEIGHT / 2 - 10);
+  const introStyle: CSSProperties = W
+    ? { maxWidth: Math.round(innerRadius * 1.6), fontSize: Math.round(clamp(innerRadius * 0.19, 18, 36)) }
+    : {};
+  // The arc sits under the headline and buttons: its top card starts a gap below
+  // them, at the original size where at least 60% of it shows, smaller otherwise.
+  // (Before the content is measured, the original placement is used.)
+  const gap = isMobile ? 28 : 40;
+  const cardTop = contentBottom + gap;
+  const fullScale = isMobile ? 1.4 : 1.8;
+  const arcScale = contentBottom ? clamp((visibleH - cardTop) / (0.6 * IMG_HEIGHT), 0.8, fullScale) : fullScale;
+  const arcApexY = contentBottom ? cardTop + (IMG_HEIGHT * arcScale) / 2 - H / 2 : H * (isMobile ? 0.35 : 0.25);
+  // The ripple spreads from the top card, flattened so it never reaches the buttons.
+  const rippleY = H / 2 + arcApexY;
+  const rippleWidth = W * 1.25;
+  const rippleHeight = Math.max(40, Math.min(rippleWidth * 0.3, 2 * (rippleY - contentBottom - 12)));
 
   // Keyboard users tabbing into the buttons are scrolled to where they show.
   const revealForFocus = () => {
@@ -244,11 +342,22 @@ export function HomeHero({ images }: Props) {
     >
       <div
         ref={containerRef}
-        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden"
-        style={HERO_BACKGROUND}
+        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden bg-[var(--hero-base)]"
       >
-        <div className="flex h-full w-full flex-col items-center justify-center [perspective:1000px]">
-          {/* Intro text (fades out) */}
+        {/* The glow (water by day, moonlight at night); it fades into the page colour at the end. */}
+        <motion.div aria-hidden="true" className="absolute inset-0" style={{ ...HERO_GLOW, opacity: still ? 1 : glowOpacity }} />
+
+        {/* The ripple ending: rings of water spreading from the arc. */}
+        {!still && W ? (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            {RINGS.map((delay) => (
+              <Ripple key={delay} progress={smoothEnd} delay={delay} x={W / 2} y={rippleY} width={rippleWidth} height={rippleHeight} />
+            ))}
+          </div>
+        ) : null}
+
+        <div className="relative flex h-full w-full flex-col items-center justify-center [perspective:1000px]">
+          {/* Intro text (fades out), sized to fit inside the ring */}
           <div className="pointer-events-none absolute top-1/2 z-0 flex -translate-y-1/2 flex-col items-center justify-center px-4 text-center">
             <motion.p
               initial={still ? false : { opacity: 0, y: 20, filter: "blur(10px)" }}
@@ -258,23 +367,28 @@ export function HomeHero({ images }: Props) {
                   : { opacity: 0, filter: "blur(10px)" }
               }
               transition={still ? { duration: 0 } : { duration: 1 }}
-              className="max-w-[11rem] text-2xl font-medium tracking-tight text-balance text-ink md:max-w-none md:text-4xl"
+              style={introStyle}
+              className="text-[18px] leading-tight font-medium tracking-tight text-balance text-ink"
             >
               {copy.eyebrow}
             </motion.p>
-            <motion.p
-              aria-hidden="true"
-              initial={still ? false : { opacity: 0 }}
-              animate={phase === "circle" && morph < 0.5 ? { opacity: 0.5 - morph } : { opacity: 0 }}
-              transition={still ? { duration: 0 } : { duration: 1, delay: 0.2 }}
-              className="mt-4 text-xs font-bold tracking-[0.2em] text-muted uppercase"
-            >
-              {copy.scrollHint}
-            </motion.p>
           </div>
+
+          {/* Scroll hint, below the ring */}
+          <motion.p
+            aria-hidden="true"
+            initial={still ? false : { opacity: 0 }}
+            animate={phase === "circle" && morph < 0.5 ? { opacity: 0.5 - morph } : { opacity: 0 }}
+            transition={still ? { duration: 0 } : { duration: 1, delay: 0.2 }}
+            style={visibleH ? { top: visibleH - 40 } : { bottom: 24 }}
+            className="pointer-events-none absolute z-0 text-xs font-bold tracking-[0.2em] text-muted uppercase"
+          >
+            {copy.scrollHint}
+          </motion.p>
 
           {/* Arc content (fades in) */}
           <motion.div
+            ref={contentRef}
             style={{ opacity: still ? 1 : contentOpacity, y: still ? 0 : contentY }}
             onFocus={revealForFocus}
             className="pointer-events-none absolute top-[10%] z-10 flex flex-col items-center justify-center px-4 text-center"
@@ -303,11 +417,7 @@ export function HomeHero({ images }: Props) {
                 const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
                 target = { x: i * lineSpacing - lineTotalWidth / 2, y: 0, rotation: 0, scale: 1, opacity: 1 };
               } else {
-                const isMobile = containerSize.width < 768;
-                const minDimension = Math.min(containerSize.width, containerSize.height);
-
                 // A. Circle position
-                const circleRadius = Math.min(minDimension * 0.35, 350);
                 const circleAngle = (i / TOTAL_IMAGES) * 360;
                 const circleRad = (circleAngle * Math.PI) / 180;
                 const circlePos = {
@@ -316,10 +426,9 @@ export function HomeHero({ images }: Props) {
                   rotation: circleAngle + 90,
                 };
 
-                // B. Bottom arc position ("rainbow" arch, convex up)
-                const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
+                // B. Bottom arc position ("rainbow" arch, convex up), apex under the content
+                const baseRadius = Math.min(W, H * 1.5);
                 const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-                const arcApexY = containerSize.height * (isMobile ? 0.35 : 0.25);
                 const arcCenterY = arcApexY + arcRadius;
                 const spreadAngle = isMobile ? 100 : 130;
                 const startAngle = -90 - spreadAngle / 2;
@@ -334,16 +443,16 @@ export function HomeHero({ images }: Props) {
                   x: Math.cos(arcRad) * arcRadius + parallax,
                   y: Math.sin(arcRad) * arcRadius + arcCenterY,
                   rotation: currentArcAngle + 90,
-                  scale: isMobile ? 1.4 : 1.8,
+                  scale: arcScale,
                 };
 
-                // C. Interpolate (morph)
+                // C. Interpolate (morph); D. the ripple ending: the cards sink into the water.
                 target = {
                   x: lerp(circlePos.x, arcPos.x, morph),
-                  y: lerp(circlePos.y, arcPos.y, morph),
+                  y: lerp(circlePos.y, arcPos.y, morph) + end * 90,
                   rotation: lerp(circlePos.rotation, arcPos.rotation, morph),
-                  scale: lerp(1, arcPos.scale, morph),
-                  opacity: 1,
+                  scale: lerp(1, arcPos.scale, morph) * (1 - end * 0.25),
+                  opacity: 1 - end,
                 };
               }
 

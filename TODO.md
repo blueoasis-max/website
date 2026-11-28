@@ -49,6 +49,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   calculator removed from Home and Services, "Watch it work" removed from Services (Home keeps it until the founders'
   video arrives); the About founders section removed; the OASIS values and Services "How it works" animate once.
   New packages: `motion` and `lucide-react` (both named in the founders' component files).
+- Founders' feedback (28 Nov) applied: accents toned down (filled buttons Oasis Blue by day, Sand by night;
+  Tangerine/Ember for small details only; amendment noted at the top of `Blue_Oasis_Colours.md`), Ask Oasis
+  restyled as a chat window (inline and panel), hero layout made overlap-free, and a ripple ending added to the hero.
 - Colour system replaced by `Blue_Oasis_Colours.md` (Option B, "Desert Dusk" by day, "Desert Night" by night;
   approved 28 Nov): semantic tokens in `src/lib/theme.ts` and `globals.css`, the Lagos-time switch kept at 06:30 and
   18:30 (stages dawn / day / dusk by day, early night / night by night), hero, Ask Oasis, buttons, logo, Cal.com

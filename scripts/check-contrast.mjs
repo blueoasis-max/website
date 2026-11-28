@@ -73,7 +73,10 @@ const PAIRS = [
   ),
   { fg: "text", bg: "bubble", min: 4.5, what: "text on bubble (Ask Oasis visitor bubbles, chips)" },
   { fg: "heading", bg: "bubble", min: 4.5, what: "heading on bubble (chip labels)" },
-  { fg: "accentInk", bg: "accent", min: 4.5, what: "accent ink on accent (primary buttons)" },
+  { fg: "ctaInk", bg: "cta", min: 4.5, what: "button text on filled buttons (book a call, send)" },
+  { fg: "cta", bg: "bg", min: 3, what: "filled button shape against the page (WCAG 1.4.11)" },
+  { fg: "cta", bg: "surface", min: 3, what: "filled button shape against cards (WCAG 1.4.11)" },
+  { fg: "accentInk", bg: "accent", min: 4.5, what: "accent ink on accent (if text is ever set on it)" },
   { fg: "highlightInk", bg: "highlight", min: 4.5, what: "highlight ink on highlight (badges, active tab at night)" },
   { fg: "panelInk", bg: "panel", min: 4.5, what: "panel ink on panel (feature panels, active tab by day)" },
   { fg: "focusRing", bg: "bg", min: 3, what: "focus ring on bg" },
@@ -107,16 +110,14 @@ for (const [family, name] of [["light", "Day (Desert Dusk)"], ["dark", "Night (D
 
 console.log("\nEach stage at a glance");
 for (const [stage, tk] of Object.entries(SITE_TOKENS)) {
-  console.log(`info  ${stage.padEnd(7)}  text/bg ${ratio(tk.text, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/surface ${ratio(tk.link, tk.surface).toFixed(2)}  button ${ratio(tk.accentInk, tk.accent).toFixed(2)}`);
+  console.log(`info  ${stage.padEnd(7)}  text/bg ${ratio(tk.text, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/surface ${ratio(tk.link, tk.surface).toFixed(2)}  button ${ratio(tk.ctaInk, tk.cta).toFixed(2)}`);
 }
-const shape = worstOf((t) => Math.min(ratio(t.site.accent, t.site.bg), ratio(t.site.accent, t.site.surface)), "light");
-console.log(
-  `info  Tangerine button shape against Sand/White: ${shape.r.toFixed(2)}:1. WCAG 1.4.11 doesn't require a boundary when the button's text label identifies it (Navy on Tangerine passes); the approved palette accepts this.`,
-);
+console.log("info  Tangerine / Ember are now small details only (status dot, the hero's dusk glow); filled buttons use the calm --cta colours.");
 
 console.log("\nButton hover gradients (globals.css, .bo-btn): worst case, day and night");
 const hoverPairs = [
-  { what: "primary button text on its hover end (accent toward highlight)", fg: (t) => t.site.accentInk, bg: (t) => mix(t.site.accent, t.site.highlight, 0.3) },
+  // globals.css: .bo-btn-primary eases toward Deep Navy by day (75%) and white by night (45%).
+  { what: "filled button text on its hover end", fg: (t) => t.site.ctaInk, bg: (t) => (t.family === "light" ? mix(t.site.cta, [11, 31, 63], 0.25) : mix(t.site.cta, [255, 255, 255], 0.55)) },
   { what: "outline button text on its hover end (bg tinted with outline)", fg: (t) => t.site.outline, bg: (t) => mix(t.site.bg, t.site.outline, 0.12) },
 ];
 for (const p of hoverPairs) {

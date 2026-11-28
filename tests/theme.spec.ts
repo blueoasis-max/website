@@ -33,12 +33,12 @@ test.describe("theme switch", () => {
     await expect(html).toHaveAttribute("data-hero-set", "night");
     expect(await bodyBg(page)).toBe(MIDNIGHT);
     expect(await themeColor(page)).toBe("#0B1F3F");
-    // Night: headings white, links Sky Blue, primary buttons Ember with Deep Navy text.
+    // Night: headings white, links Sky Blue, filled buttons Sand with Deep Navy text, Ember kept as a detail colour.
     const roles = await page.evaluate(() => {
       const cs = getComputedStyle(document.documentElement);
-      return ["--heading", "--link", "--accent", "--accent-ink"].map((v) => cs.getPropertyValue(v).trim());
+      return ["--heading", "--link", "--cta", "--cta-ink", "--accent"].map((v) => cs.getPropertyValue(v).trim());
     });
-    expect(roles).toEqual(["rgb(255 255 255)", "rgb(111 168 255)", "rgb(255 138 76)", "rgb(11 31 63)"]);
+    expect(roles).toEqual(["rgb(255 255 255)", "rgb(111 168 255)", "rgb(243 230 211)", "rgb(11 31 63)", "rgb(255 138 76)"]);
 
     await page.getByRole("main").getByTitle("Auto (Lagos time)", { exact: true }).click();
     await expect(html).toHaveAttribute("data-theme-pref", "auto");

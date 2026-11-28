@@ -34,6 +34,8 @@
   --color-muted: var(--text-muted);
   --color-heading: var(--heading);
   --color-link: var(--link);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-highlight: var(--highlight);
@@ -54,6 +56,8 @@
   --text-muted: #4a4a55;
   --heading: #004aad;
   --link: #004aad;
+  --cta: #004aad;
+  --cta-ink: #ffffff;
   --accent: #ff7a3d;
   --accent-ink: #0b1f3f;
   --highlight: #ffffff;
@@ -90,10 +94,11 @@
 }
 
 /* Buttons, adapted from button.md (the gradient menu): on hover and keyboard focus a
-   soft gradient fades in over the button, with a blurred glow beneath it. Primary buttons
-   are the accent (Tangerine by day, Ember by night) with Deep Navy text, easing toward the
-   highlight colour (white by day, Moon Yellow by night); outline buttons are Oasis Blue by
-   day and Sky Blue by night, filling with a faint tint. Labels always show, and each
+   soft gradient fades in over the button, with a blurred glow beneath it. Filled buttons
+   are Oasis Blue with white text by day and Sand with Deep Navy text by night, deepening
+   toward the text colour on hover (the founders asked on 28 November 2026 for calmer
+   buttons than Tangerine / Ember); outline buttons are Oasis Blue by day and Sky Blue by
+   night, filling with a faint tint. Labels always show, and each
    gradient end keeps the label's contrast at WCAG AA (checked in check-contrast). In the
    components layer, so utilities such as `fixed` on a button still win. */
 @layer components {
@@ -139,9 +144,12 @@
     opacity: 0;
   }
   .bo-btn-primary {
-    --btn-from: var(--color-accent);
-    --btn-to: color-mix(in srgb, var(--color-accent) 70%, var(--color-highlight));
-    --btn-glow: 0.45;
+    --btn-from: var(--color-cta);
+    --btn-to: color-mix(in srgb, var(--color-cta) 75%, #0b1f3f);
+    --btn-glow: 0.3;
+  }
+  html[data-theme="night"] .bo-btn-primary {
+    --btn-to: color-mix(in srgb, var(--color-cta) 45%, #ffffff);
   }
   .bo-btn-secondary {
     --btn-from: var(--color-bg);
@@ -400,4 +408,10 @@ html[data-family="dark"] .bo-form {
   --f-primary-fg: #171717;
   --f-destructive: #f87171;
   --f-required: #f87171;
+}
+
+/* Ask Oasis message box: the focus ring goes round the whole pill, not the bare text area. */
+.bo-composer:has(textarea:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }

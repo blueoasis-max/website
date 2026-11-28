@@ -102,7 +102,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={mailto(request ?? { source: "dialog" })}
-                className="bo-btn bo-btn-primary inline-flex min-h-12 items-center justify-center rounded-brand bg-accent px-6 font-semibold text-accent-ink"
+                className="bo-btn bo-btn-primary inline-flex min-h-12 items-center justify-center rounded-brand bg-cta px-6 font-semibold text-cta-ink"
               >
                 Email {CONTACT.email}
               </a>
