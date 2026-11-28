@@ -190,8 +190,18 @@
 
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */
 html[data-consent-open] .bo-book-bar,
-html[data-consent-open] .bo-ask-launcher {
+html[data-consent-open] .bo-ask-launcher,
+html[data-consent-needed] .bo-book-bar,
+html[data-consent-needed] .bo-ask-launcher {
   display: none;
+}
+/* The cookie banner in the page's HTML, before React starts: shown only when the <head>
+   script found no stored choice (src/lib/consent-script.ts). */
+.bo-consent-pending {
+  display: none;
+}
+html[data-consent-needed] .bo-consent-pending {
+  display: block;
 }
 
 /* Light/dark switch at 06:30 and 18:30 Lagos (or a theme choice): a short
@@ -409,7 +419,7 @@ html[data-family="dark"] .bo-p7 {
   --f-border: #e5e5e5;
   --f-input: #949494;
   --f-field: transparent;
-  --f-ring: #a1a1a1;
+  --f-ring: #737373; /* Blue Oasis: was #a1a1a1 at 50%; solid #737373 keeps the focus ring at 3:1 or more */
   --f-primary: #171717;
   --f-primary-fg: #fafafa;
   --f-destructive: #dc2626;

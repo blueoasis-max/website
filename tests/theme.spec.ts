@@ -6,12 +6,23 @@ const WHITE = "rgb(255, 255, 255)";
 const bodyBg = (page: import("@playwright/test").Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
+/** Picks a theme with the header switch (inside the menu on phones). */
+async function choose(page: import("@playwright/test").Page, isMobile: boolean, title: string) {
+  if (isMobile) {
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog", { name: "Menu" }).getByTitle(title, { exact: true }).click();
+    await page.keyboard.press("Escape");
+  } else {
+    await page.getByRole("banner").getByTitle(title, { exact: true }).filter({ visible: true }).click();
+  }
+}
+
 test.describe("theme switch", () => {
-  test("Light and Dark choices apply, persist across reloads, and Auto restores Lagos time", async ({ page }) => {
-    await page.goto("/lab/styleguide");
+  test("Light and Dark choices apply, persist across reloads, and Auto restores Lagos time", async ({ page, isMobile }) => {
+    await page.goto("/contact");
     const html = page.locator("html");
 
-    await page.getByRole("main").getByTitle("Light", { exact: true }).click();
+    await choose(page, isMobile, "Light");
     await expect(html).toHaveAttribute("data-theme-pref", "light");
     await expect(html).toHaveAttribute("data-family", "light");
     await expect(html).toHaveAttribute("data-hero-set", "day");
@@ -21,12 +32,12 @@ test.describe("theme switch", () => {
     await expect(html).toHaveAttribute("data-theme-pref", "light");
     expect(await bodyBg(page)).toBe(WHITE);
 
-    await page.getByRole("main").getByTitle("Dark", { exact: true }).click();
+    await choose(page, isMobile, "Dark");
     await expect(html).toHaveAttribute("data-family", "dark");
     await expect(html).toHaveAttribute("data-hero-set", "night");
     expect(await bodyBg(page)).toBe(NAVY);
 
-    await page.getByRole("main").getByTitle("Auto (Lagos time)", { exact: true }).click();
+    await choose(page, isMobile, "Auto (Lagos time)");
     await expect(html).toHaveAttribute("data-theme-pref", "auto");
     expect(await page.evaluate(() => localStorage.getItem("bo:theme"))).toBeNull();
   });

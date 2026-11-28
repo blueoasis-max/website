@@ -19,7 +19,7 @@ import type { EnquiryField } from "@/lib/contact-schema";
 const INITIAL: EnquiryState = { status: "idle" };
 
 const control =
-  "mt-2 flex w-full min-w-0 rounded-md border border-[var(--f-input)] bg-[var(--f-field)] px-3 py-1 text-base text-[var(--f-fg)] shadow-xs transition-[color,box-shadow] outline-none placeholder:text-[var(--f-mfg)] focus-visible:border-[var(--f-ring)] focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)]/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--f-destructive)] aria-invalid:ring-[var(--f-destructive)]/20 md:text-sm";
+  "mt-2 flex w-full min-w-0 rounded-md border border-[var(--f-input)] bg-[var(--f-field)] px-3 py-1 text-base text-[var(--f-fg)] shadow-xs transition-[color,box-shadow] outline-none placeholder:text-[var(--f-mfg)] focus-visible:border-[var(--f-ring)] focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)] disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--f-destructive)] aria-invalid:ring-[var(--f-destructive)]/20 md:text-sm";
 
 /** Grid span per field, as in the original layout (pairs, a row of three, full width). */
 const SPAN: Record<EnquiryField, string> = {
@@ -76,7 +76,7 @@ function Field({ name, state, type = "text", autoComplete, multiline, children }
         ) : null}
       </label>
       {children ? (
-        <select {...common} className={`${control} h-9`}>
+        <select {...common} className={`${control} h-9 focus:border-[var(--f-ring)] focus:ring-[3px] focus:ring-[var(--f-ring)]`}>
           {children}
         </select>
       ) : multiline ? (
@@ -99,7 +99,7 @@ function Field({ name, state, type = "text", autoComplete, multiline, children }
 }
 
 const button =
-  "inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)]/50 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)] disabled:pointer-events-none disabled:opacity-50";
 
 /** Booking request form, for visitors who'd rather send details than pick a time. */
 export function ContactForm({ title, intro }: { title: string; intro: string }) {
@@ -127,7 +127,7 @@ export function ContactForm({ title, intro }: { title: string; intro: string }) 
         <p className="mt-1 text-sm text-[var(--f-mfg)]">{intro}</p>
 
         <form action={formAction} noValidate className="mt-8">
-          <div ref={statusRef} tabIndex={-1} aria-live="polite" className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)]/50">
+          <div ref={statusRef} tabIndex={-1} aria-live="polite" className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--f-ring)]">
             {state.status === "invalid" ? (
               <div className="mb-6 rounded-md border border-[var(--f-destructive)] p-4 text-sm">
                 <p className="font-medium text-[var(--f-destructive)]">{FORM_STATUS.invalid}</p>

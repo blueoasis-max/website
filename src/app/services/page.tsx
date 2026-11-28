@@ -106,8 +106,9 @@ export default function ServicesPage() {
       </Section>
 
       {/* Growth retainers */}
-      <Section tone="alt" id="growth-retainers" labelledBy="retainers-title" className="scroll-mt-20">
-        <Eyebrow>{GROWTH_RETAINERS.name}</Eyebrow>
+      {/* Named by its label and heading together: the heading repeats the page title. */}
+      <Section tone="alt" id="growth-retainers" labelledBy="retainers-eyebrow retainers-title" className="scroll-mt-20">
+        <Eyebrow id="retainers-eyebrow">{GROWTH_RETAINERS.name}</Eyebrow>
         <Heading id="retainers-title" className="mt-4">
           {GROWTH_RETAINERS.headline}
         </Heading>

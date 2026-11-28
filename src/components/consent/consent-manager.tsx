@@ -45,18 +45,23 @@ export function ConsentManager() {
 
   const firstVisit = Boolean(GA_MEASUREMENT_ID) && consent === null;
   const visible = consent !== undefined && (firstVisit || settingsOpen);
+  // Before hydration the choice isn't known yet: the banner is in the HTML, hidden, and
+  // the <head> script (src/lib/consent-script.ts) shows it at first paint if no choice is
+  // stored, so it doesn't wait for React to start.
+  const pending = consent === undefined && Boolean(GA_MEASUREMENT_ID);
 
   useEffect(() => {
     const root = document.documentElement;
     if (visible) root.dataset.consentOpen = "";
     else delete root.dataset.consentOpen;
-  }, [visible]);
+    if (consent !== undefined) delete root.dataset.consentNeeded;
+  }, [visible, consent]);
 
   useEffect(() => {
     if (settingsOpen) headingRef.current?.focus();
   }, [settingsOpen]);
 
-  if (!visible) return null;
+  if (!visible && !pending) return null;
 
   const close = () => {
     setSettingsOpen(false);
@@ -71,7 +76,7 @@ export function ConsentManager() {
     <section
       aria-labelledby="consent-title"
       onKeyDown={(e) => settingsOpen && e.key === "Escape" && close()}
-      className="fixed inset-x-3 bottom-3 z-30 rounded-brand border border-line bg-surface p-5 text-ink shadow-[0_12px_40px_rgb(11_31_63/0.25)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
+      className={`${pending ? "bo-consent-pending " : ""}fixed inset-x-3 bottom-3 z-30 rounded-brand border border-line bg-surface p-5 text-ink shadow-[0_12px_40px_rgb(11_31_63/0.25)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md`}
     >
       <h2
         id="consent-title"

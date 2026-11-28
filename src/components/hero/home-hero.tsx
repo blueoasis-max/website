@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { RingIcon } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -111,20 +111,53 @@ function Ripple({
   );
 }
 
-function FlipCard({ src, target, still }: { src: string; target: Target; still: boolean }) {
+/**
+ * One photo card. Its position is a plain CSS transform, so the browser moves it on the
+ * compositor (Blue Oasis, for speed on phones; the original animated each card in
+ * JavaScript). During the intro the cards glide between scatter, line and circle on a
+ * CSS transition with a little overshoot, like the original spring; once the visitor
+ * scrolls, they follow the scroll-smoothed arc directly. Hovering flips a card to its
+ * ring-O back.
+ */
+const FlipCard = memo(function FlipCard({
+  src,
+  x,
+  y,
+  rotation,
+  scale,
+  opacity,
+  mode,
+}: {
+  src: string;
+  x: number;
+  y: number;
+  rotation: number;
+  scale: number;
+  opacity: number;
+  /** glide: intro transitions; follow: tracks the scroll; still: no motion at all. */
+  mode: "glide" | "follow" | "still";
+}) {
   return (
-    <motion.div
-      initial={false}
-      animate={{ x: target.x, y: target.y, rotate: target.rotation, scale: target.scale, opacity: target.opacity }}
-      transition={still ? { duration: 0 } : { type: "spring", stiffness: 40, damping: 15 }}
-      style={{ position: "absolute", width: IMG_WIDTH, height: IMG_HEIGHT, transformStyle: "preserve-3d", perspective: "1000px" }}
-      className="group"
+    <div
+      className="group absolute"
+      style={{
+        width: IMG_WIDTH,
+        height: IMG_HEIGHT,
+        transformStyle: "preserve-3d",
+        perspective: "1000px",
+        transform: `translate3d(${round1(x)}px, ${round1(y)}px, 0) rotate(${round1(rotation)}deg) scale(${Math.round(scale * 1000) / 1000})`,
+        opacity,
+        transition:
+          mode === "glide"
+            ? "transform 1.7s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 1s ease"
+            : mode === "follow"
+              ? "opacity 0.4s ease"
+              : "none",
+      }}
     >
-      <motion.div
-        className="relative h-full w-full"
+      <div
+        className={`relative h-full w-full ${mode === "still" ? "" : "transition-transform duration-[600ms] ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover:[transform:rotateY(180deg)]"}`}
         style={{ transformStyle: "preserve-3d" }}
-        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
-        whileHover={still ? undefined : { rotateY: 180 }}
       >
         {/* Front face */}
         <div className="absolute inset-0 h-full w-full overflow-hidden rounded-xl bg-gray-200 shadow-lg" style={{ backfaceVisibility: "hidden" }}>
@@ -138,10 +171,10 @@ function FlipCard({ src, target, still }: { src: string; target: Target; still: 
         >
           <RingIcon title={null} className="w-5 text-[#6FA8FF]" />
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
-}
+});
 
 type Props = {
   images: HeroImageSets;
@@ -314,7 +347,12 @@ export function HomeHero({ images }: Props) {
   // --- Content opacity: fades in once the arc has formed ---
   const contentOpacity = useTransform(smoothMorph, [0.8, 1], [0, 1]);
   const contentY = useTransform(smoothMorph, [0.8, 1], [20, 0]);
-  const contentShown = morph > 0.6;
+  // Keyboard focus inside the headline block shows it at once (no waiting on the fade).
+  const [focusInside, setFocusInside] = useState(false);
+  const contentShown = morph > 0.6 || focusInside;
+
+  // Cards glide during the intro and follow the scroll once it starts.
+  const cardMode: "glide" | "follow" | "still" = still ? "still" : morph > 0.002 || rotate > 0.01 || end > 0 ? "follow" : "glide";
 
   // --- Layout (measured, so nothing overlaps) ---
   const { width: W, height: H, visible: visibleH } = containerSize;
@@ -410,8 +448,14 @@ export function HomeHero({ images }: Props) {
           {/* Arc content (fades in) */}
           <motion.div
             ref={contentRef}
-            style={{ opacity: still ? 1 : contentOpacity, y: still ? 0 : contentY }}
-            onFocus={revealForFocus}
+            style={{ opacity: still || focusInside ? 1 : contentOpacity, y: still || focusInside ? 0 : contentY }}
+            onFocus={() => {
+              setFocusInside(true);
+              revealForFocus();
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusInside(false);
+            }}
             className="pointer-events-none absolute top-[10%] z-10 flex flex-col items-center justify-center px-4 text-center"
           >
             <h1 id="hero-title" className="mb-4 max-w-[20ch] text-3xl font-semibold tracking-tight text-balance text-heading md:text-5xl">
@@ -477,7 +521,18 @@ export function HomeHero({ images }: Props) {
                 };
               }
 
-              return <FlipCard key={i} src={src} target={target} still={still} />;
+              return (
+                <FlipCard
+                  key={i}
+                  src={src}
+                  x={target.x}
+                  y={target.y}
+                  rotation={target.rotation}
+                  scale={target.scale}
+                  opacity={target.opacity}
+                  mode={cardMode}
+                />
+              );
             })}
           </div>
         </div>

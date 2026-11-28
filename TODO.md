@@ -131,7 +131,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 ## Launch checklist
 
-- [ ] Remove `/lab/styleguide` (`noindex` and blocked in `robots.txt` meanwhile).
+- [x] Remove `/lab/styleguide` (removed 28 Nov; `/lab/` stays blocked in `robots.txt`).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
 - [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, Resend email +
@@ -141,6 +141,24 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
 - [ ] With approval: private GitHub repository under the Blue Oasis organisation; Vercel project (Pro plan before
       going live); domain and DNS (keep the existing email MX records).
+
+## Measured results (28 Nov 2026, local production build, after the speed and accessibility pass)
+
+- Lighthouse mobile, two runs per page: home 66, pricing 70, services 69–71, about 73–87, contact 69–71;
+  accessibility, best practices and SEO 100 on every page. Largest content painted at 0.9–1.6 s everywhere (home was
+  6.7 s: the cookie banner, the largest element on a first visit, only appeared once React had started; it is now in
+  the HTML and shown by a <head> script). Layout shift about 0. Total blocking time varies widely between identical
+  runs on this busy machine (about: 0.5 s and 1.7 s), so the 90 target can't be confirmed locally: measure with
+  PageSpeed Insights on the deployed preview. What remains is mostly React starting each page (shared by all pages).
+- Fixed in this pass: the footer hills no longer paint during page load (they paint in idle time, in slices sized to
+  about 8 ms on the device, starting a few seconds after load or when the footer is within about two screens); the hero cards move with CSS transitions instead of 20 JavaScript animations; Lagos time
+  is plain arithmetic (it ran on every render); the cookie banner shows at first paint.
+- Accessibility sweep (axe, WCAG 2.2 A/AA plus best practices, every page, day and night, desktop and phone): no
+  issues. Keyboard walk on every page: every focus stop on screen with a visible focus indicator (fixed: footer links
+  hidden behind the entrance animation, hero buttons still fading in, the contact form's dropdown in Safari, and the
+  form's focus ring strengthened to 3:1). One heading 1 per page, no skipped levels, every image and control named.
+  Duplicate section name on Services fixed. WebKit (Safari's engine) checked; Firefox could not run on this machine
+  (missing Microsoft Visual C++ runtime) and a real screen reader (NVDA/VoiceOver) was not available — both still to do.
 
 ## Measured results (27 Nov 2026, local production build)
 

@@ -58,18 +58,8 @@ export const HERO_KEYS: StageKeys = [
 // imports and no references to anything outside its own body or parameters.
 
 export function lagosMinutes(date: Date = new Date()): number {
-  try {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Africa/Lagos",
-      hour: "numeric",
-      minute: "numeric",
-      hourCycle: "h23",
-    }).formatToParts(date);
-    const h = Number(parts.find((p) => p.type === "hour")?.value);
-    const m = Number(parts.find((p) => p.type === "minute")?.value);
-    if (Number.isFinite(h) && Number.isFinite(m)) return h * 60 + m;
-  } catch {}
-  // Lagos is UTC+1 all year (no daylight saving).
+  // Lagos is UTC+1 all year (West Africa Time, no daylight saving), so plain arithmetic
+  // is exact and far cheaper than building an Intl formatter on every call.
   return ((date.getUTCHours() + 1) % 24) * 60 + date.getUTCMinutes();
 }
 

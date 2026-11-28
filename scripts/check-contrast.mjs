@@ -132,8 +132,8 @@ for (const [family, p] of Object.entries(P7)) {
 }
 
 const FORM = {
-  light: { bg: "#ffffff", fg: "#0a0a0a", mfg: "#737373", input: hex("#949494"), primary: "#171717", primaryFg: "#fafafa", red: "#dc2626" },
-  dark: { bg: "#0a0a0a", fg: "#fafafa", mfg: "#a1a1a1", input: over("#ffffff", 0.35, hex("#0a0a0a")), primary: "#e5e5e5", primaryFg: "#171717", red: "#f87171" },
+  light: { bg: "#ffffff", fg: "#0a0a0a", mfg: "#737373", input: hex("#949494"), ring: "#737373", primary: "#171717", primaryFg: "#fafafa", red: "#dc2626" },
+  dark: { bg: "#0a0a0a", fg: "#fafafa", mfg: "#a1a1a1", input: over("#ffffff", 0.35, hex("#0a0a0a")), ring: "#737373", primary: "#e5e5e5", primaryFg: "#171717", red: "#f87171" },
 };
 console.log("\nContact form (shadcn form palette, on its own panel)");
 for (const [family, p] of Object.entries(FORM)) {
@@ -142,6 +142,7 @@ for (const [family, p] of Object.entries(FORM)) {
   row(`${family}: hints and placeholders`, ratio(hex(p.mfg), bg), 4.5);
   row(`${family}: required asterisk and error text`, ratio(hex(p.red), bg), 4.5);
   row(`${family}: field edges`, ratio(p.input, bg), 3);
+  row(`${family}: focus ring`, ratio(hex(p.ring), bg), 3);
   row(`${family}: submit button text`, ratio(hex(p.primaryFg), hex(p.primary)), 4.5);
 }
 

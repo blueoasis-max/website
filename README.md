@@ -79,11 +79,6 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 - **Buttons** share one hover/focus effect (`.bo-btn` in `src/app/globals.css`, variants in
   `src/components/ui/button-link.tsx`).
 
-## Internal pages (not public)
-
-`/lab/styleguide` shows every colour role and component in all four palettes. It is `noindex` and blocked in
-`robots.txt`; remove it before launch.
-
 ## Logo files
 
 `logo/` holds the vector-traced originals. `public/brand/` holds SVGO-optimised copies, and

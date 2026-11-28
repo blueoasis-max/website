@@ -10,6 +10,7 @@ import { MobileBookBar } from "@/components/site/mobile-book-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeController } from "@/components/theme/theme-controller";
+import { consentScript } from "@/lib/consent-script";
 import { motionPreferenceScript } from "@/lib/motion-script";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${montserrat.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionPreferenceScript + themeScript + consentScript }} />
       </head>
       <body className="min-h-full">
         <a

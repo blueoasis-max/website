@@ -1300,6 +1300,13 @@ html[data-motion="paused"] .mrf-root .mrf-draw { stroke-dashoffset: 0; transitio
 html:not([data-family]) .mrf-root .mrf-rule,
 html[data-motion="paused"] .mrf-root .mrf-rule { transform: none; transition: none; }
 html[data-motion="paused"] .mrf-root .mrf-hero { transform: none; }
+/* Blue Oasis: keyboard focus inside the footer shows everything at once, so a focused
+   link is never hidden behind the entrance (which waits for the hills to paint). */
+.mrf-root:focus-within .mrf-wi { transform: none; transition: none; }
+.mrf-root:focus-within .mrf-acc .mrf-wi { clip-path: inset(-20% -10% -30% -5%); filter: none; opacity: 1; transform: none; transition: none; }
+.mrf-root:focus-within .mrf-r { opacity: 1; transform: none; filter: none; transition: none; }
+.mrf-root:focus-within .mrf-draw { stroke-dashoffset: 0; transition: none; }
+.mrf-root:focus-within .mrf-rule { transform: none; transition: none; }
 html[data-motion="paused"] .mrf-root .mrf-stem { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .mrf-root .mrf-wi { transform: none; }
@@ -1492,6 +1499,7 @@ export default function MeadowRiseFooter({
     // the page never stalls; the horizon line is the progress bar.
     type Job = { i: number; c: HTMLCanvasElement; g: CanvasRenderingContext2D; img: ImageData; o: MrfPaintOptions; w: number; h: number; col: number }
     let job = null as Job | null
+    let slice = 8
     const startJob = (i: number) => {
       const spec = specs[i]
       let minC = Infinity
@@ -1528,8 +1536,14 @@ export default function MeadowRiseFooter({
           building++
           continue
         }
-        const next = Math.min(job.w, job.col + 40)
+        // Blue Oasis: each slice sizes itself to take about 8 ms on this device, so even a
+        // slow phone never gets a long task from painting.
+        const next = Math.min(job.w, job.col + slice)
+        const s0 = performance.now()
         mrfPaintLayer(job.img.data, job.w, job.h, job.o, job.col, next)
+        const took = performance.now() - s0
+        if (took > 8 && slice > 2) slice = Math.max(2, slice >> 1)
+        else if (took < 3 && slice < 64) slice = Math.min(64, slice * 2)
         job.col = next
         if (job.col >= job.w) {
           job.g.putImageData(job.img, 0, 0)
@@ -1686,18 +1700,35 @@ export default function MeadowRiseFooter({
       ctx.fillRect(0, H - overlap * 0.05, W, SH - H + overlap * 0.05 + 1)
     }
 
+    // Blue Oasis: off-screen, the ridges paint only while the browser is idle, starting a
+    // few seconds after the page has loaded (or as soon as the footer is within about two
+    // screens), so the footer never competes with the page loading and is usually ready
+    // by the time it is reached; once it is in view, painting runs on every frame as before.
+    let idle = 0
+    let near = false
+    const ric =
+      window.requestIdleCallback ||
+      ((cb: IdleRequestCallback) => window.setTimeout(() => cb({ didTimeout: false, timeRemaining: () => 8 }), 60))
+    const cic = window.cancelIdleCallback || window.clearTimeout
+    const idleWork = (d: IdleDeadline) => {
+      idle = 0
+      if (visible || building >= n || !near) return
+      work(Math.min(10, Math.max(1, d.timeRemaining() - 2)))
+      if (building < n && !visible) idle = ric(idleWork)
+    }
+
     const tick = (now: number) => {
       raf = 0
       const o = opts.current
-      // Painting carries on off-screen, so the footer is ready by the time it is reached.
+      // Painting carries on off-screen (in idle time), so the footer is ready by the time it is reached.
       const busy = building < n
-      if (busy) work(revealAt.current === null ? 14 : visible ? 8 : 6)
+      if (busy && visible) work(revealAt.current === null ? 14 : 8)
       if (revealAt.current === null && seenAt !== null && building >= n && (reduced || now - seenAt > 650)) {
         revealAt.current = reduced ? -1e9 : now
         setInView(true)
       }
       if (!visible) {
-        if (busy) raf = requestAnimationFrame(tick)
+        if (busy && near && !idle) idle = ric(idleWork)
         return
       }
       if (o.scrollParallax && !reduced) {
@@ -1723,7 +1754,7 @@ export default function MeadowRiseFooter({
     }
 
     const wake = () => {
-      if (!raf && (visible || building < n)) raf = requestAnimationFrame(tick)
+      if (!raf && (visible || (near && building < n))) raf = requestAnimationFrame(tick)
     }
 
     const onMove = (e: PointerEvent) => {
@@ -1764,13 +1795,37 @@ export default function MeadowRiseFooter({
       { threshold: [0, 0.12, 0.3] },
     )
     io.observe(root)
+    const nearIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          near = true
+          nearIo.disconnect()
+      window.clearTimeout(loadTimer)
+      window.removeEventListener("load", afterLoad)
+          wake()
+        }
+      },
+      { rootMargin: "200% 0px 200% 0px" },
+    )
+    nearIo.observe(root)
+    let loadTimer = 0
+    const afterLoad = () => {
+      loadTimer = window.setTimeout(() => {
+        near = true
+        wake()
+      }, 3000)
+    }
+    if (document.readyState === "complete") afterLoad()
+    else window.addEventListener("load", afterLoad, { once: true })
     wake()
 
     return () => {
       cancelAnimationFrame(raf)
+      if (idle) cic(idle)
       window.clearTimeout(rebuildTimer)
       ro.disconnect()
       io.disconnect()
+      nearIo.disconnect()
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
       window.removeEventListener("scroll", onScroll)

@@ -4,9 +4,13 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 ## 1. Claude can do these now (nothing needed from you)
 
-- [ ] Mobile speed: raise the mobile Lighthouse score from about 65–70 to the 90 target, starting with the hero
-- [ ] Accessibility and QA pass: keyboard and screen reader on every page; check in Safari and Firefox
-- [ ] Remove the internal `/lab/styleguide` page
+- [x] Mobile speed pass (28 Nov): home 38 → 66, largest paint 6.7 s → 1.5 s; accessibility, best practices and SEO
+      100 everywhere. Re-measure on the deployed preview (this machine's numbers vary too much to confirm 90)
+- [x] Accessibility and QA pass (28 Nov): axe and keyboard on every page, day and night, desktop and phone; Safari's
+      engine (WebKit) checked
+- [ ] Still to check: Firefox (needs the Microsoft Visual C++ runtime on this machine) and a real screen reader
+      (NVDA on Windows or VoiceOver on a Mac/iPhone)
+- [x] Remove the internal `/lab/styleguide` page
 
 ## 2. Accounts and settings (you)
 

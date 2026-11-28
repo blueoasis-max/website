@@ -50,7 +50,15 @@ test("Watch it work advances step by step as the visitor scrolls", async ({ page
 
 test("a blue ripple covers the page on navigation, then clears", async ({ page }) => {
   await page.goto("/about");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Pricing", exact: true }).click();
+  // The footer links show once the footer has risen in; click when a visitor could see them.
+  const footerLink = page.getByRole("contentinfo").getByRole("link", { name: "Pricing", exact: true });
+  await footerLink.scrollIntoViewIfNeeded();
+  await expect(page.locator(".mrf-root")).toHaveClass(/mrf-in/, { timeout: 20_000 });
+  // …and once its staggered entrance has finished moving the links into place.
+  await page.waitForFunction(() =>
+    document.querySelector(".mrf-root")!.getAnimations({ subtree: true }).every((a) => !(a instanceof CSSTransition)),
+  );
+  await footerLink.click();
   await expect(page.locator(".bo-ripple")).toBeAttached();
   await expect(page).toHaveURL(/\/pricing$/);
   await expect(page.locator(".bo-ripple")).toHaveCount(0, { timeout: 6000 });
