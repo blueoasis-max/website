@@ -93,7 +93,7 @@ Good to know:
 4. Go to **Event Types** → **New** and create:
    - Title: `Free strategy call`
    - URL: `strategy-call`
-   - Duration: still to be decided (the length of the free strategy call is an open item)
+   - Duration: **30 minutes**
 5. In that event, go to **Advanced** → **Booking questions** and add the qualifying questions from the build
    document. The website pre-fills the package question, so its identifier must be exactly `package`:
 

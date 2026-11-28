@@ -97,7 +97,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           <div className="space-y-5 p-5 sm:p-6">
             <p className="text-lg leading-relaxed">
               Online booking is being set up. In the meantime, email us and we&apos;ll arrange a time that suits you —
-              the call is free and there&apos;s no obligation.
+              the call takes 30 minutes, it&apos;s free and there&apos;s no obligation.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <a

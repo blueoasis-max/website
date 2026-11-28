@@ -27,6 +27,11 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - Wording kept: "Quoted after your free strategy call" and the Nigerian contracts FAQ answer.
 - GSAP/Lenis stay out for now. Ask Oasis will use the Claude API (Phase 11, not started).
 - Phase 10 built without keys: everything reads `.env.local` (see `.env.example` and `SETUP-INTEGRATIONS.md`).
+- Ripple corridor hero text restored in the build document (sections 6, 7, 8.4, 12). Dusk timing decided: hero water
+  warm tint from 17:00, site dark at 18:30, full night by 20:00. The free strategy call is **30 minutes** (shown on
+  the Contact page and in the booking dialog). `.env.local` created from `.env.example` (all values empty).
+- `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
+  notes.
 
 ## Hero experiment (in progress)
 
@@ -107,18 +112,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Lawyer review of the privacy policy and terms (and business registration details)
 - [ ] GitHub organisation/account for the repository
 - [ ] Domain registrar and DNS access for blueoasis.me (and where its email is hosted)
-- [ ] Length of the free strategy call
 - [ ] Privacy policy and terms text
 
-## Noted inconsistencies (founders to fix in the build document)
-
-- **Hero:** the build document replaced on 28 Nov describes only the original "ripple hero". The approved "ripple
-  corridor" text (sections 6, 7, 8.4 and 12, including the photo-licence open item) is gone, as if an older copy was
-  edited. The site still has the corridor hero the founders approved. Please confirm, and restore the corridor text
-  if it should stay.
-- **Dusk timing:** section 8.4 lists dusk as 17:00–18:30 but also puts the light-to-dark crossover at 18:30, with dusk
-  in the dark family. Implemented as: the hero water turns dusk (warm tint) 17:00–18:30; the page stays light until
-  18:30, then opens in dusk colours and blends to night by 20:00.
+## Noted inconsistencies (resolved)
 
 - Rate card, last row: the site says "Quoted after your free strategy call" (confirmed by the founders 28 Nov).
 

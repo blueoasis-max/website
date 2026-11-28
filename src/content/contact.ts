@@ -2,11 +2,11 @@
 
 export const CONTACT_PAGE = {
   metaDescription:
-    "Book a free strategy call with Blue Oasis. No cost, no obligation — we learn about your business and recommend what fits.",
+    "Book a free strategy call with Blue Oasis: 30 minutes, no cost, no obligation. We learn about your business and recommend what fits.",
   eyebrow: "Contact",
   title: "Let's talk growth.",
   intro:
-    "Book your free strategy call — no cost, no obligation. We'll learn about your business and recommend the package that fits.",
+    "Book your free strategy call: 30 minutes, no cost, no obligation. We'll learn about your business and recommend the package that fits.",
   bookingHeading: "Book your free strategy call",
   bookingLive:
     "Pick a time that suits you. Times show in your own time zone; the calendar is provided by Cal.com.",
