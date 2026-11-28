@@ -31,6 +31,8 @@ import { useResolvedTheme } from "@/lib/use-theme";
  *   the opening line is sized to fit inside the ring, "Scroll to explore" sits
  *   below it, and the arc is placed under the headline and buttons (with
  *   smaller cards on short screens).
+ * - A ripple as the cards close into the ring (founders, 28 November 2026): two
+ *   rings of water spread out from it, once.
  * - A ripple ending (founders, 28 November 2026; the brand idea "The ripple"):
  *   over the last stretch of scrolling the cards sink into rings of water that
  *   spread from the arc, and the glow fades into the page colour, so the hero
@@ -67,6 +69,24 @@ const HERO_GLOW: CSSProperties = {
   background:
     "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--hero-glow) calc(var(--hero-glow-amt) * 100%), transparent), transparent 70%)",
 };
+
+/** When the cards close into the ring, two rings of water spread out from it, once. */
+function RingRipple({ size }: { size: number }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      {[0.9, 1.4].map((delay) => (
+        <motion.div
+          key={delay}
+          className="absolute rounded-full border-[1.5px] border-heading"
+          style={{ width: size, height: size }}
+          initial={{ scale: 0.92, opacity: 0 }}
+          animate={{ scale: 2.1, opacity: [0, 0.5, 0] }}
+          transition={{ delay, duration: 2.4, ease: [0.22, 1, 0.36, 1], opacity: { delay, duration: 2.4, times: [0, 0.08, 1] } }}
+        />
+      ))}
+    </div>
+  );
+}
 
 /** One ripple ring: grows from the arc and fades as the ending plays. */
 function Ripple({
@@ -304,8 +324,10 @@ export function HomeHero({ images }: Props) {
   const { width: W, height: H, visible: visibleH } = containerSize;
   const isMobile = W < 768;
   const minDimension = Math.min(W, H);
-  // The ring stays inside the screen, and the opening line fits inside the ring.
-  const circleRadius = Math.max(0, Math.min(minDimension * (isMobile ? 0.37 : 0.35), 350, W / 2 - IMG_HEIGHT / 2 - 8));
+  // The ring stays inside the visible screen, clear of the scroll hint below it, and
+  // the opening line fits inside the ring.
+  const clearOfHint = visibleH ? visibleH - 52 - H / 2 - IMG_HEIGHT / 2 : Infinity;
+  const circleRadius = Math.max(0, Math.min(minDimension * (isMobile ? 0.37 : 0.35), 350, W / 2 - IMG_HEIGHT / 2 - 8, clearOfHint));
   const innerRadius = Math.max(0, circleRadius - IMG_HEIGHT / 2 - 10);
   const introStyle: CSSProperties = W
     ? { maxWidth: Math.round(innerRadius * 1.6), fontSize: Math.round(clamp(innerRadius * 0.19, 18, 36)) }
@@ -346,6 +368,9 @@ export function HomeHero({ images }: Props) {
       >
         {/* The glow (water by day, moonlight at night); it fades into the page colour at the end. */}
         <motion.div aria-hidden="true" className="absolute inset-0" style={{ ...HERO_GLOW, opacity: still ? 1 : glowOpacity }} />
+
+        {/* The ring closes: a ripple spreads from it (played once, with motion allowed). */}
+        {!still && phase === "circle" && W ? <RingRipple size={circleRadius * 2 + IMG_HEIGHT} /> : null}
 
         {/* The ripple ending: rings of water spreading from the arc. */}
         {!still && W ? (
