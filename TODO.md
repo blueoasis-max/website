@@ -72,8 +72,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Watch it work: rebuild the animation to match the founders' video once it arrives.
 - [ ] Real-device check of the new hero (it re-renders 20 cards per frame while morphing) and the footer hills
       (painting time and battery on a mid-range Android).
-- [ ] Keep or remove the gradient extras Claude added (build document, section 5, "Gradient colours"): the Home
-      statistics, the Services "How it works" steps, and the bars on the two Home offer cards.
+- [x] Gradient extras Claude added (Home statistics, Services "How it works" steps, Home offer card bars): kept
+      (founders liked the result, 28 Nov).
 - [ ] Decide later whether the pricing switcher and contact form should take the brand colours (they keep the
       founders' component colours for now).
 - [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
