@@ -94,18 +94,33 @@ Good to know:
    - Title: `Free strategy call`
    - URL: `strategy-call`
    - Duration: **30 minutes**
-5. In that event, go to **Advanced** → **Booking questions** and add the qualifying questions from the build
-   document. The website pre-fills the package question, so its identifier must be exactly `package`:
+5. In that event, go to **Advanced** → **Booking questions** and add the qualifying questions. The website relies on
+   the **identifiers**, so they must be exactly as below, in lower case with underscores. You can word the questions
+   however you like.
 
-   | Question | Type | Identifier |
+   | Identifier | What it asks | Used by the website |
    | --- | --- | --- |
-   | Phone or WhatsApp number | Phone | `phone` |
-   | Business type / industry | Short text | `industry` |
-   | Team size | Select: 1 / 2–10 / 11–50 / 50+ | `team-size` |
-   | Main goal | Long text | `goal` |
-   | Monthly budget range | Short text | `budget` |
-   | Country | Short text | `country` |
-   | Package you're interested in (optional) | Short text, not required | `package` |
+   | `business_name` | Business name | Column `business_name` in the Bookings tab |
+   | `industry` | Business type / industry | Column `industry` |
+   | `team_size` | Team size (1 / 2–10 / 11–50 / 50+) | Column `team_size` |
+   | `country` | Country | Column `country` |
+   | `main_goal` | Main goal | Column `main_goal` |
+   | `budget` | Monthly budget range | Column `budget` |
+   | `package` | Package you're interested in | **Pre-filled** from the package card, and column `package` |
+   | `whatsapp` | WhatsApp number | Column `whatsapp` |
+   | `notes` | Cal.com's built-in "Additional notes" field | Column `notes` |
+
+   About `package`:
+   - Make it a **Short text** question, not required, so visitors who don't come from a package card can leave it
+     empty.
+   - The website fills it in with one of these exact values: `AI follow-up`, `Growth retainers` (the two offer
+     cards on the home page), `AI follow-up — Starter setup`, `AI follow-up — Care plan`, `AI follow-up — Premium`,
+     `Growth retainer — Foundation`, `Growth retainer — Growth` or `Growth retainer — Scale & Authority`.
+   - If you'd rather make it a dropdown (Select), its options must match those values character for character,
+     dashes included. Otherwise Cal.com leaves it empty.
+
+   If you add, remove or rename a question's identifier later, tell us. The list lives in `src/lib/cal-questions.ts`.
+   Until it's updated, an extra question still reaches the sheet, in a column at the end named after its identifier.
 
 6. Copy the event's link, for example `https://cal.com/blueoasis/strategy-call`. Put only the part after `cal.com/`
    into `NEXT_PUBLIC_CAL_LINK` (`blueoasis/strategy-call`), then restart. **Test it:**
@@ -120,8 +135,16 @@ Good to know:
       - Subscriber URL: `https://blueoasis.me/api/cal-webhook`, or the preview address while testing;
       - Triggers: **Booking created**, **Booking rescheduled**, **Booking cancelled**;
       - Secret: the same value as `CAL_WEBHOOK_SECRET`.
-   3. Each booking then adds a row to the **Bookings** tab, with the answers, the time in Lagos, and which button and
-      package it came from.
+   3. Each booking, reschedule or cancellation then adds a row to the **Bookings** tab. The columns, in order:
+      - `Received (Lagos time)`, `Event` (Booked, Rescheduled or Cancelled), `Call time (Lagos time)`, `Name`,
+        `Email`, `Visitor time zone`;
+      - one column per booking question, headed with its identifier: `business_name`, `industry`, `team_size`,
+        `country`, `main_goal`, `budget`, `package`, `whatsapp`, `notes`;
+      - `Booked from (website)` (which button was pressed), `Package (website)` (the package card it came from, even
+        if the visitor changed the `package` answer), `Cancellation reason` and `Booking ID`.
+
+      The headings are created automatically by the first booking. Every row has every column, so they stay in this
+      order. If you already have a Bookings tab from an earlier test, delete it first so the headings start fresh.
 8. Optional: under **Workflows**, add email reminders (for example 24 hours before) to reduce no-shows. The build
    document also asks for WhatsApp (Nigeria) or SMS (US) reminders. Check whether your Cal.com plan includes them.
 

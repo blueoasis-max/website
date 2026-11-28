@@ -4,7 +4,9 @@
  * Receives contact-form enquiries and Cal.com bookings from blueoasis.me and
  * adds each one as a row in this spreadsheet: enquiries in the "Enquiries" tab,
  * bookings in the "Bookings" tab. Tabs and column headings are created
- * automatically.
+ * automatically from the first row the website sends. The Bookings columns
+ * (including one per Cal.com booking question, headed with its identifier) are
+ * set in src/lib/integrations/cal-booking.ts on the website, not here.
  *
  * Setup (full steps in SETUP-INTEGRATIONS.md):
  *   1. In the Google Sheet: Extensions → Apps Script. Delete the sample code

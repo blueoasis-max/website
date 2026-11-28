@@ -1,6 +1,8 @@
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CAL_BOOKING_QUESTIONS } from "../src/lib/cal-questions";
+import { bookingRow } from "../src/lib/integrations/cal-booking";
 import { expectNoSeriousA11yViolations } from "./helpers";
 import { expect, test } from "./fixtures";
 import { TEST_CAL_SECRET, TEST_GA_ID } from "./test-env";
@@ -130,6 +132,63 @@ test.describe("cookie consent and Google Analytics", () => {
   });
 });
 
+test.describe("Cal.com booking row for the lead log", () => {
+  test("puts each booking question under its Cal.com identifier, in a fixed column order", () => {
+    const row = bookingRow("BOOKING_CREATED", "2026-12-02T09:00:00.000Z", {
+      uid: "abc",
+      startTime: "2026-12-03T10:00:00.000Z",
+      attendees: [{ name: "Ada", email: "ada@example.com", timeZone: "Africa/Lagos" }],
+      responses: {
+        name: { label: "Your name", value: "Ada" },
+        email: { label: "Email", value: "ada@example.com" },
+        business_name: { label: "Business name", value: "Ada's Salon" },
+        industry: { label: "Industry", value: "Beauty" },
+        team_size: { label: "Team size", value: "2–10" },
+        country: { label: "Country", value: "Nigeria" },
+        main_goal: { label: "Main goal", value: "Reply faster" },
+        budget: { label: "Budget", value: "Under $500" },
+        package: { label: "Package", value: "AI follow-up — Starter setup" },
+        whatsapp: { label: "WhatsApp", value: "+2348000000000" },
+        notes: { label: "Additional notes", value: "Mornings are best" },
+        how_heard: { label: "How did you hear about us?", value: "A friend" },
+      },
+      metadata: { source: "pricing-ai-starter", package: "AI follow-up — Starter setup" },
+    });
+    expect(Object.keys(row)).toEqual([
+      "Received (Lagos time)",
+      "Event",
+      "Call time (Lagos time)",
+      "Name",
+      "Email",
+      "Visitor time zone",
+      ...CAL_BOOKING_QUESTIONS,
+      "Booked from (website)",
+      "Package (website)",
+      "Cancellation reason",
+      "Booking ID",
+      "how_heard",
+    ]);
+    expect(row).toMatchObject({
+      Event: "Booked",
+      "Call time (Lagos time)": "3 Dec 2026, 11:00",
+      business_name: "Ada's Salon",
+      team_size: "2–10",
+      whatsapp: "+2348000000000",
+      package: "AI follow-up — Starter setup",
+      notes: "Mornings are best",
+      "Booked from (website)": "pricing-ai-starter",
+      how_heard: "A friend",
+    });
+  });
+
+  test("keeps every column, empty, when questions weren't answered", () => {
+    const row = bookingRow("BOOKING_CANCELLED", undefined, { uid: "x", cancellationReason: "Clash" });
+    for (const id of CAL_BOOKING_QUESTIONS) expect(row[id]).toBe("");
+    expect(row.Event).toBe("Cancelled");
+    expect(row["Cancellation reason"]).toBe("Clash");
+  });
+});
+
 test.describe("Cal.com booking webhook", () => {
   const sign = (body: string, secret = TEST_CAL_SECRET) => createHmac("sha256", secret).update(body).digest("hex");
   const booking = JSON.stringify({
@@ -139,7 +198,12 @@ test.describe("Cal.com booking webhook", () => {
       uid: "test-uid",
       startTime: "2026-12-03T10:00:00.000Z",
       attendees: [{ name: "Test Visitor", email: "visitor@example.com", timeZone: "America/New_York" }],
-      responses: { name: { label: "Your name", value: "Test Visitor" }, goal: { label: "Main goal", value: "More leads" } },
+      responses: {
+        name: { label: "Your name", value: "Test Visitor" },
+        business_name: { label: "Business name", value: "Test Clinic" },
+        main_goal: { label: "Main goal", value: "More leads" },
+        package: { label: "Package", value: "AI follow-up — Care plan" },
+      },
       metadata: { source: "hero", package: "Care plan" },
     },
   });

@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing and the length of the free strategy call decided).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided).
 >
 > **Maintenance:** this copy in the repository is the master. The founders send changes as notes, and Claude applies them here. Don't replace this file with a whole new copy.
 
@@ -354,7 +354,7 @@ The site exists to turn visitors into booked strategy calls. Four features do th
 ### 8.1 Booking a strategy call (the only conversion)
 - **Embedded booking calendar** (**Cal.com** — decided) on the Contact page, inside Ask Oasis, and in a modal opened by every "Book a call" button. Visitors never leave the site.
 - Shows available slots in the **visitor's own time zone** (the booking tool handles conversion), with Blue Oasis availability set in Lagos time.
-- **Qualifying questions at booking:** business type/industry, team size (1 / 2–10 / 11–50 / 50+), main goal, monthly budget range, country, and the package they're interested in (pre-filled if they came from a package card).
+- **Qualifying questions at booking** (set up in Cal.com; identifiers in brackets): business name (`business_name`), business type/industry (`industry`), team size, 1 / 2–10 / 11–50 / 50+ (`team_size`), country (`country`), main goal (`main_goal`), monthly budget range (`budget`), the package they're interested in (`package`, pre-filled if they came from a package card), WhatsApp number (`whatsapp`), plus Cal.com's own additional-notes field (`notes`). Each answer is logged in the Google Sheet under its identifier.
 - **Confirmation and reminders** by email, plus WhatsApp (Nigeria) or SMS (US) if the tool supports it — reduce no-shows.
 - Bookings go to the founders' calendar, are emailed to blueoasis@blueoasis.me, and are logged as a row in a **Google Sheet** (the lead log — no separate CRM for now).
 - Track as the primary conversion event in analytics (`booking_completed`), with the source (hero, pricing card, Ask Oasis, calculator).

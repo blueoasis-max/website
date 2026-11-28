@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { calNamespace, onCalEvent } from "@/lib/cal-embed";
+import { CAL_PACKAGE_QUESTION } from "@/lib/cal-questions";
 import { CAL_LINK, CAL_PAGE_URL } from "@/lib/public-config";
 
 type Props = {
@@ -20,7 +21,8 @@ const LOAD_TIMEOUT_MS = 15_000;
 /**
  * The Cal.com booking calendar, inline. Times show in the visitor's own time
  * zone (Cal.com handles that). The package and source travel with the booking
- * as metadata, and the package also pre-fills the "package" booking question.
+ * as metadata, and the package also pre-fills the `package` booking question
+ * (Cal.com pre-fills a question from a URL parameter named after its identifier).
  * If Cal.com can't load (offline, blocked), the visitor gets a direct link and
  * the email address instead of an empty box.
  */
@@ -67,7 +69,7 @@ export function CalInline({ namespace, source, packageName, className = "" }: Pr
       config: {
         theme: dark ? "dark" : "light",
         "metadata[source]": source,
-        ...(packageName ? { "metadata[package]": packageName, package: packageName } : {}),
+        ...(packageName ? { "metadata[package]": packageName, [CAL_PACKAGE_QUESTION]: packageName } : {}),
       },
     });
 

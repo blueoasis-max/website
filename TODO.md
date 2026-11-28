@@ -30,6 +30,10 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - Ripple corridor hero text restored in the build document (sections 6, 7, 8.4, 12). Dusk timing decided: hero water
   warm tint from 17:00, site dark at 18:30, full night by 20:00. The free strategy call is **30 minutes** (shown on
   the Contact page and in the booking dialog). `.env.local` created from `.env.example` (all values empty).
+- Cal.com "Free strategy call" event set up by the founders (30 minutes) with booking question identifiers
+  `business_name`, `industry`, `team_size`, `country`, `main_goal`, `budget`, `package`, `whatsapp`, plus
+  `notes`. The website pre-fills `package`; the Bookings tab has one column per identifier
+  (`src/lib/cal-questions.ts`).
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
   notes.
 
