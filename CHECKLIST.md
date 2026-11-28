@@ -14,7 +14,7 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 ## 2. Accounts and settings (you)
 
-- [ ] Look at the new hero, pricing switcher, contact form and footer in your own browser
+- [x] Look at the new hero, pricing switcher, contact form and footer in your own browser (28 Nov, on a phone too)
 - [ ] Send Claude the video for the "Watch it work" animation
 - [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
