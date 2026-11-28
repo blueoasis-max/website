@@ -51,7 +51,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           onClose();
         }
       }}
-      className="fixed inset-0 z-40 flex flex-col bg-bg text-ink sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(42rem,calc(100dvh-2rem))] sm:w-[26rem] sm:rounded-brand sm:border sm:border-line sm:shadow-[0_12px_40px_rgb(11_31_63/0.28)] lg:right-6 lg:bottom-6"
+      className="fixed inset-0 z-40 flex flex-col bg-surface text-ink sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(42rem,calc(100dvh-2rem))] sm:w-[26rem] sm:rounded-brand sm:border sm:border-line sm:shadow-[0_12px_40px_rgb(11_31_63/0.28)] lg:right-6 lg:bottom-6"
     >
       <header className="flex items-center gap-3 border-b border-line px-4 py-3">
         <RingIcon title={null} className="size-6 shrink-0 text-heading" />
@@ -72,7 +72,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           onClick={onClose}
-          className="grid size-10 shrink-0 place-items-center rounded-[6px] text-heading hover:bg-alt"
+          className="grid size-10 shrink-0 place-items-center rounded-[6px] text-heading hover:bg-bg"
         >
           <span aria-hidden="true" className="text-2xl leading-none">
             ×
@@ -82,7 +82,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
       </header>
 
       {personOpen ? (
-        <section aria-label={ASK_OASIS.personHeading} className="space-y-3 border-b border-line bg-alt px-4 py-3">
+        <section aria-label={ASK_OASIS.personHeading} className="space-y-3 border-b border-line bg-bg px-4 py-3">
           <p className="text-sm">{ASK_OASIS.personBody}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <BookCallButton source="ask-oasis-person" className="min-h-11 px-4 text-sm" />
@@ -94,7 +94,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
       ) : null}
 
       <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
-        <div className="rounded-brand bg-alt p-3 text-sm">
+        <div className="rounded-brand bg-bubble p-3 text-sm">
           <p>{ASK_OASIS.greeting}</p>
         </div>
         {messages.length === 0 ? (
@@ -104,7 +104,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
                 <button
                   type="button"
                   onClick={() => submit(c.question)}
-                  className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-left text-sm font-semibold text-heading hover:bg-alt"
+                  className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-left text-sm font-semibold text-heading hover:bg-bg"
                 >
                   {c.label}
                 </button>
@@ -115,12 +115,12 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         <ol className="space-y-4">
           {messages.map((m) =>
             m.role === "user" ? (
-              <li key={m.id} className="ml-8 rounded-brand bg-btn px-3 py-2 text-btn-ink">
+              <li key={m.id} className="ml-8 rounded-brand bg-bubble px-3 py-2 text-ink">
                 <span className="sr-only">You: </span>
                 <span className="whitespace-pre-line">{m.text}</span>
               </li>
             ) : (
-              <li key={m.id} className="mr-4">
+              <li key={m.id} className="mr-4 rounded-brand border border-ink/25 bg-surface px-3 py-2">
                 <span className="sr-only">Ask Oasis: </span>
                 <AssistantReply message={m} inPanel />
               </li>
@@ -156,12 +156,12 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
             }}
             placeholder={ASK_OASIS.panelPlaceholder}
             aria-describedby={noticeId}
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-brand border border-line bg-surface px-3 py-2 text-base"
+            className="max-h-32 min-h-11 flex-1 resize-none rounded-brand border border-line bg-bg px-3 py-2 text-base"
           />
           <button
             type="submit"
             disabled={busy || !text.trim()}
-            className="bo-btn bo-btn-primary min-h-11 shrink-0 rounded-brand bg-btn px-4 text-sm font-semibold text-btn-ink disabled:cursor-not-allowed disabled:opacity-60"
+            className="bo-btn bo-btn-primary min-h-11 shrink-0 rounded-brand bg-accent px-4 text-sm font-semibold text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? ASK_OASIS.sending : ASK_OASIS.send}
           </button>

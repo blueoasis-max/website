@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API; hero water removed, footer call to action set over rising ridges, new button and pricing styles; later the same day: hero rebuilt from the founders' `hero - 1.md`, their pricing, contact and footer components used as is, prices shown in US dollars only, every offer shown on Home, the calculator and the founders section removed, the OASIS values and "How it works" animated).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API; hero water removed, footer call to action set over rising ridges, new button and pricing styles; later the same day: hero rebuilt from the founders' `hero - 1.md`, their pricing, contact and footer components used as is, prices shown in US dollars only, every offer shown on Home, the calculator and the founders section removed, the OASIS values and "How it works" animated; colour system replaced by `Blue_Oasis_Colours.md`, Option B "Desert Dusk" / "Desert Night").
 >
 > **Maintenance:** this copy in the repository is the master. The founders send changes as notes, and Claude applies them here. Don't replace this file with a whole new copy.
 
@@ -164,34 +164,16 @@ Website build · Landing page design · Email marketing setup · CRM integration
 | `blue-oasis-logo.png` / `-white.png` | Transparent 2000 px PNGs for email, documents and social |
 
   These were vector-traced from the original 432 px PNG; they are good for web use. **Swap in the designer's original vector file if one exists**, and keep the same file names. The files have only a small margin — apply the clear-space rule in layout (CSS padding), not in the file.
-- **Theme behaviour:** header uses `blue-oasis-wordmark.svg` in day/dawn and `blue-oasis-wordmark-white.svg` in dusk/night (Section 8.4); footer always uses the white version on Deep Navy. Prefer inlining the SVG and setting `fill: currentColor` so the logo follows the theme colour automatically.
+- **Theme behaviour:** the header logo is Oasis Blue in the day palette and white in the night palette (Section 8.4; the `--heading` role in `Blue_Oasis_Colours.md`), inlined with `fill: currentColor`. The footer logo follows the footer's own colours.
 - Versions: Primary (Oasis Blue on white) · Reversed (white on Oasis Blue or Deep Navy) · Icon mark (ring O alone) for favicon and social avatars.
-- Rules: clear space ≥ cap height on all sides; min width 120 px; below 160 px wide drop the descriptor; only Oasis Blue, white or Deep Navy; never stretch, rotate, add effects or place on busy photos without a solid panel.
+- Rules: clear space ≥ cap height on all sides; min width 120 px; below 160 px wide drop the descriptor; only Oasis Blue, white or Deep Navy (Sky Blue for wordmark accents at night); never stretch, rotate, add effects or place on busy photos without a solid panel.
 
 ### Colours
+**The colour system lives in [`Blue_Oasis_Colours.md`](Blue_Oasis_Colours.md)** (approved 28 November 2026: Option B, **"Desert Dusk" by day and "Desert Night" by night**). It replaces the palette that was here; the old Mist Blue and the optional Oasis Aqua accent are retired. That file holds the day and night palettes, the semantic tokens components must use (`--bg`, `--surface`, `--text`, `--text-muted`, `--heading`, `--link`, `--accent`, `--accent-ink`, `--highlight`, `--panel`, `--outline`, `--border`, `--focus-ring`), how the palette moves through the Lagos day, the usage rules and the checked contrast pairs.
 
-| Token | Name | HEX | Use |
-| --- | --- | --- | --- |
-| `--color-primary` | Oasis Blue (from logo) | `#004AAD` | Logo, headings, buttons, links, key highlights |
-| `--color-white` | White | `#FFFFFF` | Page backgrounds, text on blue |
-| `--color-navy` | Deep Navy | `#0B1F3F` | Body text, footer, dark sections |
-| `--color-mist` | Mist Blue | `#E8F0FA` | Section backgrounds, cards, table rows |
-| `--color-accent` | Oasis Aqua (optional) | `#2EC4D6` | Small highlights, icons, charts — **never text on white** |
+In short: by day, Warm Sand pages (`#F3E6D3`), white cards, Oasis Blue (`#004AAD`) headings and links, Deep Navy (`#0B1F3F`) text and Tangerine (`#FF7A3D`) primary buttons; by night, a Midnight ground (`#0B1F3F`), Night Surface cards (`#14294F`), Sand text, white headings, Sky Blue (`#6FA8FF`) links and Ember (`#FF8A4C`) primary buttons, with Moon Yellow (`#FFD23F`) for small highlights. Accents always carry Deep Navy text, and Oasis Blue is never text on a dark background.
 
-Balance: ~60% white, 25% Oasis Blue, 10% Navy + Mist, 5% accent. Oasis Blue on white ≈ 8:1 contrast (passes WCAG AA/AAA).
-
-```css
-:root {
-  --color-primary: #004AAD;
-  --color-white:   #FFFFFF;
-  --color-navy:    #0B1F3F;
-  --color-mist:    #E8F0FA;
-  --color-accent:  #2EC4D6;
-  --font-heading:  'Montserrat', system-ui, sans-serif;
-  --font-body:     'Inter', system-ui, sans-serif;
-  --radius:        8px;
-}
-```
+Implementation: the tokens are set by `src/lib/theme.ts` (Lagos-time engine) and mapped to Tailwind in `src/app/globals.css`; `npm run check:contrast` checks every role pair, day and night.
 
 ### Typography (Google Fonts)
 
@@ -209,10 +191,10 @@ Headings in sentence case. Eyebrow labels echo the logo's "GROWTH & AUTOMATIONS"
 Calm, premium, in control — a clear source of strategy in a noisy market (the "oasis"). Generous white space, clean grids, flat design. Avoid gradients-heavy, glossy or hype aesthetics. Use real photography or clean illustration; no stock images of people presented as clients or team.
 
 ### Buttons (decided 28 November 2026)
-Labels always visible. On hover and keyboard focus a soft gradient fades in over the button (Oasis Blue easing into a touch of Oasis Aqua, or white into Aqua on dark backgrounds), with a blurred glow beneath it. Adapted from the founders' "gradient menu" reference (`button.md`), in brand colours only. Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
+Labels always visible. Primary buttons use the accent (Tangerine by day, Ember by night) with Deep Navy text; outline buttons are Oasis Blue by day and Sky Blue by night (`Blue_Oasis_Colours.md`). On hover and keyboard focus a soft gradient fades in over the button (the accent easing toward white by day or Moon Yellow by night; outline buttons fill with a faint tint), with a blurred glow beneath it. Adapted from the founders' "gradient menu" reference (`button.md`). Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
 
 ### Founders' components used as is (decided 28 November 2026)
-The founders asked for four supplied components to be used as designed, without recolouring them to the brand palette for now: the **hero** (`hero - 1.md`, scroll-morph hero: light grey background, grey type), the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks) and the **footer** (`cta.md`, "Meadow Rise Footer": green hills by day, a moonlit range in the dark theme, serif italic accent). They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
+The founders asked for supplied components to be used as designed, without recolouring them to the brand palette for now. Since 28 November 2026 the **hero** (`hero - 1.md`, scroll-morph hero) takes the new colour system (`Blue_Oasis_Colours.md`); these three still keep their own colours: the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks) and the **footer** (`cta.md`, "Meadow Rise Footer": green hills by day, a moonlit range in the dark theme, serif italic accent). They keep Blue Oasis content and the site's buttons (now Tangerine / Ember); only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
 
 ### Voice and tone
 A confident senior adviser who explains things simply.
@@ -241,6 +223,7 @@ The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis
 1. **Scroll-morph hero (Home; rebuilt 28 November 2026 from the founders' `hero - 1.md`, replacing the corridor).** Twenty portrait photo cards (water, oasis and lagoon scenes — no people) scatter in, line up and close into a circle around the line "Strategic digital growth" with "Scroll to explore". As the visitor scrolls, the circle opens into an arc along the bottom of the screen while the headline, subheading and buttons fade in above it; scrolling further shuffles the cards along the arc, and the arc leans gently toward the pointer. Hovering a card flips it to show the ring O. The hero stays on screen (sticky) while it plays, then the page scrolls on; scrolling is never captured, so keyboard, scrollbar and touch all work, and keyboard users tabbing to the buttons are taken to where they show.
    - **Day and night photo sets:** daytime photos in the light theme, night photos in the dark theme (Section 8.4). Files: `public/hero/day/` and `public/hero/night/`, listed in `src/content/hero-images.ts`. Photos are atmosphere only — never present them as client work or results.
    - The Ask Oasis bar sits in its own band directly under the hero (the component has no room for it).
+   - **Colours** (`Blue_Oasis_Colours.md`, section 4): the page ground with a soft glow rising from the bottom edge — blue water by day, a tangerine glow at dusk (≤ 20%), a faint ember glow in early night (≤ 15%) and Sky Blue "moonlight on water" at night. Headline in the heading colour, buttons in the accent.
 2. **"Watch it work" scroll story (Home; removed from Services 28 November 2026).** The founders will supply a video of how this animation should look; rebuild it to match once it arrives. A pinned section that demonstrates the AI follow-up offer as the visitor scrolls:
    1. An enquiry arrives (a message bubble appears on a phone mock-up: "Hi, do you have a room this weekend?")
    2. The AI replies in seconds (typing indicator → reply; a small timer shows "Replied in 4 seconds" — illustrative, label it as an example)
@@ -412,22 +395,25 @@ Removed from Home and Services on 28 November 2026 (founders' decision).
 ### 8.4 Day-to-night theme on Lagos time
 The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for every visitor — it reflects Blue Oasis's working day, not the visitor's clock.
 
-| Lagos time | Look |
-| --- | --- |
-| Dawn, 06:30–08:00 | Soft Mist Blue (#E8F0FA) base, pale light |
-| Day, 08:00–18:30 | White base with Oasis Blue (#004AAD) |
-| Dusk, 18:30–20:00 | The page turns dark at 18:30 in deeper blue tones, then blends to full night by 20:00 |
-| Night, 20:00–06:30 | Deep Navy (#0B1F3F) base; the footer sky shows stars and a moon; text switches to white/Mist |
+The palettes, and how they move through the day, are in `Blue_Oasis_Colours.md` (section 4):
 
-- **Light ↔ dark crossover at 06:30 and 18:30 Lagos time** (decided), roughly Lagos sunrise and sunset, with a short fade. Within the light stages (dawn → day) and the dark stages (dusk → night), colours blend gradually: dawn → day around 07:30–08:30, dusk → night 19:00–20:00. Optionally compute the exact daily sunrise/sunset for Lagos (6.52° N, 3.38° E) instead of fixed times.
+| Lagos time | Theme | Look |
+| --- | --- | --- |
+| Dawn, 06:30–08:00 | Day ("Desert Dusk") | Sand ground blended a little toward white |
+| Day, 08:00–17:00 | Day | Full day palette: Warm Sand, white cards, Oasis Blue, Tangerine buttons |
+| Dusk, 17:00–18:30 | Day | Sand deepens slightly; the hero picks up a soft tangerine glow |
+| Early night, 18:30–20:00 | Night ("Desert Night") | Night palette; a faint ember glow at the bottom of the hero |
+| Night, 20:00–06:30 | Night | Full night palette: Midnight, Sky Blue links, Ember buttons; Sky Blue "moonlight" glow in the hero |
+
+- **Light ↔ dark crossover at 06:30 and 18:30 Lagos time** (decided), roughly Lagos sunrise and sunset, with a short fade. Within the day stages and within the night stages, colours blend gradually: dawn → day around 07:30–08:30, day → dusk 16:30–17:30, early night → night 19:00–20:00. Optionally compute the exact daily sunrise/sunset for Lagos (6.52° N, 3.38° E) instead of fixed times.
 - **Gradual within light and within dark:** interpolate the colour tokens (CSS custom properties) between stages based on Lagos minutes; update every few minutes; never flicker. A gradual blend from the light page to the dark one isn't used, because text would fail WCAG AA contrast partway through.
-- **Dusk timing (decided):** the whole site turns dark at 18:30; full night by 20:00. (The hero's 17:00 warm dusk tint went with the old hero on 28 November 2026: the new hero keeps its own light grey background.)
+- **Dusk timing (decided):** the hero's tangerine dusk glow from 17:00; the whole site turns to the night palette at 18:30; full night by 20:00.
 - The hero shows its day photo set in the light theme and its night set in the dark theme.
 - **Status line tied to the offer:**
   - During Lagos working hours — **Monday to Friday, 9:00–17:00 Lagos time** (decided): "We're in the studio in Lagos right now."
   - Outside them: "It's night in Lagos — our AI is still answering. Ask Oasis anything." (opens Ask Oasis)
-- **Overrides:** a sun/moon switch lets visitors pick light or dark (remembered in localStorage); reduced-motion users get the stage colours without animated transitions.
-- **Accessibility:** every stage's text, buttons and links must meet WCAG AA contrast — test all four palettes, not just day and night.
+- **Overrides:** an Auto / Light / Dark switch lets visitors pick Lagos time, the day palette or the night palette (remembered in localStorage); reduced-motion users get the stage colours without animated transitions.
+- **Accessibility:** every stage's text, buttons and links must meet WCAG AA contrast — test every stage and the blends between them (every 5 minutes), not just day and night.
 - Compute Lagos time from UTC (`Intl.DateTimeFormat` with `timeZone: 'Africa/Lagos'`), not from the visitor's local clock.
 
 ---
@@ -451,7 +437,7 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 ## 10. Technical requirements
 
 - **Mobile-first and fast:** most Nigerian visitors are on phones and mobile data. Target Lighthouse ≥ 90 for performance and accessibility; compress images (WebP/AVIF), lazy-load media, self-host or preload fonts.
-- **Accessibility:** WCAG 2.1 AA — semantic HTML, alt text, keyboard navigation, visible focus states, sufficient contrast (never Aqua text on white).
+- **Accessibility:** WCAG 2.1 AA — semantic HTML, alt text, keyboard navigation, visible focus states, sufficient contrast (never Oasis Blue text on a dark background, never white text on an accent).
 - **SEO:** unique title and meta description per page; Open Graph/Twitter cards using the logo; `sitemap.xml`, `robots.txt`; schema.org `Organization` / `ProfessionalService` with Lagos address area and founders. Target themes: "digital growth agency Lagos", "AI follow-up for small business", "AI lead follow-up", "social media management Nigeria", "missed enquiries".
 - **Analytics from day one:** **Google Analytics 4** (decided), loaded **only after the visitor accepts analytics cookies** in a consent banner (decline by default), with Consent Mode set to denied until then, + event tracking on `booking_completed` (primary conversion), booking opened, Ask Oasis opened/question asked/handoff, Growth check completed, CTA clicks and theme switch. Consent banner where required (decline non-essential by default).
 - **Content editable without code:** prices, FAQs, testimonials and blog posts in data files or a simple CMS.

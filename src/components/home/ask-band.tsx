@@ -13,7 +13,7 @@ export function AskBand() {
   return (
     <section aria-label={HOME_HERO.askOasis.label} className="border-b border-line bg-bg py-8 sm:py-10">
       <Container className="max-w-3xl">
-        <AskBar tone="page" source="hero" chips={HERO_CHIPS} fallback={<AskOasisComingSoon />} />
+        <AskBar source="hero" chips={HERO_CHIPS} fallback={<AskOasisComingSoon />} />
       </Container>
     </section>
   );
@@ -35,7 +35,7 @@ function AskOasisComingSoon() {
         placeholder={copy.askOasis.placeholder}
         className="min-w-0 flex-1 bg-transparent py-2 text-base text-ink placeholder:text-muted disabled:cursor-not-allowed"
       />
-      <span className="shrink-0 rounded-[6px] bg-alt px-3 py-2 text-sm font-semibold text-heading">
+      <span className="shrink-0 rounded-[6px] bg-bubble px-3 py-2 text-sm font-semibold text-heading">
         <span className="sr-only">{copy.askOasis.label}: </span>
         {copy.askOasis.status}
       </span>

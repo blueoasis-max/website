@@ -59,7 +59,7 @@ export function SiteHeader() {
           <PauseToggle compact className={overlay ? "hover:bg-white/10" : "hover:bg-alt"} />
           <BookCallButton
             source="header"
-            variant={overlay ? "primaryOnDark" : "primary"}
+            variant="primary"
             className="min-h-11 whitespace-nowrap px-4 xl:px-5"
           >
             <span className="xl:hidden">{CTA.short}</span>

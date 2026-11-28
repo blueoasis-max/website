@@ -9,8 +9,6 @@ import { AssistantReply } from "./assistant-reply";
 import { useAskOasis } from "./ask-oasis-provider";
 
 type Props = {
-  /** "hero" sits on the dark hero water; "page" follows the site theme. */
-  tone: "hero" | "page";
   /** Analytics source, and which bar shows the answer. */
   source: string;
   chips: AskChip[];
@@ -23,7 +21,7 @@ type Props = {
  * The Ask Oasis ask bar: type or tap a question and the answer appears right
  * under the bar, with "Continue in chat" for longer conversations.
  */
-export function AskBar({ tone, source, chips, fallback, className = "" }: Props) {
+export function AskBar({ source, chips, fallback, className = "" }: Props) {
   const { enabled, messages, busy, send, openPanel } = useAskOasis();
   const [text, setText] = useState("");
   const inputId = useId();
@@ -37,15 +35,11 @@ export function AskBar({ tone, source, chips, fallback, className = "" }: Props)
   const reply = question ? messages[lastQuestionIndex + 1] : null;
   const showAnswer = question?.source === source && reply;
 
-  const onDark = tone === "hero";
-  const field = onDark
-    ? "border-white/20 bg-[rgb(var(--hero-deep)/0.82)] text-white"
-    : "border-line bg-surface text-ink";
-  // On the hero, chips and the notice get a solid backing so photo cards never sit behind white text.
-  const chip = onDark
-    ? "border-white/30 bg-[rgb(var(--hero-deep)/0.88)] text-white hover:bg-[rgb(var(--hero-deep))]"
-    : "border-line text-heading hover:bg-alt";
-  const notice = onDark ? "rounded-[6px] bg-[rgb(var(--hero-deep)/0.88)] px-2 py-1 text-mist" : "text-muted";
+  // Colours: Blue_Oasis_Colours.md (section 5, rule 6): a white field (Night Surface at
+  // night), sand chips, and the send button in the accent (Tangerine / Ember).
+  const field = "border-line bg-surface text-ink";
+  const chip = "border-line bg-bubble text-heading hover:bg-surface";
+  const notice = "text-muted";
 
   const submit = (value: string) => {
     if (!value.trim() || busy) return;
@@ -76,14 +70,12 @@ export function AskBar({ tone, source, chips, fallback, className = "" }: Props)
           aria-describedby={noticeId}
           autoComplete="off"
           enterKeyHint="send"
-          className={`min-w-0 flex-1 bg-transparent py-2 text-base outline-none ${onDark ? "placeholder:text-mist" : "placeholder:text-muted"}`}
+          className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted"
         />
         <button
           type="submit"
           disabled={busy || !text.trim()}
-          className={`bo-btn min-h-10 shrink-0 rounded-[6px] px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
-            onDark ? "bo-btn-primary-on-dark bg-white text-primary" : "bo-btn-primary bg-btn text-btn-ink"
-          }`}
+          className="bo-btn bo-btn-primary min-h-10 shrink-0 rounded-[6px] bg-accent px-4 text-sm font-semibold text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? ASK_OASIS.sending : ASK_OASIS.send}
         </button>
@@ -112,13 +104,12 @@ export function AskBar({ tone, source, chips, fallback, className = "" }: Props)
       </p>
 
       {showAnswer ? (
-        // data-ask-answer lets the hero grow to fit the answer instead of clipping it.
-        <div data-ask-answer className="mt-4 rounded-brand border border-line bg-surface p-4 text-left text-ink">
+        <div data-ask-answer className="mt-4 rounded-brand border border-line bg-bg p-4 text-left text-ink">
           <p className="text-sm font-semibold text-heading">
             <span className="sr-only">You asked: </span>
             {question.text}
           </p>
-          <div className="mt-2">
+          <div className="mt-2 rounded-brand border border-ink/25 bg-surface p-3">
             <AssistantReply message={reply} inPanel={false} />
           </div>
           {reply.status !== "streaming" ? (

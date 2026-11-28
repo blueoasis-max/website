@@ -57,8 +57,8 @@ export default function ServicesPage() {
           {AI_FOLLOW_UP.howItWorks.map((s, i) => (
             <li key={s.step} className="relative pt-5 md:pr-6" style={{ "--i": i } as CSSProperties}>
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line" />
-              <span aria-hidden="true" className="bo-step-bar absolute inset-x-0 top-0 h-0.5 bg-btn" />
-              <span aria-hidden="true" className="bo-step-dot absolute top-[-5px] left-0 size-3 rounded-full bg-btn" />
+              <span aria-hidden="true" className="bo-step-bar absolute inset-x-0 top-0 h-0.5 bg-heading" />
+              <span aria-hidden="true" className="bo-step-dot absolute top-[-5px] left-0 size-3 rounded-full bg-heading" />
               <div className="bo-step-body">
                 <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>
@@ -150,7 +150,7 @@ export default function ServicesPage() {
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {ONBOARDING_STEPS.map((s, i) => (
             <li key={s.title} className="rounded-brand border border-line bg-surface p-5">
-              <span className="grid size-9 place-items-center rounded-full border-2 border-btn font-heading font-bold text-heading">
+              <span className="grid size-9 place-items-center rounded-full border-2 border-heading font-heading font-bold text-heading">
                 {i + 1}
               </span>
               <h3 className="mt-4 font-heading text-lg font-semibold text-heading">{s.title}</h3>

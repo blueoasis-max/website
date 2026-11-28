@@ -9,7 +9,6 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { HOME_HERO } from "@/content/home";
 import type { HeroImageSets } from "@/content/hero-images";
 import { useMotionPreference } from "@/lib/motion";
-import { SITE_TOKENS, siteCssVars } from "@/lib/theme";
 import { useResolvedTheme } from "@/lib/use-theme";
 
 /**
@@ -27,6 +26,8 @@ import { useResolvedTheme } from "@/lib/use-theme";
  *   stock images, and their backs show the ring O instead of "View Details"
  *   (the cards don't link anywhere).
  * - With reduced motion or Pause, the finished arc is shown still.
+ * - Colours follow the site theme (Blue_Oasis_Colours.md, 28 November 2026): the
+ *   founders' approved palette replaces the component's own greys.
  */
 
 export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
@@ -43,8 +44,16 @@ const TRACK = 2000;
 
 const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * t;
 
-/** The hero keeps its light background in every theme, so its buttons and focus ring use the daytime colours. */
-const DAY_COLOURS = { ...siteCssVars(SITE_TOKENS.day), "--focus-ring": "rgb(var(--c-focus))" } as CSSProperties;
+/**
+ * Hero background (Blue_Oasis_Colours.md, section 4): the page ground with a soft glow
+ * rising from the bottom edge — blue water by day, a tangerine glow at dusk, a faint
+ * ember in early night and Sky Blue moonlight at night. Values come from the theme
+ * (--hero-base, --hero-glow, --hero-glow-amt; STAGE_PALETTES in src/lib/lagos-time.ts).
+ */
+const HERO_BACKGROUND: CSSProperties = {
+  background:
+    "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--hero-glow) calc(var(--hero-glow-amt) * 100%), transparent), transparent 70%), var(--hero-base)",
+};
 
 function FlipCard({ src, target, still }: { src: string; target: Target; still: boolean }) {
   return (
@@ -68,10 +77,10 @@ function FlipCard({ src, target, still }: { src: string; target: Target; still: 
         </div>
         {/* Back face */}
         <div
-          className="absolute inset-0 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-700 bg-gray-900 p-4 shadow-lg"
+          className="absolute inset-0 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-navy p-4 shadow-lg"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
-          <RingIcon title={null} className="w-5 text-blue-400" />
+          <RingIcon title={null} className="w-5 text-[#6FA8FF]" />
         </div>
       </motion.div>
     </motion.div>
@@ -230,12 +239,13 @@ export function HomeHero({ images }: Props) {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative bg-[#FAFAFA] [overflow:clip]"
-      style={{ ...DAY_COLOURS, height: still ? undefined : `calc(max(100svh - var(--hdr, 0px), 600px) + ${TRACK}px)` }}
+      className="relative bg-[var(--hero-base)] [overflow:clip]"
+      style={{ height: still ? undefined : `calc(max(100svh - var(--hdr, 0px), 600px) + ${TRACK}px)` }}
     >
       <div
         ref={containerRef}
-        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden bg-[#FAFAFA]"
+        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden"
+        style={HERO_BACKGROUND}
       >
         <div className="flex h-full w-full flex-col items-center justify-center [perspective:1000px]">
           {/* Intro text (fades out) */}
@@ -248,7 +258,7 @@ export function HomeHero({ images }: Props) {
                   : { opacity: 0, filter: "blur(10px)" }
               }
               transition={still ? { duration: 0 } : { duration: 1 }}
-              className="max-w-[11rem] text-2xl font-medium tracking-tight text-balance text-gray-800 md:max-w-none md:text-4xl"
+              className="max-w-[11rem] text-2xl font-medium tracking-tight text-balance text-ink md:max-w-none md:text-4xl"
             >
               {copy.eyebrow}
             </motion.p>
@@ -257,7 +267,7 @@ export function HomeHero({ images }: Props) {
               initial={still ? false : { opacity: 0 }}
               animate={phase === "circle" && morph < 0.5 ? { opacity: 0.5 - morph } : { opacity: 0 }}
               transition={still ? { duration: 0 } : { duration: 1, delay: 0.2 }}
-              className="mt-4 text-xs font-bold tracking-[0.2em] text-gray-500 uppercase"
+              className="mt-4 text-xs font-bold tracking-[0.2em] text-muted uppercase"
             >
               {copy.scrollHint}
             </motion.p>
@@ -269,13 +279,13 @@ export function HomeHero({ images }: Props) {
             onFocus={revealForFocus}
             className="pointer-events-none absolute top-[10%] z-10 flex flex-col items-center justify-center px-4 text-center"
           >
-            <h1 id="hero-title" className="mb-4 max-w-[20ch] text-3xl font-semibold tracking-tight text-balance text-gray-900 md:text-5xl">
+            <h1 id="hero-title" className="mb-4 max-w-[20ch] text-3xl font-semibold tracking-tight text-balance text-heading md:text-5xl">
               {copy.headlineLines.join(" ")}
             </h1>
-            <p className="max-w-lg text-sm leading-relaxed text-gray-600 md:text-base">{copy.sub}</p>
+            <p className="max-w-lg text-sm leading-relaxed text-muted md:text-base">{copy.sub}</p>
             <div className={`mt-6 flex flex-col gap-3 sm:flex-row ${contentShown ? "pointer-events-auto" : ""}`}>
               <BookCallButton source="hero">{copy.primaryCta.label}</BookCallButton>
-              <ButtonLink href={copy.secondaryCta.href} variant="secondary" data-cta="hero-see-pricing" className="bg-white">
+              <ButtonLink href={copy.secondaryCta.href} variant="secondary" data-cta="hero-see-pricing">
                 {copy.secondaryCta.label}
               </ButtonLink>
             </div>

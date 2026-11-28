@@ -39,7 +39,6 @@ export default function PricingPage() {
             All prices are in US dollars. {PRICING.disclaimer}
           </p>
           <AskBar
-            tone="page"
             source="pricing"
             chips={[...ASK_CHIPS, GROWTH_CHECK_CHIP]}
             className="mt-8 max-w-3xl"

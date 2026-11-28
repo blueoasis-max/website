@@ -29,7 +29,7 @@ export function ValuesSection() {
               <span className="bo-letter-mask">
                 <span className="bo-letter font-heading text-4xl font-bold leading-none text-heading sm:text-5xl">{v.letter}</span>
               </span>
-              <span className="bo-letter-rule mt-3 block h-0.5 w-8 bg-btn" />
+              <span className="bo-letter-rule mt-3 block h-0.5 w-8 bg-heading" />
             </span>
             <div>
               <h3 className="font-heading text-lg font-semibold text-heading sm:mt-5">{v.name}</h3>

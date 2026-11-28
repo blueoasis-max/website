@@ -59,8 +59,9 @@ export function CalInline({ namespace, source, packageName, className = "" }: Pr
       theme: dark ? "dark" : "light",
       hideEventTypeDetails: false,
       cssVarsPerTheme: {
-        light: { "cal-brand": "#004AAD", "cal-brand-text": "#FFFFFF" },
-        dark: { "cal-brand": "#E8F0FA", "cal-brand-text": "#0B1F3F" },
+        // Blue_Oasis_Colours.md: accent buttons with Deep Navy text, day and night.
+        light: { "cal-brand": "#FF7A3D", "cal-brand-text": "#0B1F3F" },
+        dark: { "cal-brand": "#FF8A4C", "cal-brand-text": "#0B1F3F" },
       },
     });
     cal("inline", {

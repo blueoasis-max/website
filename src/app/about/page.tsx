@@ -37,7 +37,7 @@ export default function AboutPage() {
             { label: copy.missionLabel, text: COMPANY.mission },
             { label: copy.visionLabel, text: COMPANY.vision },
           ].map((item) => (
-            <figure key={item.label} className="border-l-4 border-btn pl-6 sm:pl-8">
+            <figure key={item.label} className="border-l-4 border-heading pl-6 sm:pl-8">
               <figcaption className="font-heading text-xs font-medium uppercase tracking-[0.2em] text-muted">
                 {item.label}
               </figcaption>

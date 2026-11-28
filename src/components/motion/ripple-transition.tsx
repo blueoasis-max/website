@@ -88,7 +88,7 @@ export function RippleTransition() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70] overflow-hidden">
       <div
-        className={`bo-ripple absolute rounded-full bg-[rgb(var(--hero-base))] ${phase === "clearing" ? "bo-ripple-clear" : ""}`}
+        className={`bo-ripple absolute rounded-full bg-primary ${phase === "clearing" ? "bo-ripple-clear" : ""}`}
         style={{ left: origin.x - origin.r, top: origin.y - origin.r, width: size, height: size }}
       />
     </div>

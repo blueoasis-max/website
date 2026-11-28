@@ -12,6 +12,8 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 - [ ] Look at the new hero, pricing switcher, contact form and footer in your own browser
 - [ ] Send Claude the video for the "Watch it work" animation
+- [ ] Look at the new colours (Desert Dusk by day, Desert Night by night) in your browser; use the sun/moon switch to see both
+- [ ] Decide whether the pricing switcher, contact form and footer should switch to the new colours too
 - [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
 - [ ] Google Sheet: finish the small tests you mentioned

@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeController } from "@/components/theme/theme-controller";
 import { motionPreferenceScript } from "@/lib/motion-script";
-import { themeScript } from "@/lib/theme";
+import { THEME_COLOR, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -43,8 +43,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Sand by day; src/lib/theme.ts switches it to Midnight with the night palette.
 export const viewport: Viewport = {
-  themeColor: "#004AAD",
+  themeColor: THEME_COLOR.light,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

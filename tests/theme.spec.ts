@@ -1,7 +1,11 @@
 import { expect, test } from "./fixtures";
 
-const NAVY = "rgb(11, 31, 63)";
-const WHITE = "rgb(255, 255, 255)";
+// Blue_Oasis_Colours.md: Warm Sand by day, Midnight by night.
+const SAND = "rgb(243, 230, 211)";
+const MIDNIGHT = "rgb(11, 31, 63)";
+
+const themeColor = (page: import("@playwright/test").Page) =>
+  page.locator('meta[name="theme-color"]').getAttribute("content");
 
 const bodyBg = (page: import("@playwright/test").Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -14,17 +18,27 @@ test.describe("theme switch", () => {
     await page.getByRole("main").getByTitle("Light", { exact: true }).click();
     await expect(html).toHaveAttribute("data-theme-pref", "light");
     await expect(html).toHaveAttribute("data-family", "light");
+    await expect(html).toHaveAttribute("data-theme", "day");
     await expect(html).toHaveAttribute("data-hero-set", "day");
-    expect(await bodyBg(page)).toBe(WHITE);
+    expect(await bodyBg(page)).toBe(SAND);
+    expect(await themeColor(page)).toBe("#F3E6D3");
 
     await page.reload();
     await expect(html).toHaveAttribute("data-theme-pref", "light");
-    expect(await bodyBg(page)).toBe(WHITE);
+    expect(await bodyBg(page)).toBe(SAND);
 
     await page.getByRole("main").getByTitle("Dark", { exact: true }).click();
     await expect(html).toHaveAttribute("data-family", "dark");
+    await expect(html).toHaveAttribute("data-theme", "night");
     await expect(html).toHaveAttribute("data-hero-set", "night");
-    expect(await bodyBg(page)).toBe(NAVY);
+    expect(await bodyBg(page)).toBe(MIDNIGHT);
+    expect(await themeColor(page)).toBe("#0B1F3F");
+    // Night: headings white, links Sky Blue, primary buttons Ember with Deep Navy text.
+    const roles = await page.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement);
+      return ["--heading", "--link", "--accent", "--accent-ink"].map((v) => cs.getPropertyValue(v).trim());
+    });
+    expect(roles).toEqual(["rgb(255 255 255)", "rgb(111 168 255)", "rgb(255 138 76)", "rgb(11 31 63)"]);
 
     await page.getByRole("main").getByTitle("Auto (Lagos time)", { exact: true }).click();
     await expect(html).toHaveAttribute("data-theme-pref", "auto");
@@ -35,6 +49,6 @@ test.describe("theme switch", () => {
     await page.addInitScript(() => localStorage.setItem("bo:theme", "dark"));
     await page.goto("/contact", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("data-family", "dark");
-    expect(await bodyBg(page)).toBe(NAVY);
+    expect(await bodyBg(page)).toBe(MIDNIGHT);
   });
 });
