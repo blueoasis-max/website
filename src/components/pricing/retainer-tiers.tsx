@@ -1,6 +1,7 @@
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { PRICING, type RetainerFeatureKey } from "@/content/pricing";
 import { Price } from "./price";
+import { toneClass, toneFor } from "@/lib/tones";
 
 const ORDER: RetainerFeatureKey[] = [
   "platforms",
@@ -20,14 +21,14 @@ export function RetainerTiers({ source = "pricing-card" }: { source?: string }) 
   return (
     <ul className="grid gap-6 lg:grid-cols-3">
       {tiers.map((tier) => (
-        <li key={tier.id} className="flex flex-col rounded-brand border border-line bg-surface p-6 sm:p-8">
+        <li key={tier.id} className={`bo-grad-top ${toneClass(toneFor(tier.id))} flex flex-col rounded-brand border border-line bg-surface p-6 sm:p-8`}>
           <article aria-labelledby={`tier-${tier.id}`} className="flex flex-1 flex-col">
             <h3 id={`tier-${tier.id}`} className="font-heading text-2xl font-semibold text-heading">
               {tier.name}
             </h3>
             <p className="mt-1 text-muted">Best for: {tier.bestFor.charAt(0).toLowerCase() + tier.bestFor.slice(1)}</p>
             <p data-price className="mt-5 font-heading text-[1.75rem] leading-tight font-bold text-heading">
-              <Price priced={tier.price} fallback="Priced on request" />
+              <Price priced={tier.price} fallback="Priced on request" className="bo-grad-text" />
             </p>
             {tier.adSpendSeparate ? <p className="mt-1 text-sm text-muted">{adSpendNote}</p> : null}
 

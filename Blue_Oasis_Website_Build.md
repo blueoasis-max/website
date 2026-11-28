@@ -213,6 +213,19 @@ Calm, premium, in control — a clear source of strategy in a noisy market (the 
 ### Buttons (decided 28 November 2026)
 The founders' "gradient menu" (`button.md`) applied as is (founders' decision, 28 November 2026): every button is a white rounded pill with a soft shadow and a small uppercase, letter-spaced label. On hover and keyboard focus one of the file's five gradients (purple `#a955ff`→`#ea51ff`, blue `#56CCF2`→`#2F80ED`, orange `#FF9966`→`#FF5E62`, green-aqua `#80FF72`→`#7EE8FA`, pink `#ffa9c6`→`#f434e2`) fades in over 500 ms with a blurred glow beneath it, and the shadow drops away. Buttons mix the five gradients as the file does; each label always gets the same one ("Book a free strategy call" blue, "See pricing" purple). Fixes for use on a website (founders' choices): labels are always shown (the file reveals them only on hover, which phones don't have); the label is gray-500 at rest and turns a deep navy (`#071226`) on the gradient, because the file's white text fails WCAG AA on all five gradients. Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
 
+### Gradient colours (decided 28 November 2026)
+The five gradients from `button.md` (purple, blue, orange, green-aqua, pink) are used as colour across the site, not only on buttons. Text in a gradient is used only at large sizes (prices, letters, numbers), in text-safe versions of each pair: the file's hues at lower lightness by day and the file's colours (lightened where needed) at night, so it keeps at least 3:1 (WCAG AA for large text) on every background. Thin bars, rules and filled tabs use the file's exact colours. A package keeps the same colour everywhere: Starter setup and Foundation blue, Care plan and Growth purple, Premium pink, Scale & Authority orange (`src/lib/tones.ts`).
+
+Requested by the founders:
+- **Prices:** the AI follow-up switcher, the growth retainer tiers, the rate card, the Services package summaries and Ask Oasis's package cards.
+- **Services and growth retainers:** a gradient bar along the top of each retainer and package card; on Services, the chosen area in the growth-services switcher fills with its gradient; on Home, the five growth services are numbered 01–05 in their gradients.
+- **OASIS values:** each letter in its own gradient (O purple, A blue, S orange, I green-aqua, S pink), with a gradient rule under it.
+
+Added by Claude for the founders to keep or remove:
+- The statistics on Home ("Why it matters"): the figures in gradients.
+- Services "How it works": the step bars and dots in gradients.
+- Home "What we offer": gradient bars along the top of the AI follow-up and growth services cards.
+
 ### Founders' components used as is (decided 28 November 2026)
 The founders asked for supplied components to be used as designed, without recolouring them to the brand palette for now. Since 28 November 2026 the **hero** (`hero - 1.md`, scroll-morph hero) uses the brand colours (the page ground with a faint glow in the heading colour) and the **footer**'s hills are brand blues instead of green; these keep their own colours: the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks). The footer (`cta.md`, "Meadow Rise Footer") keeps its layout, motion and serif italic accent. They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
 

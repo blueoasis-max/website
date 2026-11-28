@@ -3,6 +3,7 @@ import { Eyebrow, Heading, Section } from "@/components/ui/layout";
 import { VALUES } from "@/content/company";
 import { HOME_SECTIONS } from "@/content/home";
 import type { CSSProperties } from "react";
+import { toneClass, toneFor } from "@/lib/tones";
 
 /**
  * The five values spell OASIS, echoing the logo's wide geometric capitals.
@@ -22,14 +23,14 @@ export function ValuesSection() {
         {VALUES.map((v, i) => (
           <li
             key={`${v.letter}-${i}`}
-            className="bo-rv flex gap-5 bg-surface p-6 sm:block sm:p-7"
+            className={`bo-rv ${toneClass(toneFor(undefined, i))} flex gap-5 bg-surface p-6 sm:block sm:p-7`}
             style={{ "--i": i } as CSSProperties}
           >
             <span aria-hidden="true" className="block w-10 shrink-0 sm:w-auto">
               <span className="bo-letter-mask">
-                <span className="bo-letter font-heading text-4xl font-bold leading-none text-heading sm:text-5xl">{v.letter}</span>
+                <span className="bo-letter bo-grad-text font-heading text-4xl font-bold leading-none sm:text-5xl">{v.letter}</span>
               </span>
-              <span className="bo-letter-rule mt-3 block h-0.5 w-8 bg-btn" />
+              <span className="bo-letter-rule bo-grad-fill mt-3 block h-1 w-8 rounded-full" />
             </span>
             <div>
               <h3 className="font-heading text-lg font-semibold text-heading sm:mt-5">{v.name}</h3>

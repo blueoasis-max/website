@@ -12,6 +12,7 @@ import { track } from "@/lib/analytics";
 import type { AskAction } from "@/lib/ask-oasis/protocol";
 import { findPackage } from "@/lib/packages";
 import { CAL_LINK } from "@/lib/public-config";
+import { toneClass, toneFor } from "@/lib/tones";
 import type { ChatMessage } from "./ask-oasis-provider";
 
 const SOURCE = "ask-oasis";
@@ -75,11 +76,11 @@ function PackageCard({ packageId }: { packageId: string }) {
   const pkg = findPackage(packageId);
   if (!pkg) return null;
   return (
-    <section aria-label={pkg.name} className="rounded-brand border border-line bg-bg p-4 text-ink">
+    <section aria-label={pkg.name} className={`bo-grad-top ${toneClass(toneFor(pkg.id))} rounded-brand border border-line bg-bg p-4 text-ink`}>
       <p className="font-heading text-lg font-semibold text-heading">{pkg.name}</p>
       <p className="text-sm text-muted">{pkg.note}</p>
       <p className="mt-2 font-heading text-2xl font-bold text-heading">
-        <Price priced={pkg.price} fallback="Priced on request" />
+        <Price priced={pkg.price} fallback="Priced on request" className="bo-grad-text" />
       </p>
       <ul className="mt-3 space-y-1 text-sm">
         {pkg.highlights.map((h) => (

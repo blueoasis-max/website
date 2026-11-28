@@ -5,6 +5,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { HOME_SECTIONS } from "@/content/home";
 import { AI_FOLLOW_UP, GROWTH_RETAINERS, RETAINER_AREAS } from "@/content/offers";
 import { PRICING } from "@/content/pricing";
+import { toneClass, toneFor } from "@/lib/tones";
 
 function Tick() {
   return (
@@ -31,7 +32,7 @@ export function OffersSection() {
       <Lead className="mt-5 max-w-2xl">{copy.intro}</Lead>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
-        <article aria-labelledby="offer-ai-title" className="flex flex-col rounded-brand border border-line bg-surface p-6 sm:p-10">
+        <article aria-labelledby="offer-ai-title" className="bo-grad-top bo-tone-1 flex flex-col rounded-brand border border-line bg-surface p-6 sm:p-10">
           <p className="font-heading text-xs font-medium uppercase tracking-[0.2em] text-muted">{AI_FOLLOW_UP.name}</p>
           <h3 id="offer-ai-title" className="mt-3 font-heading text-2xl font-semibold leading-tight text-heading sm:text-[1.75rem]">
             {AI_FOLLOW_UP.headline}
@@ -58,7 +59,7 @@ export function OffersSection() {
           </div>
         </article>
 
-        <div aria-labelledby="offer-services-title" role="group" className="rounded-brand border border-line bg-surface p-6 sm:p-10">
+        <div aria-labelledby="offer-services-title" role="group" className="bo-grad-top bo-tone-0 rounded-brand border border-line bg-surface p-6 sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 id="offer-services-title" className="font-heading text-xs font-medium uppercase tracking-[0.2em] text-muted">
               {copy.servicesHeading}
@@ -67,9 +68,11 @@ export function OffersSection() {
           </div>
           <ol className="mt-2 divide-y divide-line">
             {RETAINER_AREAS.map((area, i) => (
-              <li key={area.id} className="grid grid-cols-[2.25rem_1fr] gap-x-3 py-5 last:pb-0">
-                <span aria-hidden="true" className="pt-0.5 font-heading text-sm font-semibold text-muted">
+              <li key={area.id} className={`${toneClass(toneFor(undefined, i))} grid grid-cols-[2.75rem_1fr] gap-x-3 py-5 last:pb-0`}>
+                <span aria-hidden="true" className="font-heading text-2xl leading-none font-bold">
+                  <span className="bo-grad-text">
                   {String(i + 1).padStart(2, "0")}
+                  </span>
                 </span>
                 <div>
                   <h4 className="font-heading text-lg font-semibold text-heading">{area.label}</h4>

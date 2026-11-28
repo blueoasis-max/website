@@ -9,6 +9,7 @@ import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layo
 import { TextLink } from "@/components/ui/text-link";
 import { AI_FOLLOW_UP, GROWTH_RETAINERS, ONBOARDING_STEPS } from "@/content/offers";
 import { SERVICES_PAGE as copy } from "@/content/pages";
+import { toneClass, toneFor } from "@/lib/tones";
 import { PRICING } from "@/content/pricing";
 
 export const metadata: Metadata = {
@@ -55,10 +56,10 @@ export default function ServicesPage() {
         {/* How it works: each step's bar draws in turn, then its text rises in. */}
         <RevealList className="mt-10 grid gap-6 md:grid-cols-3 md:gap-0" threshold={0.4}>
           {AI_FOLLOW_UP.howItWorks.map((s, i) => (
-            <li key={s.step} className="relative pt-5 md:pr-6" style={{ "--i": i } as CSSProperties}>
+            <li key={s.step} className={`${toneClass(toneFor(undefined, i + 1))} relative pt-5 md:pr-6`} style={{ "--i": i } as CSSProperties}>
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line" />
-              <span aria-hidden="true" className="bo-step-bar absolute inset-x-0 top-0 h-0.5 bg-btn" />
-              <span aria-hidden="true" className="bo-step-dot absolute top-[-5px] left-0 size-3 rounded-full bg-btn" />
+              <span aria-hidden="true" className="bo-step-bar bo-grad-fill absolute inset-x-0 top-0 h-1 rounded-full" />
+              <span aria-hidden="true" className="bo-step-dot bo-grad-fill absolute top-[-4px] left-0 size-3 rounded-full" />
               <div className="bo-step-body">
                 <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>

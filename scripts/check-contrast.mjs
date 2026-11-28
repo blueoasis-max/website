@@ -145,6 +145,30 @@ for (const [family, p] of Object.entries(FORM)) {
   row(`${family}: submit button text`, ratio(hex(p.primaryFg), hex(p.primary)), 4.5);
 }
 
+// Gradient text (globals.css, .bo-grad-text): large text only (prices, OASIS letters,
+// statistics, numbering), so 3:1 is WCAG AA. Every stop of each text-safe pair, on every
+// background it can sit on in its family (each palette's page, alternate and card colours,
+// and the pricing switcher's card).
+const TEXT_GRADIENTS = {
+  light: { stops: ["#a955ff", "#e10aff", "#0e8eb8", "#2f80ed", "#eb4e00", "#ff2e33", "#0f9b00", "#0791a8", "#ff226c", "#ed0dd8"], extra: ["#ffffff"] },
+  dark: { stops: ["#b164ff", "#ea51ff", "#56ccf2", "#428bef", "#ff9966", "#ff5e62", "#80ff72", "#7ee8fa", "#ffa9c6", "#f434e2"], extra: ["#171717"] },
+};
+console.log("\nGradient text (large text, needs 3:1): worst stop on any background");
+for (const [family, g] of Object.entries(TEXT_GRADIENTS)) {
+  const bgs = themes.filter(({ t }) => t.family === family).flatMap(({ label, t }) => [
+    { label: `${label} page`, c: t.site.bg },
+    { label: `${label} alternate`, c: t.site.alt },
+    { label: `${label} card`, c: t.site.surface },
+  ]);
+  for (const x of g.extra) bgs.push({ label: `pricing switcher card ${x}`, c: hex(x) });
+  let worst = { r: Infinity, label: "" };
+  for (const stop of g.stops) for (const b of bgs) {
+    const r = ratio(hex(stop), b.c);
+    if (r < worst.r) worst = { r, label: `${stop} on ${b.label}` };
+  }
+  row(`${family}: ${worst.label}`, worst.r, 3);
+}
+
 const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
 console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
 for (const [name, p] of Object.entries(MEADOW)) {

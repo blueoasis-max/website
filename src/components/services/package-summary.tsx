@@ -1,6 +1,7 @@
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { Price } from "@/components/pricing/price";
 import { PRICING, type PriceCell } from "@/content/pricing";
+import { toneClass, toneFor } from "@/lib/tones";
 
 type Item = { id: string; name: string; note: string; price: PriceCell | null; packageName: string };
 
@@ -18,12 +19,12 @@ export function PackageSummary({
   const H = headingLevel === 3 ? "h3" : "h4";
   return (
     <ul className="grid gap-4 md:grid-cols-3">
-      {items.map((item) => (
-        <li key={item.id} className="flex flex-col rounded-brand border border-line bg-surface p-6">
+      {items.map((item, i) => (
+        <li key={item.id} className={`bo-grad-top ${toneClass(toneFor(item.id, i))} flex flex-col rounded-brand border border-line bg-surface p-6`}>
           <H className="font-heading text-xl font-semibold text-heading">{item.name}</H>
           <p className="mt-1 text-muted">{item.note}</p>
           <p className="mt-4 font-heading text-2xl font-bold text-heading">
-            <Price priced={item.price} fallback="Priced on request" />
+            <Price priced={item.price} fallback="Priced on request" className="bo-grad-text" />
           </p>
           <div className="mt-auto pt-6">
             <BookCallButton source={source} packageName={item.packageName} className="w-full">

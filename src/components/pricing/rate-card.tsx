@@ -1,5 +1,6 @@
 import { PRICING } from "@/content/pricing";
 import { Price } from "./price";
+import { toneClass, toneFor } from "@/lib/tones";
 
 export function RateCard() {
   const { title, items } = PRICING.rateCard;
@@ -16,13 +17,13 @@ export function RateCard() {
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
-          {items.map((row) => (
-            <tr key={row.item} className="flex flex-col gap-1 px-5 py-4 sm:table-row sm:px-0">
+          {items.map((row, i) => (
+            <tr key={row.item} className={`${toneClass(toneFor(undefined, i))} flex flex-col gap-1 px-5 py-4 sm:table-row sm:px-0`}>
               <th scope="row" className="font-normal sm:py-4 sm:pl-8">
                 {row.item}
               </th>
-              <td className="font-semibold text-heading sm:py-4 sm:pr-8 sm:text-right">
-                <Price priced={row.price} />
+              <td className="font-heading text-[1.1875rem] font-bold text-heading sm:py-4 sm:pr-8 sm:text-right">
+                <Price priced={row.price} className="bo-grad-text" />
               </td>
             </tr>
           ))}

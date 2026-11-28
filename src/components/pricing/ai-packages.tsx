@@ -7,6 +7,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { PRICING, type PriceCell } from "@/content/pricing";
 import { useMotionPreference } from "@/lib/motion";
+import { toneClass, toneFor } from "@/lib/tones";
 import { QuestionLink } from "./question-link";
 
 /** Question prompts shown beside particular packages. */
@@ -30,11 +31,11 @@ type Props = {
 
 /** "$397" and "/month" are set at different sizes, as in the original. */
 function BigPrice({ cell }: { cell: PriceCell }) {
-  if ("text" in cell) return <span data-price className="text-3xl font-semibold tracking-tight text-[var(--p7-fg)]">{cell.text}</span>;
+  if ("text" in cell) return <span data-price className="bo-grad-text text-3xl font-semibold tracking-tight">{cell.text}</span>;
   return (
     <span data-price className="flex flex-wrap items-baseline gap-1">
       {cell.prefix ? <span className="mr-1 text-lg text-[var(--p7-mfg)]">{cell.prefix}</span> : null}
-      <span className="text-6xl font-semibold tracking-tight text-[var(--p7-fg)] tabular-nums">{`$${cell.amount.toLocaleString("en-US")}`}</span>
+      <span className="bo-grad-text text-6xl font-semibold tracking-tight tabular-nums">{`$${cell.amount.toLocaleString("en-US")}`}</span>
       {cell.suffix ? <span className="text-lg text-[var(--p7-mfg)]">{cell.suffix}</span> : null}
     </span>
   );
@@ -147,7 +148,7 @@ export function AiPackages({ source = "pricing-card", header }: Props) {
                       {pkg.priceNote ? <p className="text-sm leading-relaxed text-[var(--p7-mfg)]">{pkg.priceNote}</p> : null}
                     </div>
 
-                    <div className="flex flex-col gap-1">
+                    <div className={`flex flex-col gap-1 ${toneClass(toneFor(pkg.id))}`}>
                       <BigPrice cell={pkg.price} />
                       {pkg.listPrice && !("text" in pkg.listPrice) ? (
                         <p className="text-sm text-[var(--p7-mfg)]">

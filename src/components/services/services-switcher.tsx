@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { PRICING, type RetainerFeatureKey } from "@/content/pricing";
 import { RETAINER_AREAS } from "@/content/offers";
+import { toneClass, toneFor } from "@/lib/tones";
 import { ServiceIllustration } from "./service-illustration";
 
 type AreaId = (typeof RETAINER_AREAS)[number]["id"];
@@ -61,7 +62,7 @@ export function ServicesSwitcher() {
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className="min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading aria-selected:border-btn aria-selected:bg-btn aria-selected:text-btn-ink"
+              className={`${toneClass(toneFor(undefined, i))} min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading bo-tab`}
             >
               {a.label}
             </button>

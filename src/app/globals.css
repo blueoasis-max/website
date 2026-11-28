@@ -435,3 +435,72 @@ html[data-family="dark"] .bo-form {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* Gradient colours (founders, 28 November 2026): button.md's five gradients used across
+   the site — prices, the growth services and retainers, the OASIS values and a few
+   accents (src/lib/tones.ts picks each one). Text uses text-safe versions of each pair:
+   the file's hues at lower lightness by day and the file's colours (lightened where
+   needed) at night, so gradient text keeps at least 3:1 on every background it sits on.
+   Gradient text is only used for large text (24px, or 19px bold), where 3:1 is WCAG AA.
+   Bars, rules and fills are decoration and use the file's exact colours.
+   Checked in check-contrast. */
+:root {
+  --tg0a: #a955ff; --tg0b: #e10aff;
+  --tg1a: #0e8eb8; --tg1b: #2f80ed;
+  --tg2a: #eb4e00; --tg2b: #ff2e33;
+  --tg3a: #0f9b00; --tg3b: #0791a8;
+  --tg4a: #ff226c; --tg4b: #ed0dd8;
+}
+html[data-family="dark"] {
+  --tg0a: #b164ff; --tg0b: #ea51ff;
+  --tg1a: #56ccf2; --tg1b: #428bef;
+  --tg2a: #ff9966; --tg2b: #ff5e62;
+  --tg3a: #80ff72; --tg3b: #7ee8fa;
+  --tg4a: #ffa9c6; --tg4b: #f434e2;
+}
+.bo-tone-0 { --g-a: #a955ff; --g-b: #ea51ff; --tg-a: var(--tg0a); --tg-b: var(--tg0b); }
+.bo-tone-1 { --g-a: #56ccf2; --g-b: #2f80ed; --tg-a: var(--tg1a); --tg-b: var(--tg1b); }
+.bo-tone-2 { --g-a: #ff9966; --g-b: #ff5e62; --tg-a: var(--tg2a); --tg-b: var(--tg2b); }
+.bo-tone-3 { --g-a: #80ff72; --g-b: #7ee8fa; --tg-a: var(--tg3a); --tg-b: var(--tg3b); }
+.bo-tone-4 { --g-a: #ffa9c6; --g-b: #f434e2; --tg-a: var(--tg4a); --tg-b: var(--tg4b); }
+
+/* Large text in the tone's text-safe gradient. Unlayered, so it wins over text utilities. */
+.bo-grad-text {
+  background-image: linear-gradient(90deg, var(--tg-a, var(--tg1a)), var(--tg-b, var(--tg1b)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Bars, rules and fills in the file's exact colours. */
+.bo-grad-fill {
+  background-image: linear-gradient(45deg, var(--g-a, #56ccf2), var(--g-b, #2f80ed));
+}
+/* A card's gradient accent along its top edge. */
+.bo-grad-top {
+  position: relative;
+  overflow: hidden;
+}
+.bo-grad-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background-image: linear-gradient(90deg, var(--g-a, #56ccf2), var(--g-b, #2f80ed));
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .bo-grad-text {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+/* A tab in a tab list that fills with its gradient when chosen (deep navy label: 4.8:1 or more). */
+.bo-tab[aria-selected="true"] {
+  border-color: transparent;
+  background-image: linear-gradient(45deg, var(--g-a, #56ccf2), var(--g-b, #2f80ed));
+  color: #071226;
+}
