@@ -18,7 +18,7 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] Send Claude the video for the "Watch it work" animation
 - [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
-- [ ] Google Sheet: finish the small tests you mentioned
+- [x] Google Sheet: finish the small tests you mentioned (contact form row and email confirmed 28 Nov)
 - [ ] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
       cancel it
 - [ ] Google Analytics: accept the cookie banner, click around, and check Reports → Realtime
