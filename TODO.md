@@ -8,19 +8,30 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - Night/dusk theme: links and buttons on Deep Navy use White or Mist Blue (Oasis Blue fails contrast there).
 - Theme switch offers Auto (Lagos time) / Light / Dark.
 - Day-to-night refinement (for accessibility): colours blend gradually within the light family (dawn → day) and the
-  dark family (dusk → night); the switch between light and dark at 05:00 and 17:00 Lagos is a 1.2-second colour fade,
-  because no gradual blend from a white page to a navy one keeps text at WCAG AA contrast. The hero water still blends
-  continuously all day.
+  dark family (dusk → night); the switch between light and dark at **06:30 and 18:30 Lagos** (build document, 28 Nov)
+  is a 1.2-second colour fade, because no gradual blend from a white page to a navy one keeps text at WCAG AA
+  contrast. The hero water still blends continuously all day, with its warm dusk tint 17:00–18:30.
 - Hero experiment: combine the ripple water with the image corridor from `hero section 1.md` (see below).
 - "Watch it work" is built with native browser features (CSS sticky, IntersectionObserver, CSS transitions) instead
   of GSAP + Lenis, following WORKFLOW.md's "lightest suitable technology" rule: no extra JavaScript, and native
   scrolling keeps keyboard, anchor and screen-reader behaviour reliable. Lenis-style smooth scrolling can still be
   added site-wide if the founders want that feel (it would be switched off for reduced motion and paused animations).
 
+## Decisions made (28 Nov 2026)
+
+- Booking: **Cal.com**. Leads: email to blueoasis@blueoasis.me via **Resend**, plus a row in a **Google Sheet**
+  (Apps Script web app); no CRM yet. Analytics: **Google Analytics 4**, loaded only after consent (declined by
+  default), "Cookie settings" in the footer. Working hours: **Mon–Fri 9:00–17:00 Lagos**; studio status line on.
+- Legal: `/privacy` and `/terms` render the drafts in `legal/` with every `[[TBD]]` visible (kept `noindex`
+  and out of the sitemap while any `[[TBD]]` remains; they index automatically once the drafts are complete).
+- Wording kept: "Quoted after your free strategy call" and the Nigerian contracts FAQ answer.
+- GSAP/Lenis stay out for now. Ask Oasis will use the Claude API (Phase 11, not started).
+- Phase 10 built without keys: everything reads `.env.local` (see `.env.example` and `SETUP-INTEGRATIONS.md`).
+
 ## Hero experiment (in progress)
 
 - [x] Hero images supplied (`hero 1 images/`): 11 day + 12 night photos in use, switching with Lagos time
-      (day set 05:00–17:00).
+      (day set 06:30–18:30, following the light/dark crossover).
 - [x] Founders chose the combined "ripple corridor" hero; `Blue_Oasis_Website_Build.md` sections 6, 7, 8.4 and 12
       updated to match.
 - [ ] Hero photo licences — founders will handle closer to launch (`docs/hero-image-sources.md`). Not blocking.
@@ -33,33 +44,35 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Where | Placeholder | Waiting for |
 | --- | --- | --- |
 | Hero Ask Oasis bar | Disabled, labelled "Coming soon" | AI provider and hosting for Ask Oasis |
-| Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | Booking tool choice → set `NEXT_PUBLIC_BOOKING_URL` |
-| Footer status line | Shows the current Lagos time only | Confirmed working hours (`STATUS.workingHours`) and Ask Oasis live (`STATUS.askOasisLive`) in `src/content/site.ts` |
+| Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | `NEXT_PUBLIC_CAL_LINK` (Cal.com) |
+| Footer status line | "We're in the studio…" Mon–Fri 9:00–17:00 Lagos; otherwise the Lagos time | Ask Oasis live (`STATUS.askOasisLive`) for the out-of-hours message. That message says "It's night in Lagos", which is wrong on weekend days: reword it or limit it to night hours when Ask Oasis goes live |
 | Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
-| Contact form | Validates and protects against spam; then says plainly that online sending isn't on yet and offers a pre-filled email to blueoasis@blueoasis.me | Email service (and CRM) → implement `deliverEnquiry` in `src/lib/contact-delivery.ts` |
-| Contact page booking panel | "Online booking is coming soon" + email | Booking tool → `NEXT_PUBLIC_BOOKING_URL` shows the calendar inline |
+| Contact form | Without keys: says plainly that online sending isn't on yet and offers a pre-filled email | `RESEND_API_KEY` and/or `GOOGLE_SHEET_WEBHOOK_URL` + `_SECRET`; visitor confirmation needs `CONTACT_FROM_EMAIL` on the verified domain |
+| Contact page booking panel | "Online booking is coming soon" + email | `NEXT_PUBLIC_CAL_LINK` → "Show available times" loads the calendar inline |
+| Bookings in the Google Sheet | Webhook route built (`/api/cal-webhook`); answers 503 without a secret | `CAL_WEBHOOK_SECRET` + the webhook in Cal.com, on the deployed site |
 | `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
 | `/case-studies` | Hidden (not in nav, sitemap or search); empty state | Client-approved case studies (`src/content/case-studies.ts`) |
 | Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
 | Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Ask Oasis live (then they open answers in the assistant) |
 | Hero question chips | Not shown yet | Added with Ask Oasis (Phase 11) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
-| `/privacy`, `/terms` | "Awaiting approved text", not indexed | Approved legal text |
-| Analytics | `track()` does nothing | Provider choice + consent banner |
+| `/privacy`, `/terms` | Drafts shown with every `[[TBD]]` visible; not indexed | Lawyer review; business registration details |
+| Analytics + cookie banner | Off: no banner, `track()` drops events; "Cookie settings" says no analytics cookies are used | `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
 
 ## Still to build (blocked on decisions)
 
-- **Phase 10 — Integrations:** booking embed (tool choice), form delivery + auto-confirmation email (email service,
-  DNS records on blueoasis.me with approval), CRM, analytics + consent banner.
-- **Phase 11 — Ask Oasis:** needs the AI provider and hosting decision (recommendation: a current Claude model via a
-  Next.js route on Vercel).
+- **Phase 10 — Integrations:** built; waiting for account keys (`SETUP-INTEGRATIONS.md`). Still to do once keys
+  exist: a real end-to-end test of each service, the Resend domain DNS records (needs approval), and the Cal.com
+  webhook on the deployed site.
+- **Phase 11 — Ask Oasis:** provider decided (Claude API); not started.
 
 ## Launch checklist
 
 - [ ] Remove `/lab/hero` and `/lab/styleguide` (both `noindex` and blocked in `robots.txt` meanwhile).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
-- [ ] Integrations configured and tested (booking, email, CRM, analytics with consent).
+- [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, Resend email +
+      confirmation, Google Sheet rows, GA4 events after consent).
 - [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
 - [ ] With approval: private GitHub repository under the Blue Oasis organisation; Vercel project (Pro plan before
@@ -79,7 +92,10 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - `bo-country` cookie: country code from the host's geo header, 1 day, used only to choose NGN or USD. No personal data.
 - localStorage on the visitor's device: theme choice (`bo:theme`), animation pause (`bo:motion`), currency choice
   (`bo:currency`). Nothing is sent to a server.
-- Contact form: details are validated on the server and not stored; until an email service is set up, nothing is sent.
+- `bo:consent` in localStorage: the visitor's cookie choice (strictly necessary). GA4 cookies (`_ga`, `_ga_*`) only
+  after "Accept analytics"; declining later deletes them. Cal.com loads only when the booking calendar is opened.
+- Contact form: validated on the server, emailed via Resend and added to the Google Sheet; not stored on the website
+  itself. The rate limiter keeps IP addresses in server memory for 10 minutes (security).
 
 ## Open items from the build document (section 12)
 
@@ -88,9 +104,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Case studies and testimonials (from founding clients)
 - [ ] Naira pricing for growth retainers
 - [ ] Contract terms for Nigerian clients
-- [ ] Booking/calendar tool and CRM choice
-- [ ] AI provider and hosting for Ask Oasis
-- [ ] Lagos working hours for the status line
+- [ ] Lawyer review of the privacy policy and terms (and business registration details)
 - [ ] GitHub organisation/account for the repository
 - [ ] Domain registrar and DNS access for blueoasis.me (and where its email is hosted)
 - [ ] Length of the free strategy call
@@ -98,11 +112,17 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 ## Noted inconsistencies (founders to fix in the build document)
 
-- Rate card, last row: "Quoted after discovery call" — under the naming rule this should be either "after your free
-  strategy call" or "after a discovery workshop". **The site currently says "Quoted after your free strategy call"**
-  (`src/content/pricing.json`) — please confirm or correct.
+- **Hero:** the build document replaced on 28 Nov describes only the original "ripple hero". The approved "ripple
+  corridor" text (sections 6, 7, 8.4 and 12, including the photo-licence open item) is gone, as if an older copy was
+  edited. The site still has the corridor hero the founders approved. Please confirm, and restore the corridor text
+  if it should stay.
+- **Dusk timing:** section 8.4 lists dusk as 17:00–18:30 but also puts the light-to-dark crossover at 18:30, with dusk
+  in the dark family. Implemented as: the hero water turns dusk (warm tint) 17:00–18:30; the page stays light until
+  18:30, then opens in dusk colours and blends to night by 20:00.
 
-## Interim wording on the site (please confirm)
+- Rate card, last row: the site says "Quoted after your free strategy call" (confirmed by the founders 28 Nov).
 
-- Pricing FAQ "Are there long contracts?": until Nigerian contract terms are confirmed, the answer says terms are
-  gone through on the free strategy call (`src/content/faqs.ts`).
+## Wording confirmed by the founders (28 Nov)
+
+- Pricing FAQ "Are there long contracts?": terms are gone through on the free strategy call (`src/content/faqs.ts`).
+  Revisit when Nigerian contract terms are set.

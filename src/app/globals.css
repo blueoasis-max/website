@@ -83,7 +83,12 @@ html[data-currency] [data-cur-sep] {
   display: none;
 }
 
-/* Light/dark switch at 05:00 and 17:00 Lagos (or a theme choice): a short
+/* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */
+html[data-consent-open] .bo-book-bar {
+  display: none;
+}
+
+/* Light/dark switch at 06:30 and 18:30 Lagos (or a theme choice): a short
    colour fade, applied only while data-theme-animating is set. */
 html[data-theme-animating] *,
 html[data-theme-animating] *::before,

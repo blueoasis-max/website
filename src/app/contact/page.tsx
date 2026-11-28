@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { BookCallButton } from "@/components/booking/book-call-button";
+import { ContactBooking } from "@/components/contact/contact-booking";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Container, Eyebrow, Heading, Lead } from "@/components/ui/layout";
 import { CONTACT_PAGE as copy } from "@/content/contact";
 import { CONTACT } from "@/content/site";
+import { CAL_LINK } from "@/lib/public-config";
 
 export const metadata: Metadata = {
   title: "Book a free strategy call",
   description: copy.metaDescription,
   alternates: { canonical: "/contact" },
 };
-
-/** Booking tool embed URL. Unset until the founders choose and configure a tool. */
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
 
 export default function ContactPage() {
   return (
@@ -30,30 +29,13 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="booking-title" className="bg-bg pb-12">
+      <section aria-labelledby="contact-booking-title" className="bg-bg pb-12">
         <Container>
           <div className="rounded-brand border border-line bg-alt p-6 sm:p-8">
-            <Heading id="booking-title" size="md">
+            <Heading id="contact-booking-title" size="md">
               {copy.bookingHeading}
             </Heading>
-            {BOOKING_URL ? (
-              <iframe
-                title="Booking calendar"
-                src={`${BOOKING_URL}${BOOKING_URL.includes("?") ? "&" : "?"}utm_source=website&utm_content=contact-page`}
-                className="mt-6 h-[42rem] w-full rounded-brand border border-line bg-bg"
-                loading="lazy"
-              />
-            ) : (
-              <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                <p className="max-w-2xl text-lg leading-relaxed">{copy.bookingNotLive}</p>
-                <a
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Free strategy call")}`}
-                  className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-brand border border-btn2 px-6 font-semibold text-btn2 hover:bg-bg"
-                >
-                  Email {CONTACT.email}
-                </a>
-              </div>
-            )}
+            <ContactBooking />
           </div>
         </Container>
       </section>
@@ -91,7 +73,7 @@ export default function ContactPage() {
               </dl>
               <p className="mt-6 text-sm leading-relaxed text-muted">{copy.international}</p>
             </div>
-            {BOOKING_URL ? <BookCallButton source="contact-aside" className="w-full" /> : null}
+            {CAL_LINK ? <BookCallButton source="contact-aside" className="w-full" /> : null}
           </aside>
         </Container>
       </section>

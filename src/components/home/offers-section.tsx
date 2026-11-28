@@ -64,7 +64,7 @@ export function OffersSection() {
             </ul>
             <p className="mt-6 text-muted">{o.note}</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <ButtonLink href={o.href} variant="secondary">
+              <ButtonLink href={o.href} variant="secondary" data-cta={`home-offer:${o.href}`}>
                 See how it works
               </ButtonLink>
               <BookCallButton source={`home-offer-${o.id}`} packageName={o.name}>

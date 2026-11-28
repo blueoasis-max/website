@@ -5,6 +5,7 @@ import { submitEnquiry, type EnquiryState } from "@/app/contact/actions";
 import { Button } from "@/components/ui/button-link";
 import { FORM_FIELDS, FORM_STATUS, TEAM_SIZES } from "@/content/contact";
 import { CONTACT } from "@/content/site";
+import { track } from "@/lib/analytics";
 import type { EnquiryField } from "@/lib/contact-schema";
 
 const INITIAL: EnquiryState = { status: "idle" };
@@ -84,6 +85,7 @@ export function ContactForm() {
 
   useEffect(() => {
     if (state.status !== "idle") statusRef.current?.focus();
+    if (state.status === "sent") track("enquiry_sent", { source: "contact-form" });
   }, [state]);
 
   const errorList = state.status === "invalid" ? (Object.entries(state.errors) as [EnquiryField, string][]) : [];
@@ -123,7 +125,10 @@ export function ContactForm() {
         {state.status === "rate_limited" || state.status === "error" ? (
           <p className="rounded-brand border-2 border-heading p-5">
             {state.status === "rate_limited" ? FORM_STATUS.rateLimited : FORM_STATUS.error}{" "}
-            <a href={`mailto:${CONTACT.email}`} className="font-semibold text-link underline underline-offset-4">
+            <a
+              href={state.status === "error" && state.mailto ? state.mailto : `mailto:${CONTACT.email}`}
+              className="font-semibold text-link underline underline-offset-4"
+            >
               {CONTACT.email}
             </a>
           </p>

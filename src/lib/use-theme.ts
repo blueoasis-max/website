@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "./analytics";
 import { useMemo, useSyncExternalStore } from "react";
 import { blendAt, familyAtMinute, lagosMinutes } from "@/lib/lagos-time";
 import {
@@ -47,6 +48,7 @@ export function useThemePref(): ThemePref {
 }
 
 export function setThemePref(pref: ThemePref) {
+  track("theme_switch", { theme: pref });
   try {
     if (pref === "auto") localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, pref);

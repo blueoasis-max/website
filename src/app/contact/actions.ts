@@ -1,8 +1,9 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { z } from "zod";
-import { deliverEnquiry, enquiryMailto } from "@/lib/contact-delivery";
+import { deliverEnquiry, enquiryMailto, sendConfirmation } from "@/lib/contact-delivery";
 import { ENQUIRY_FIELDS, enquirySchema, type EnquiryField } from "@/lib/contact-schema";
 
 export type EnquiryState =
@@ -11,7 +12,7 @@ export type EnquiryState =
   | { status: "not_configured"; mailto: string }
   | { status: "sent" }
   | { status: "rate_limited" }
-  | { status: "error" };
+  | { status: "error"; mailto?: string };
 
 const MIN_FILL_MS = 2500;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -51,14 +52,20 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return { status: "invalid", errors, values };
   }
 
-  if (looksAutomated) return { status: "not_configured", mailto: enquiryMailto(parsed.data) };
+  const mailto = enquiryMailto(parsed.data);
+  // Likely a bot. A real person who trips this still gets a way to reach us.
+  if (looksAutomated) return { status: "error", mailto };
 
   try {
     const result = await deliverEnquiry(parsed.data);
-    if (result.ok) return { status: "sent" };
-    if (result.reason === "not_configured") return { status: "not_configured", mailto: enquiryMailto(parsed.data) };
-    return { status: "error" };
+    if (result.ok) {
+      // The visitor's confirmation email goes out after the response, so it never slows the form down.
+      after(() => sendConfirmation(parsed.data));
+      return { status: "sent" };
+    }
+    if (result.reason === "not_configured") return { status: "not_configured", mailto };
+    return { status: "error", mailto };
   } catch {
-    return { status: "error" };
+    return { status: "error", mailto };
   }
 }

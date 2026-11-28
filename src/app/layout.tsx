@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { BookingProvider } from "@/components/booking/booking-provider";
+import { ConsentManager } from "@/components/consent/consent-manager";
 import { RippleTransition } from "@/components/motion/ripple-transition";
 import { CurrencyController } from "@/components/pricing/currency-controller";
 import { currencyScript } from "@/lib/currency";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           <MobileBookBar />
           <RippleTransition />
+          <ConsentManager />
         </BookingProvider>
       </body>
     </html>

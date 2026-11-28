@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { TEST_CAL_SECRET, TEST_GA_ID } from "./tests/test-env";
+
 const PORT = 3200;
 
 export default defineConfig({
@@ -45,5 +47,18 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // Hermetic: a fake GA4 ID (so the cookie banner can be tested; requests to Google are stubbed),
+    // a test webhook secret, and every real key blanked so a local .env.local never sends anything.
+    env: {
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: TEST_GA_ID,
+      CAL_WEBHOOK_SECRET: TEST_CAL_SECRET,
+      NEXT_PUBLIC_CAL_LINK: "",
+      NEXT_PUBLIC_CAL_ORIGIN: "",
+      RESEND_API_KEY: "",
+      CONTACT_TO_EMAIL: "",
+      CONTACT_FROM_EMAIL: "",
+      GOOGLE_SHEET_WEBHOOK_URL: "",
+      GOOGLE_SHEET_WEBHOOK_SECRET: "",
+    },
   },
 });

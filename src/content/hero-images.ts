@@ -6,7 +6,7 @@ const set = (name: "day" | "night", count: number): HeroImage[] =>
 
 /**
  * Cards for the hero image corridor, in order; both rails show the same
- * sequence. The day set shows 05:00–17:00 Lagos time, the night set otherwise.
+ * sequence. The day set shows 06:30–18:30 Lagos time, the night set otherwise.
  * Portrait images work best (18:25 crop). The corridor is decorative and
  * hidden from screen readers, so no alt text is needed.
  *

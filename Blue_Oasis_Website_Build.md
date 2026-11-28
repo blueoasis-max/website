@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 27 November 2026 (conversion features added; hero updated to the ripple corridor).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 27 November 2026 (conversion features added).
 
 ---
 
@@ -228,11 +228,7 @@ A confident senior adviser who explains things simply.
 The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis is calm water in a noisy desert; Blue Oasis is calm strategy in a noisy digital market. Motion should feel like **water: slow, smooth, responsive, never frantic.**
 
 ### The four motion moments (and only these)
-1. **Ripple corridor hero (Home).** Two layers that work as one — calm water, and a stream of images flowing out of the ring O:
-   - **The water:** a calm, slow-moving Oasis Blue field behind the headline (soft water/wave canvas). Where the visitor's cursor moves — or where they tap on mobile — the surface ripples gently outward, echoing the ring O.
-   - **The corridor:** the ring O sits at a vanishing point below the headline, and two mirrored rails of portrait photo cards (water, oasis and lagoon scenes — no people) stream slowly out of it toward the viewer. Each time a card emerges, a soft ripple spreads across the water from the ring. Cards move at a calm pace (about 34 seconds per journey), carry a light blue tint so they sit in the palette, and never pass behind the headline, subheading or buttons: on large screens the vanishing point sits below the text; on phones the corridor is its own band under the buttons.
-   - **Day and night photo sets:** daytime photos show 05:00–17:00 Lagos time and night photos otherwise, alongside the Lagos-time colours (Section 8.4). Only the visible set downloads. Files: `public/hero/day/` and `public/hero/night/`, listed in `src/content/hero-images.ts`.
-   - The headline reveals line by line once on load. This is the site's single "wow" moment. Corridor photos are atmosphere only — never present them as client work or results.
+1. **Ripple hero (Home).** A calm, slow-moving Oasis Blue field behind the headline (soft water/wave canvas). Where the visitor's cursor moves — or where they tap on mobile — the surface ripples gently outward, echoing the ring O. The headline reveals line by line once on load. This is the site's single "wow" moment.
 2. **"Watch it work" scroll story (Home and Services).** A pinned section that demonstrates the AI follow-up offer as the visitor scrolls:
    1. An enquiry arrives (a message bubble appears on a phone mock-up: "Hi, do you have a room this weekend?")
    2. The AI replies in seconds (typing indicator → reply; a small timer shows "Replied in 4 seconds" — illustrative, label it as an example)
@@ -259,11 +255,11 @@ Everything else stays **still and clean**: no fade-up on every section, no hover
 If the founders choose Framer instead of custom code: **Conversion** (free — https://www.framer.com/marketplace/templates/conversion/), **Viper** (free — https://www.framer.com/marketplace/templates/viper/) or **Mandala** (paid — https://library.veloxthemes.com/templates/mandala). Re-skin fully with the Blue Oasis brand; do not ship template copy or imagery. [[TBD: Framer vs custom code]]
 
 ### Motion rules
-- **Tooling (custom-code build):** GSAP + ScrollTrigger for scroll and reveals, Lenis for smooth scroll. Hero water: a small hand-written WebGL shader (no three.js), rendered at reduced resolution. Hero corridor: CSS 3D transforms and keyframes (no animation library). Lottie or Rive for the Services illustration only if a simpler inline-SVG approach can't do the job.
-- **Performance budget:** home page ≤ 2 MB on first load on mobile (the hero experiment measured about 0.8 MB including photos); hero canvas and photos must not block the headline or CTA from rendering; lazy-load everything below the fold; cap the canvas to 30 fps on mobile; pause the water and the corridor when off-screen or the tab is hidden.
-- **Reduced motion:** respect `prefers-reduced-motion` — show a still frame of the water instead of the ripple, freeze the corridor as a still composition, show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
-- **Pause control:** a small "Pause animations" toggle in the header, remembered in localStorage; it stops the water, the corridor and every other motion moment.
-- **Low-power fallback:** if WebGL is unavailable or the device is slow, show a static Oasis Blue background behind the hero (the corridor still works, as it needs no WebGL); unloaded corridor cards show as solid deep-blue panels.
+- **Tooling (custom-code build):** GSAP + ScrollTrigger for scroll and reveals, Lenis for smooth scroll, a lightweight WebGL/canvas shader (e.g. three.js or OGL, or a 2D canvas fallback) for the ripple hero. Lottie or Rive for the Services illustration.
+- **Performance budget:** home page ≤ 2 MB on first load on mobile; hero canvas must not block the headline or CTA from rendering; lazy-load everything below the fold; cap canvas to 30 fps on mobile and pause it when off-screen or the tab is hidden.
+- **Reduced motion:** respect `prefers-reduced-motion` — show a still blue texture instead of the ripple, show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
+- **Pause control:** a small "Pause animations" toggle in the footer/header, remembered in localStorage.
+- **Low-power fallback:** if WebGL is unavailable or the device is slow, use a static gradient image in Oasis Blue → Mist Blue.
 - **Speed and feel:** easing should be soft (e.g. `power2.out` / `expo.out`), durations 0.6–1.2 s for reveals, ripples expand slowly; nothing bounces, flashes or spins.
 - **Accessibility:** motion never carries information on its own — every step of "Watch it work" also exists as readable text.
 
@@ -287,7 +283,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Home `/`
 - **Hero:** H1 "From online presence to market authority." Sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative." CTA: Book a free strategy call · secondary: See pricing.
-- **Ripple corridor hero** (Section 6, moment 1): the water behind the headline and the photo corridor flowing out of the ring O below it, coloured — and its photo set chosen — by the Lagos time of day (Section 8).
+- **Ripple hero** (Section 6, moment 1) behind the headline, coloured by the Lagos time of day (Section 8).
 - **Ask Oasis bar** in the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
 - **Problem strip:** missed enquiries and slow replies cost customers (use a sourced stat from Section 11).
 - **Missed-enquiry calculator** (Section 8).
@@ -350,11 +346,11 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 The site exists to turn visitors into booked strategy calls. Four features do that.
 
 ### 8.1 Booking a strategy call (the only conversion)
-- **Embedded booking calendar** (e.g. Cal.com or Calendly — [[TBD: tool]]) on the Contact page, inside Ask Oasis, and in a modal opened by every "Book a call" button. Visitors never leave the site.
+- **Embedded booking calendar** (**Cal.com** — decided) on the Contact page, inside Ask Oasis, and in a modal opened by every "Book a call" button. Visitors never leave the site.
 - Shows available slots in the **visitor's own time zone** (the booking tool handles conversion), with Blue Oasis availability set in Lagos time.
 - **Qualifying questions at booking:** business type/industry, team size (1 / 2–10 / 11–50 / 50+), main goal, monthly budget range, country, and the package they're interested in (pre-filled if they came from a package card).
 - **Confirmation and reminders** by email, plus WhatsApp (Nigeria) or SMS (US) if the tool supports it — reduce no-shows.
-- Bookings go to the founders' calendar and to the CRM/email ([[TBD: CRM]]).
+- Bookings go to the founders' calendar, are emailed to blueoasis@blueoasis.me, and are logged as a row in a **Google Sheet** (the lead log — no separate CRM for now).
 - Track as the primary conversion event in analytics (`booking_completed`), with the source (hero, pricing card, Ask Oasis, calculator).
 - **No checkout, payment or subscription flow** in this version.
 
@@ -383,7 +379,7 @@ It appears in three places, as one assistant with one memory per visit:
 - Clear label that it is an AI assistant; easy route to a human.
 - Works on mobile; keyboard accessible; does not slow the page (load the chat script after the main content).
 
-**Tech note:** an LLM API (e.g. Claude) with a system prompt built from this file, a small retrieval knowledge base of approved answers, and tool calls for "open booking", "show package", "hand off to WhatsApp/SMS". [[TBD: provider and hosting]]
+**Tech note:** an LLM API (**Claude API from Anthropic** — decided) with a system prompt built from this file, a small retrieval knowledge base of approved answers, and tool calls for "open booking", "show package", "hand off to WhatsApp/SMS". The API key stays on the server (a Next.js API route), never in the browser.
 
 ### 8.3 Missed-enquiry calculator (Home and Services)
 - Inputs: enquiries missed per week, average value of a customer, currency (defaults by location).
@@ -396,15 +392,16 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 
 | Lagos time | Look |
 | --- | --- |
-| Dawn, 05:00–08:00 | Soft Mist Blue (#E8F0FA) base, pale light |
+| Dawn, 06:30–08:00 | Soft Mist Blue (#E8F0FA) base, pale light |
 | Day, 08:00–17:00 | White base with Oasis Blue (#004AAD) |
-| Dusk, 17:00–20:00 | Deeper blue tones; the ripple gains a faint warm tint |
-| Night, 20:00–05:00 | Deep Navy (#0B1F3F) base, glowing blue ripples (moonlight on water); text switches to white/Mist |
+| Dusk, 17:00–18:30 | Deeper blue tones; the ripple gains a faint warm tint |
+| Night, 18:30–06:30 | Deep Navy (#0B1F3F) base, glowing blue ripples (moonlight on water); text switches to white/Mist |
 
-- **Gradual, not a switch:** interpolate the colour tokens (CSS custom properties) between stages based on Lagos minutes; update every few minutes; never flicker.
-- The hero water uses the same time-based colours, and the hero corridor shows its day photo set 05:00–17:00 and its night set otherwise.
+- **Light ↔ dark crossover at 06:30 and 18:30 Lagos time** (decided), roughly Lagos sunrise and sunset, with a short fade. Within the light stages (dawn → day) and the dark stages (dusk → night), colours blend gradually. Optionally compute the exact daily sunrise/sunset for Lagos (6.52° N, 3.38° E) instead of fixed times.
+- **Gradual within light and within dark:** interpolate the colour tokens (CSS custom properties) between stages based on Lagos minutes; update every few minutes; never flicker.
+- The ripple hero canvas uses the same time-based colours.
 - **Status line tied to the offer:**
-  - During Lagos working hours: "We're in the studio in Lagos right now." [[TBD: confirm working hours]]
+  - During Lagos working hours — **Monday to Friday, 9:00–17:00 Lagos time** (decided): "We're in the studio in Lagos right now."
   - Outside them: "It's night in Lagos — our AI is still answering. Ask Oasis anything." (opens Ask Oasis)
 - **Overrides:** a sun/moon switch lets visitors pick light or dark (remembered in localStorage); reduced-motion users get the stage colours without animated transitions.
 - **Accessibility:** every stage's text, buttons and links must meet WCAG AA contrast — test all four palettes, not just day and night.
@@ -433,14 +430,16 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 - **Mobile-first and fast:** most Nigerian visitors are on phones and mobile data. Target Lighthouse ≥ 90 for performance and accessibility; compress images (WebP/AVIF), lazy-load media, self-host or preload fonts.
 - **Accessibility:** WCAG 2.1 AA — semantic HTML, alt text, keyboard navigation, visible focus states, sufficient contrast (never Aqua text on white).
 - **SEO:** unique title and meta description per page; Open Graph/Twitter cards using the logo; `sitemap.xml`, `robots.txt`; schema.org `Organization` / `ProfessionalService` with Lagos address area and founders. Target themes: "digital growth agency Lagos", "AI follow-up for small business", "AI lead follow-up", "social media management Nigeria", "missed enquiries".
-- **Analytics from day one:** Google Analytics 4 (or Plausible) + event tracking on `booking_completed` (primary conversion), booking opened, Ask Oasis opened/question asked/handoff, Growth check completed, calculator used, CTA clicks, currency toggle and theme switch. Consent banner where required (decline non-essential by default).
+- **Analytics from day one:** **Google Analytics 4** (decided), loaded **only after the visitor accepts analytics cookies** in a consent banner (decline by default), with Consent Mode set to denied until then, + event tracking on `booking_completed` (primary conversion), booking opened, Ask Oasis opened/question asked/handoff, Growth check completed, calculator used, CTA clicks, currency toggle and theme switch. Consent banner where required (decline non-essential by default).
 - **Content editable without code:** prices, FAQs, testimonials and blog posts in data files or a simple CMS.
 - **No payments or checkout** in this version.
+- **Form and booking emails:** sent with **Resend** (decided) to blueoasis@blueoasis.me, with an auto-confirmation to the visitor; each submission also appended to the **Google Sheet** lead log (via a service account or Apps Script webhook). Keys live in `.env.local`, never in code.
+- **Legal pages:** use the drafts in `legal/privacy-policy.md` and `legal/terms.md` for `/privacy` and `/terms`, keeping every `[[TBD]]` visible until a lawyer completes them. Add a "Cookie settings" link in the footer that reopens the consent banner.
 - **Forms:** spam protection (honeypot or captcha), success/error states, stored submissions.
 - **Stack:** Next.js + Tailwind CSS + GSAP/Lenis, content in Markdown/JSON (custom-code build; Framer not used unless the founders decide otherwise).
 - **Code:** a **private GitHub repository** owned by a Blue Oasis GitHub organisation (not a personal account), with the founders as owners. [[TBD: organisation name and who owns it]]
 - **Hosting:** Vercel. Develop and preview on the free Hobby plan, but **move to Vercel Pro (about $20 per user per month) before the site goes live**, because Vercel's Hobby plan is for personal, non-commercial use only and a business website counts as commercial. Alternatives with free commercial tiers: Netlify or Cloudflare Pages.
-- **Domain:** blueoasis.me — no live site was reachable at the time of writing. Before connecting it to Vercel, check where the domain is registered and whether its DNS currently powers anything (especially **email for blueoasis@blueoasis.me** — keep the existing MX records when changing DNS). [[TBD: registrar and DNS access]]
+- **Domain:** blueoasis.me is **owned by Blue Oasis** and the site will be hosted on it. No live site was reachable at the time of writing. Before connecting it to Vercel, check where the domain is registered and whether its DNS currently powers anything (especially **email for blueoasis@blueoasis.me** — keep the existing MX records when changing DNS). [[TBD: registrar and DNS access]]
 
 ---
 
@@ -467,11 +466,8 @@ Use only these, always with the source link.
 - Case studies and testimonials (from founding clients)
 - Naira pricing for growth retainers
 - Contract terms for Nigerian clients
-- Booking/calendar tool and CRM choice
-- AI provider and hosting for Ask Oasis
-- Lagos working hours for the status line
+- Lawyer review of the privacy policy and terms (business registration details to be added once registered)
 - GitHub organisation/account for the repository
 - Domain registrar and DNS access for blueoasis.me (and where its email is hosted)
 - Length of the free strategy call
 - Privacy policy and terms text
-- Licences for the hero corridor photos (supplied by the founders; to be cleared or replaced before launch — see `docs/hero-image-sources.md`)

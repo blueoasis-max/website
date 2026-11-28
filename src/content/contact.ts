@@ -8,6 +8,9 @@ export const CONTACT_PAGE = {
   intro:
     "Book your free strategy call — no cost, no obligation. We'll learn about your business and recommend the package that fits.",
   bookingHeading: "Book your free strategy call",
+  bookingLive:
+    "Pick a time that suits you. Times show in your own time zone; the calendar is provided by Cal.com.",
+  bookingShow: "Show available times",
   bookingNotLive:
     "Online booking is coming soon. Until then, send us your details below or email us, and we'll arrange a time that suits you.",
   formHeading: "Request your free strategy call",

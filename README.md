@@ -14,7 +14,9 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-No environment variables are required yet. `.env.example` lists the ones each integration will add.
+No environment variables are required: without keys, each integration shows a safe fallback. To connect Cal.com,
+Resend, the Google Sheet and Google Analytics, copy `.env.example` to `.env.local` and follow
+[SETUP-INTEGRATIONS.md](SETUP-INTEGRATIONS.md).
 
 ## Scripts
 
@@ -37,7 +39,8 @@ No environment variables are required yet. `.env.example` lists the ones each in
 | Offers, channels, retainer areas, onboarding steps | `src/content/offers.ts` |
 | Approved statistics and their sources | `src/content/stats.ts` |
 | Pricing questions and answers | `src/content/faqs.ts` |
-| Navigation, contact email, socials, status line | `src/content/site.ts` |
+| Navigation, contact email, socials, status line, working hours | `src/content/site.ts` |
+| Privacy policy and terms | `legal/privacy-policy.md`, `legal/terms.md` (rendered at `/privacy` and `/terms`) |
 | Page copy | `src/content/home.ts`, `pages.ts`, `about.ts`, `contact.ts`, `calculator.ts`, `watch-it-work.ts` |
 | Insights articles / case studies (start empty) | `src/content/insights.ts`, `src/content/case-studies.ts` |
 | Hero photos | `public/hero/day/`, `public/hero/night/`, listed in `src/content/hero-images.ts` |
@@ -49,10 +52,15 @@ No environment variables are required yet. `.env.example` lists the ones each in
   `src/lib/currency.ts`, `src/lib/motion-script.ts`) as `data-*` attributes on `<html>`.
 - **Prices** are written in both currencies; CSS shows the chosen one. Country comes from the host's geo header via
   `src/proxy.ts` (a 1-day `bo-country` cookie), with a browser-locale fallback.
-- **Booking.** Every "Book" button opens one dialog (`src/components/booking/`). Set `NEXT_PUBLIC_BOOKING_URL` to embed
-  the booking tool; until then the dialog and contact page say booking is being set up.
-- **Contact form** (`src/app/contact/actions.ts`) validates on the server and blocks spam; delivery is
-  `src/lib/contact-delivery.ts`, which reports "not configured" until an email service is chosen.
+- **Booking.** Every "Book" button opens one dialog (`src/components/booking/`) with the Cal.com calendar inline
+  (`NEXT_PUBLIC_CAL_LINK`); until it is set, the dialog and contact page say booking is being set up. Bookings reach
+  the Google Sheet through the signed webhook at `src/app/api/cal-webhook/route.ts`.
+- **Contact form** (`src/app/contact/actions.ts`) validates on the server and blocks spam; delivery
+  (`src/lib/contact-delivery.ts`) emails the founders via Resend and adds a row to the Google Sheet
+  (`src/lib/integrations/`, `integrations/google-sheet-apps-script.gs`). Without keys it says nothing was sent and
+  offers a pre-filled email.
+- **Analytics.** Google Analytics 4 loads only after the visitor accepts the cookie banner
+  (`src/components/consent/`, `src/lib/analytics.ts`); "Cookie settings" in the footer reopens it.
 - **Motion** (the four moments only): hero water + corridor (`src/components/hero/`), "Watch it work"
   (`src/components/watch-it-work/`), services switcher (`src/components/services/`), ripple page transition
   (`src/components/motion/ripple-transition.tsx`). All respect reduced motion and the Pause control.

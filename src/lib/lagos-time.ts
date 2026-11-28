@@ -33,20 +33,20 @@ export const RIPPLE_GLINT = 0.07;
 /**
  * Hero minute-of-day anchors (Lagos time). Between two anchors of the same
  * stage the palette holds; between different stages it blends. Stage windows
- * follow the build document: dawn 05–08, day 08–17, dusk 17–20, night 20–05,
- * with each blend centred on the boundary. The hero is always dark, so it can
+ * follow the build document: dawn 06:30–08:00, day 08:00–17:00, dusk 17:00–18:30,
+ * night 18:30–06:30, with each blend centred on the boundary. The hero is always dark, so it can
  * blend continuously all day.
  */
 export const HERO_KEYS: StageKeys = [
   [0, "night"],
-  [270, "night"],
-  [330, "dawn"],
+  [360, "night"],
+  [420, "dawn"],
   [450, "dawn"],
   [510, "day"],
   [990, "day"],
   [1050, "dusk"],
-  [1170, "dusk"],
-  [1230, "night"],
+  [1080, "dusk"],
+  [1140, "night"],
   [1440, "night"],
 ];
 
@@ -68,6 +68,12 @@ export function lagosMinutes(date: Date = new Date()): number {
   } catch {}
   // Lagos is UTC+1 all year (no daylight saving).
   return ((date.getUTCHours() + 1) % 24) * 60 + date.getUTCMinutes();
+}
+
+/** Day of the week in Lagos, 0 = Sunday … 6 = Saturday. */
+export function lagosWeekday(date: Date = new Date()): number {
+  // Lagos is UTC+1 all year (no daylight saving).
+  return new Date(date.getTime() + 3600_000).getUTCDay();
 }
 
 /**
@@ -102,8 +108,8 @@ export function blendAt<T extends Record<string, number | readonly number[]>>(
   return palettes.night;
 }
 
-/** Light family 05:00–17:00 Lagos (dawn, day); dark family otherwise (dusk, night). */
+/** Light family 06:30–18:30 Lagos (dawn, day); dark family otherwise (dusk, night). */
 export function familyAtMinute(minute: number): "light" | "dark" {
   const m = ((minute % 1440) + 1440) % 1440;
-  return m >= 300 && m < 1020 ? "light" : "dark";
+  return m >= 390 && m < 1110 ? "light" : "dark";
 }

@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { PageInProgress } from "@/components/site/page-in-progress";
-import { CONTACT } from "@/content/site";
+import { LegalDocument } from "@/components/legal/legal-document";
+import { readLegalDoc } from "@/lib/legal-doc";
+
+// Rendered from legal/privacy-policy.md at build time. Every [[TBD]] stays visible, and the
+// page stays out of search results until a lawyer has completed them.
+const doc = readLegalDoc("privacy-policy.md");
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
-  robots: { index: false, follow: false },
+  title: doc.title,
+  description: "What personal information Blue Oasis collects through blueoasis.me, why, who we share it with, and your choices.",
+  alternates: { canonical: "/privacy" },
+  ...(doc.hasTbd ? { robots: { index: false, follow: true } } : {}),
 };
 
-// [[TBD: legal text]] — do not publish a policy until the founders supply or approve one.
-export default function PrivacyPage() {
-  return (
-    <PageInProgress eyebrow="Awaiting approved text" title="Privacy policy">
-      <p>
-        Our privacy policy is being prepared. If you have a question about how we handle your information, email{" "}
-        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-link underline underline-offset-4">
-          {CONTACT.email}
-        </a>
-        .
-      </p>
-    </PageInProgress>
-  );
+export default function Page() {
+  return <LegalDocument doc={doc} source="privacy-page" />;
 }

@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const STAGES: { stage: Stage; label: string; when: string }[] = [
-  { stage: "dawn", label: "Dawn", when: "05:00–08:00 Lagos" },
-  { stage: "day", label: "Day", when: "08:00–17:00 Lagos · Light choice" },
-  { stage: "dusk", label: "Dusk", when: "17:00–20:00 Lagos" },
-  { stage: "night", label: "Night", when: "20:00–05:00 Lagos · Dark choice" },
+  { stage: "dawn", label: "Dawn", when: "06:30–08:00 Lagos" },
+  { stage: "day", label: "Day", when: "08:00–18:30 Lagos · Light choice" },
+  { stage: "dusk", label: "Dusk", when: "18:30–20:00 Lagos (hero water: 17:00–18:30)" },
+  { stage: "night", label: "Night", when: "20:00–06:30 Lagos · Dark choice" },
 ];
 
 const ROLES: (keyof SiteTokens)[] = ["bg", "alt", "surface", "ink", "muted", "heading", "link", "line", "btn", "btnInk", "btn2", "focus"];

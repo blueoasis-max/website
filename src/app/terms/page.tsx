@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { PageInProgress } from "@/components/site/page-in-progress";
-import { CONTACT } from "@/content/site";
+import { LegalDocument } from "@/components/legal/legal-document";
+import { readLegalDoc } from "@/lib/legal-doc";
+
+// Rendered from legal/terms.md at build time. Every [[TBD]] stays visible, and the
+// page stays out of search results until a lawyer has completed them.
+const doc = readLegalDoc("terms.md");
 
 export const metadata: Metadata = {
-  title: "Terms",
-  robots: { index: false, follow: false },
+  title: doc.title,
+  description: "The terms that apply to your use of blueoasis.me.",
+  alternates: { canonical: "/terms" },
+  ...(doc.hasTbd ? { robots: { index: false, follow: true } } : {}),
 };
 
-// [[TBD: legal text]] — do not publish terms until the founders supply or approve them.
-export default function TermsPage() {
-  return (
-    <PageInProgress eyebrow="Awaiting approved text" title="Terms">
-      <p>
-        Our terms are being prepared. For any question about working with us, email{" "}
-        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-link underline underline-offset-4">
-          {CONTACT.email}
-        </a>
-        .
-      </p>
-    </PageInProgress>
-  );
+export default function Page() {
+  return <LegalDocument doc={doc} source="terms-page" />;
 }

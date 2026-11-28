@@ -31,7 +31,7 @@ export function MobileBookBar() {
     <div
       inert={!scrolled}
       aria-hidden={!scrolled}
-      className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 p-3 lg:hidden ${scrolled ? "" : "invisible"}`}
+      className={`bo-book-bar fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 p-3 lg:hidden ${scrolled ? "" : "invisible"}`}
     >
       <BookCallButton source="mobile-sticky" className="w-full">
         {CTA.short}

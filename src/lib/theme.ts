@@ -72,20 +72,21 @@ export const SITE_TOKENS: Record<Stage, SiteTokens> = {
 
 /**
  * Site anchors. Within a family the colours blend gradually (dawn→day
- * 07:30–08:30, dusk→night 19:30–20:30). Between families (05:00 and 17:00) they
+ * 07:30–08:30, dusk→night 19:00–20:00). Between families (06:30 and 18:30, roughly
+ * Lagos sunrise and sunset, as the build document decides) they
  * switch, because no blend from a light page to a dark one keeps text at
  * WCAG AA contrast all the way through; the switch is a short colour fade.
  */
 export const SITE_KEYS: StageKeys = [
   [0, "night"],
-  [299, "night"],
-  [300, "dawn"],
+  [389, "night"],
+  [390, "dawn"],
   [450, "dawn"],
   [510, "day"],
-  [1019, "day"],
-  [1020, "dusk"],
-  [1170, "dusk"],
-  [1230, "night"],
+  [1109, "day"],
+  [1110, "dusk"],
+  [1140, "dusk"],
+  [1200, "night"],
   [1440, "night"],
 ];
 

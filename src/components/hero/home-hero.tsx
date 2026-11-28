@@ -128,7 +128,7 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
           <BookCallButton source="hero" variant="primaryOnDark">
             {copy.primaryCta.label}
           </BookCallButton>
-          <ButtonLink href={copy.secondaryCta.href} variant="secondaryOnDark">
+          <ButtonLink href={copy.secondaryCta.href} variant="secondaryOnDark" data-cta="hero-see-pricing">
             {copy.secondaryCta.label}
           </ButtonLink>
         </div>

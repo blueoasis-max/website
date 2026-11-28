@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FullLogo } from "@/components/brand/logo";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { PauseToggle } from "@/components/motion/pause-toggle";
 import { CONTACT, LEGAL_NAV, NAV, POSITIONING_LINE, SOCIALS } from "@/content/site";
 import { LagosStatus } from "./lagos-status";
@@ -58,7 +59,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-6 pb-24 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:pb-6">
           <p>© Blue Oasis</p>
           <PauseToggle className="-ml-3 self-start text-mist hover:bg-white/10 hover:text-white sm:ml-0 sm:self-auto" />
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
@@ -66,6 +67,9 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className={`${linkClass} cursor-pointer`} />
+            </li>
           </ul>
         </div>
       </div>

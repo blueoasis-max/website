@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { CONTACT } from "@/content/site";
 import { track } from "@/lib/analytics";
+import { CAL_LINK } from "@/lib/public-config";
+import { CalInline } from "./cal-inline";
 
 export type BookingRequest = {
   /** Where the visitor clicked, for analytics (e.g. "hero", "header", "pricing-card"). */
@@ -21,17 +23,6 @@ export function useBooking() {
   return ctx;
 }
 
-/** Booking tool embed URL. Unset until the founders choose and configure a tool. */
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
-
-function embedUrl(req: BookingRequest) {
-  const url = new URL(BOOKING_URL);
-  url.searchParams.set("utm_source", "website");
-  url.searchParams.set("utm_content", req.source);
-  if (req.packageName) url.searchParams.set("package", req.packageName);
-  return url.toString();
-}
-
 function mailto(req: BookingRequest) {
   const subject = "Free strategy call";
   const body = req.packageName
@@ -42,16 +33,19 @@ function mailto(req: BookingRequest) {
 
 /**
  * One booking dialog for the whole site. Every "Book" button opens it, so
- * configuring the booking tool (NEXT_PUBLIC_BOOKING_URL) lights up the site at
- * once. Until then the dialog says plainly that online booking isn't ready and
- * offers email and the contact page instead.
+ * setting NEXT_PUBLIC_CAL_LINK in .env.local lights up the Cal.com calendar
+ * everywhere at once. Until then the dialog says plainly that online booking
+ * isn't ready and offers email and the contact page instead. The calendar
+ * (and anything Cal.com sets) loads only while the dialog is open.
  */
 export function BookingProvider({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [request, setRequest] = useState<BookingRequest | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
 
   const open = useCallback((req: BookingRequest) => {
     setRequest(req);
+    setIsOpen(true);
     track("booking_opened", { source: req.source, package: req.packageName ?? "" });
     dialogRef.current?.showModal();
   }, []);
@@ -65,6 +59,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         ref={dialogRef}
         aria-labelledby="booking-title"
         onClick={(e) => e.target === e.currentTarget && close()}
+        onClose={() => setIsOpen(false)}
         className="m-auto w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-brand border border-line bg-bg p-0 text-ink backdrop:bg-navy/70"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line p-5 sm:p-6">
@@ -88,13 +83,16 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        {BOOKING_URL && request ? (
-          <iframe
-            title="Booking calendar"
-            src={embedUrl(request)}
-            className="h-[min(42rem,70vh)] w-full"
-            loading="lazy"
-          />
+        {CAL_LINK ? (
+          isOpen && request ? (
+            <CalInline
+              key={`${request.source}|${request.packageName ?? ""}`}
+              namespace="bo-dialog"
+              source={request.source}
+              packageName={request.packageName}
+              className="h-[min(42rem,75vh)] overflow-auto"
+            />
+          ) : null
         ) : (
           <div className="space-y-5 p-5 sm:p-6">
             <p className="text-lg leading-relaxed">

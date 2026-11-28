@@ -38,13 +38,17 @@ export const CTA = {
 } as const;
 
 /**
- * Lagos status line (section 8.4). The studio/night messages stay off until the
- * facts behind them exist: confirmed working hours, and Ask Oasis actually live.
- * Until then the line shows the current Lagos time only.
+ * Lagos status line (section 8.4). During working hours: the studio message.
+ * Outside them the night message needs Ask Oasis live (it opens the assistant),
+ * so until then the line shows the current Lagos time.
  */
 export const STATUS = {
-  /** [[TBD: confirm working hours]] — minutes of the Lagos day, e.g. { start: 9 * 60, end: 18 * 60 }. */
-  workingHours: null as { start: number; end: number } | null,
+  /** Monday to Friday, 9:00–17:00 Lagos time (decided). Days: 0 = Sunday … 6 = Saturday. */
+  workingHours: { days: [1, 2, 3, 4, 5], start: 9 * 60, end: 17 * 60 } as {
+    days: readonly number[];
+    start: number;
+    end: number;
+  } | null,
   /** Set to true once Ask Oasis is configured and tested. */
   askOasisLive: false,
   inStudio: "We're in the studio in Lagos right now.",

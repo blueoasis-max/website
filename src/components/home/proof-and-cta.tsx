@@ -37,7 +37,7 @@ export function FinalCta({ source }: { source: string }) {
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed sm:text-xl">{copy.body}</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <BookCallButton source={source} />
-          <ButtonLink href="/pricing" variant="secondary">
+          <ButtonLink href="/pricing" variant="secondary" data-cta="final-see-pricing">
             See pricing
           </ButtonLink>
         </div>
