@@ -41,17 +41,16 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 | Pricing questions and answers | `src/content/faqs.ts` |
 | Navigation, contact email, socials, status line, working hours | `src/content/site.ts` |
 | Privacy policy and terms | `legal/privacy-policy.md`, `legal/terms.md` (rendered at `/privacy` and `/terms`) |
-| Page copy | `src/content/home.ts`, `pages.ts`, `about.ts`, `contact.ts`, `calculator.ts`, `watch-it-work.ts` |
+| Page copy | `src/content/home.ts`, `pages.ts`, `about.ts`, `contact.ts`, `watch-it-work.ts` |
 | Insights articles / case studies (start empty) | `src/content/insights.ts`, `src/content/case-studies.ts` |
 | Hero photos | `public/hero/day/`, `public/hero/night/`, listed in `src/content/hero-images.ts` |
 
 ## How it works
 
-- **Static pages.** Every page is prerendered. Visitor choices — Lagos-time theme, Auto/Light/Dark, currency, paused
+- **Static pages.** Every page is prerendered. Visitor choices — Lagos-time theme, Auto/Light/Dark, paused
   animations — are applied before first paint by one inline `<head>` script (`src/lib/theme.ts`,
-  `src/lib/currency.ts`, `src/lib/motion-script.ts`) as `data-*` attributes on `<html>`.
-- **Prices** are written in both currencies; CSS shows the chosen one. Country comes from the host's geo header via
-  `src/proxy.ts` (a 1-day `bo-country` cookie), with a browser-locale fallback.
+  `src/lib/motion-script.ts`) as `data-*` attributes on `<html>`.
+- **Prices** are in US dollars only (founders' decision, 28 Nov 2026), read from `src/content/pricing.json`.
 - **Booking.** Every "Book" button opens one dialog (`src/components/booking/`) with the Cal.com calendar inline
   (`NEXT_PUBLIC_CAL_LINK`); until it is set, the dialog and contact page say booking is being set up. Bookings reach
   the Google Sheet through the signed webhook at `src/app/api/cal-webhook/route.ts`.
@@ -66,18 +65,23 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
   (`ANTHROPIC_API_KEY`) and streams the reply as JSON lines; its knowledge is generated from `src/content/`. Without
   the key the hero shows "Coming soon" and the pricing page keeps its written answers. Tests use a mock API
   (`tests/mock-anthropic.mjs`) and a second build with the assistant on (see `playwright.config.ts`).
-- **Motion** (the five moments only): hero photo corridor (`src/components/hero/`), "Watch it work"
-  (`src/components/watch-it-work/`), services switcher (`src/components/services/`), ripple page transition
-  (`src/components/motion/ripple-transition.tsx`), and the footer ridges behind the closing call to action
-  (`src/components/site/site-footer.tsx`, `ridge-scene.ts`). All respect reduced motion and the Pause control.
+- **Motion** (the build document's moments only): the scroll-morph hero (`src/components/hero/home-hero.tsx`,
+  on the `motion` library), "Watch it work" (`src/components/watch-it-work/`), services switcher
+  (`src/components/services/`), ripple page transition (`src/components/motion/ripple-transition.tsx`), the
+  footer hills (`src/components/site/meadow-rise-footer.tsx`, wrapped by `site-footer.tsx`), and the OASIS values
+  and Services "How it works" entrances (`src/components/motion/reveal-list.tsx`). All respect reduced motion and
+  the Pause control, and show their content without JavaScript.
+- **Founders' components used as is:** the hero (`hero - 1.md`), the AI follow-up switcher
+  (`src/components/pricing/ai-packages.tsx`, "Pricing 7"), the contact form
+  (`src/components/contact/contact-form.tsx`) and the footer (`cta.md`). Their own colours live in
+  `.bo-p7` and `.bo-form` in `src/app/globals.css` and in the footer file.
 - **Buttons** share one hover/focus effect (`.bo-btn` in `src/app/globals.css`, variants in
-  `src/components/ui/button-link.tsx`). The AI follow-up packages are a tabbed switcher
-  (`src/components/pricing/ai-packages.tsx`).
+  `src/components/ui/button-link.tsx`).
 
 ## Internal pages (not public)
 
-`/lab/hero` compares hero versions and times of day; `/lab/styleguide` shows every colour role and component in all
-four palettes. Both are `noindex` and blocked in `robots.txt`; remove them before launch.
+`/lab/styleguide` shows every colour role and component in all four palettes. It is `noindex` and blocked in
+`robots.txt`; remove it before launch.
 
 ## Logo files
 

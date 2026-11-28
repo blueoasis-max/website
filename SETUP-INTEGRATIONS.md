@@ -171,8 +171,8 @@ Good to know:
    it's marked `[[TBD: confirm setting]]` there.
 6. Go to **Admin** → **Events**. After the first events arrive, mark `booking_completed` (the main conversion) and
    `enquiry_sent` as **key events**.
-7. Optional: under **Admin** → **Custom definitions**, add event-scoped dimensions for `source`, `package`, `cta`,
-   `currency` and `theme`, so reports can break events down by them.
+7. Optional: under **Admin** → **Custom definitions**, add event-scoped dimensions for `source`, `package`, `cta`
+   and `theme`, so reports can break events down by them.
 8. **Test it.** Accept the banner on http://localhost:3000, click around, and watch **Reports** → **Realtime**. Ad
    blockers stop GA, so expect real numbers to be somewhat under-counted.
 
@@ -184,8 +184,6 @@ Events the site sends (only after consent):
 | `booking_completed` | A booking is made in the embedded calendar (with `source` and `package`) |
 | `enquiry_sent` | The contact form was sent successfully |
 | `cta_click` | A main call-to-action is clicked |
-| `calculator_used` | The missed-enquiry calculator is used. The numbers typed are never sent |
-| `currency_toggle` | NGN/USD switched |
 | `theme_switch` | Auto/Light/Dark chosen |
 
 ## 5. Ask Oasis: the AI assistant (Claude API)
@@ -209,7 +207,7 @@ Events the site sends (only after consent):
 5. **Test it.**
    - The Home hero now has a working ask bar with tap-to-ask chips, and every page has an **Ask Oasis** button at the
      bottom right.
-   - Ask "What does the Care plan include?": the answer appears under the bar with a package card in your currency.
+   - Ask "What does the Care plan include?": the answer appears under the bar with a package card and its price.
    - Try the Growth check chip, ask to book a call, and ask to talk on WhatsApp. Without WhatsApp and SMS numbers it
      offers email and a call instead.
    - The terminal running `npm run dev` prints one line per reply with the tokens used, which is how you can check

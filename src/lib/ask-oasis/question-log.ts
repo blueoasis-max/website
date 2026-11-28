@@ -18,13 +18,12 @@ export function anonymise(text: string): string {
   return text.replace(EMAIL, "[email]").replace(PHONE, (m) => (m.replace(/\D/g, "").length >= 7 ? "[number]" : m)).slice(0, 600);
 }
 
-export async function logQuestion(question: string, details: { page: string; currency: string; turn: number }) {
+export async function logQuestion(question: string, details: { page: string; turn: number }) {
   try {
     await appendLeadRow("question", {
       "Asked (Lagos time)": lagosTimestamp(),
       Question: anonymise(question),
       Page: details.page,
-      Currency: details.currency,
       "Question number in conversation": String(details.turn),
     });
   } catch {}

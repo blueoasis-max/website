@@ -31,8 +31,8 @@ test("with animations paused, the footer is shown still, with nothing hidden for
   // The fixture pauses animations by default.
   await page.goto("/about");
   const footer = page.getByRole("contentinfo");
+  await expect(footer.locator(".mrf-sub")).toHaveCSS("opacity", "1");
   await footer.scrollIntoViewIfNeeded();
-  await expect(footer).not.toHaveClass(/rf-armed/);
   await expect(footer.getByText("Strategy first.")).toBeVisible();
   await expect(footer.getByRole("link", { name: "Home", exact: true })).toBeVisible();
 });

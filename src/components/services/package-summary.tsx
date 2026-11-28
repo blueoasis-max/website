@@ -1,8 +1,8 @@
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { Price } from "@/components/pricing/price";
-import { PRICING, type Priced } from "@/content/pricing";
+import { PRICING, type PriceCell } from "@/content/pricing";
 
-type Item = { id: string; name: string; note: string; price: Priced; packageName: string };
+type Item = { id: string; name: string; note: string; price: PriceCell | null; packageName: string };
 
 /** Compact package row for the Services page; full detail lives on /pricing. */
 export function PackageSummary({
@@ -23,7 +23,7 @@ export function PackageSummary({
           <H className="font-heading text-xl font-semibold text-heading">{item.name}</H>
           <p className="mt-1 text-muted">{item.note}</p>
           <p className="mt-4 font-heading text-2xl font-bold text-heading">
-            <Price priced={item.price} fallback={{ NGN: PRICING.retainers.nairaNote }} />
+            <Price priced={item.price} fallback="Priced on request" />
           </p>
           <div className="mt-auto pt-6">
             <BookCallButton source={source} packageName={item.packageName} className="w-full">

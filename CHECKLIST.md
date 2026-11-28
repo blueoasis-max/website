@@ -6,12 +6,12 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 - [ ] Mobile speed: raise the mobile Lighthouse score from about 65–70 to the 90 target, starting with the hero
 - [ ] Accessibility and QA pass: keyboard and screen reader on every page; check in Safari and Firefox
-- [ ] Remove the internal `/lab` pages (once the hero is final)
+- [ ] Remove the internal `/lab/styleguide` page
 
 ## 2. Accounts and settings (you)
 
-- [ ] Look at the new hero, buttons, pricing tabs and footer in your own browser (the hero corridor should look
-      3D; headless test browsers here draw it flat)
+- [ ] Look at the new hero, pricing switcher, contact form and footer in your own browser
+- [ ] Send Claude the video for the "Watch it work" animation
 - [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
 - [ ] Google Sheet: finish the small tests you mentioned
@@ -29,14 +29,13 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 - [ ] WhatsApp number (Nigeria) and SMS number (US)
 - [ ] LinkedIn URL, Instagram and TikTok handles
-- [ ] Naira prices for the growth retainers
 - [ ] Contract terms for Nigerian clients
 - [ ] Number of founding-client places left (only if you want a counter shown)
 - [ ] Case studies and testimonials (once founding clients agree)
 - [ ] First Insights article (whenever you have one)
 - [ ] Designer's original vector logo, if one exists
 - [ ] Hero photo licences cleared, or photos replaced
-- [ ] Licences of the component sources you supplied (hero section 1, button, cta "Meadow Rise Footer", price
+- [ ] Licences of the component sources you supplied (hero - 1, contact - component, button, cta "Meadow Rise Footer", price
       component "Pricing 7")
 
 ## 4. Legal (you)

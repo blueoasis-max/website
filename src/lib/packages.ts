@@ -1,4 +1,4 @@
-import { PRICING, type Priced } from "@/content/pricing";
+import { PRICING, type PriceCell } from "@/content/pricing";
 
 /**
  * Every package a visitor can book, in one list: the three AI follow-up
@@ -15,7 +15,7 @@ export type PackageInfo = {
   bookingName: string;
   /** "One-time", "Monthly", or who a retainer is best for. */
   note: string;
-  price: Priced;
+  price: PriceCell | null;
   /** A few lines on what's included, for compact cards. */
   highlights: string[];
 };

@@ -1,4 +1,4 @@
-// The two offers, channels, retainer areas and onboarding steps
+// The offers (AI follow-up and the growth services), channels, retainer areas and onboarding steps
 // (Blue_Oasis_Website_Build.md, sections 4, 6 and 7). Prices live in pricing.json.
 
 export const AI_FOLLOW_UP = {

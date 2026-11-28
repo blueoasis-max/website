@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CalculatorSection } from "@/components/calculator/calculator-section";
 import { HomeHero } from "@/components/hero/home-hero";
+import { AskBand } from "@/components/home/ask-band";
 import { OffersSection } from "@/components/home/offers-section";
 import { ProblemSection } from "@/components/home/problem-section";
 import { ProofSection } from "@/components/home/proof-and-cta";
@@ -20,8 +20,8 @@ export default function Home() {
     <main id="main">
       <OrganizationLd />
       <HomeHero images={HERO_IMAGE_SETS} />
+      <AskBand />
       <ProblemSection />
-      <CalculatorSection source="home-calculator" />
       <WatchItWork />
       <OffersSection />
       <WhySection />

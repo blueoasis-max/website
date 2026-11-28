@@ -1,13 +1,8 @@
 // WCAG 2.1 contrast checks for the brand colours, every site theme palette
 // (each minute of the Lagos day, plus the Light and Dark choices), the button hover
-// gradients, and the hero text over the hero background. Run: npm run check:contrast
-import {
-  HERO_HIGHLIGHT,
-  HERO_KEYS,
-  STAGE_PALETTES,
-  blendAt,
-  familyAtMinute,
-} from "../src/lib/lagos-time.ts";
+// gradients, and the founders' components used as is (hero, pricing switcher,
+// contact form, footer). Run: npm run check:contrast
+import { blendAt, familyAtMinute } from "../src/lib/lagos-time.ts";
 import { SITE_TOKENS, THEME_CONFIG, resolveTheme } from "../src/lib/theme.ts";
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -95,25 +90,71 @@ for (const p of hoverPairs) {
   }
   row(`${p.what} — worst at ${worst.label}`, worst.r, 4.5);
 }
-row("Oasis Blue text on the hero's white button, hover end", ratio(C.primary, mix(C.white, C.accent, 0.2)), 4.5);
 
-// Brightest point of the hero background: base + the light highlight + the warm dusk tint.
-const brightest = (p) => mix(mix(p.base, p.light, HERO_HIGHLIGHT), p.warm, p.warmAmt);
+// The founders' components keep their own colours (build document, section 5). Values
+// copied from src/app/globals.css (.bo-p7, .bo-form) and
+// src/components/site/meadow-rise-footer.tsx (PRESETS); keep them in step.
+const over = (fg, alpha, bg) => mix(bg, hex(fg), alpha);
+const day = SITE_TOKENS.day;
 
-console.log("\nHero text over the hero background, every 10 minutes (worst case, before the text scrim)");
-let worstWhite = { r: Infinity };
-let worstMist = { r: Infinity };
-for (let m = 0; m < 1440; m += 10) {
-  const bg = brightest(blendAt(m, HERO_KEYS, STAGE_PALETTES));
-  // The hero's outlined button fills with up to 24% Aqua on hover, so check white on that too.
-  const w = Math.min(ratio(C.white, bg), ratio(C.white, mix(bg, C.accent, 0.24)));
-  const s = ratio(C.mist, bg);
-  if (w < worstWhite.r) worstWhite = { r: w, m };
-  if (s < worstMist.r) worstMist = { r: s, m };
+console.log("\nHero (always light: #FAFAFA, daytime buttons in every theme)");
+const heroBg = hex("#fafafa");
+row("Headline (gray-900)", ratio(hex("#111827"), heroBg), 4.5);
+row("Opening line (gray-800)", ratio(hex("#1f2937"), heroBg), 4.5);
+row("Subheading (gray-600)", ratio(hex("#4b5563"), heroBg), 4.5);
+row("Primary button shape on the hero", ratio(day.btn, heroBg), 3);
+row("Secondary button text (Oasis Blue on white)", ratio(day.btn2, C.white), 4.5);
+row("Focus ring on the hero", ratio(day.focus, heroBg), 3);
+console.log("info  \"Scroll to explore\" is decorative (hidden from screen readers, 50% opacity, as in the original).");
+
+const pageBgs = (family) => themes.filter(({ t }) => t.family === family).map(({ label, t }) => ({ label, bg: t.site.bg }));
+const worstOn = (fg, bgs) => bgs.reduce((w, b) => { const r = ratio(fg, b.bg); return r < w.r ? { r, label: b.label } : w; }, { r: Infinity, label: "" });
+
+const P7 = {
+  light: { muted: "#f5f5f5", card: "#ffffff", fg: "#0a0a0a", mfg: "#737373", page: "#6b6b6b", primary: "#171717", primaryFg: "#fafafa" },
+  dark: { muted: "#262626", card: "#171717", fg: "#fafafa", mfg: "#a1a1a1", page: "#a1a1a1", primary: "#e5e5e5", primaryFg: "#171717" },
+};
+console.log("\nPricing switcher (Pricing 7 palette)");
+for (const [family, p] of Object.entries(P7)) {
+  row(`${family}: text on the card`, ratio(hex(p.fg), hex(p.card)), 4.5);
+  row(`${family}: muted text on the card`, ratio(hex(p.mfg), hex(p.card)), 4.5);
+  row(`${family}: tab labels on the grey toggle`, ratio(hex(p.page), hex(p.muted)), 4.5);
+  row(`${family}: badge text`, ratio(hex(p.fg), hex(p.muted)), 4.5);
+  row(`${family}: check mark on its badge`, ratio(hex(p.primaryFg), hex(p.primary)), 3);
+  const w1 = worstOn(hex(p.page), pageBgs(family));
+  row(`${family}: intro and footnote on the page — worst at ${w1.label}`, w1.r, 4.5);
+  const w2 = worstOn(hex(p.fg), pageBgs(family));
+  row(`${family}: heading and "Talk to our team" on the page — worst at ${w2.label}`, w2.r, 4.5);
 }
-row(`White hero text and secondary button, worst at ${hhmm(worstWhite.m)} Lagos`, worstWhite.r, 4.5);
-console.log(`info  Mist on the hero background, worst at ${hhmm(worstMist.m)} Lagos: ${worstMist.r.toFixed(2)} (so hero body text uses white)`);
-row("Oasis Blue text on the hero's white primary button", ratio(C.primary, C.white), 4.5);
+
+const FORM = {
+  light: { bg: "#ffffff", fg: "#0a0a0a", mfg: "#737373", input: hex("#949494"), primary: "#171717", primaryFg: "#fafafa", red: "#dc2626" },
+  dark: { bg: "#0a0a0a", fg: "#fafafa", mfg: "#a1a1a1", input: over("#ffffff", 0.35, hex("#0a0a0a")), primary: "#e5e5e5", primaryFg: "#171717", red: "#f87171" },
+};
+console.log("\nContact form (shadcn form palette, on its own panel)");
+for (const [family, p] of Object.entries(FORM)) {
+  const bg = hex(p.bg);
+  row(`${family}: labels and typed text`, ratio(hex(p.fg), bg), 4.5);
+  row(`${family}: hints and placeholders`, ratio(hex(p.mfg), bg), 4.5);
+  row(`${family}: required asterisk and error text`, ratio(hex(p.red), bg), 4.5);
+  row(`${family}: field edges`, ratio(p.input, bg), 3);
+  row(`${family}: submit button text`, ratio(hex(p.primaryFg), hex(p.primary)), 4.5);
+}
+
+const MEADOW = {
+  "meadow (day)": { sky: ["#f4f4ef", "#e9ece3"], ground: "#253019", ink: "#11140d", sub: "#3b4234", pill: "#ffffff", pillInk: "#11140d", text: "#eef1e6", muted: "#a9b49c" },
+  "moonlit (dark)": { sky: ["#121a26", "#27324a"], ground: "#0d1510", ink: "#eef0e8", sub: "#b4bdb0", pill: "#eef0e8", pillInk: "#0d1510", text: "#e7ebe1", muted: "#8d9a8a" },
+};
+console.log("\nFooter (Meadow Rise Footer palettes)");
+for (const [name, p] of Object.entries(MEADOW)) {
+  for (const sky of p.sky) {
+    row(`${name}: headline on the sky ${sky}`, ratio(hex(p.ink), hex(sky)), 4.5);
+    row(`${name}: supporting line on the sky ${sky}`, ratio(hex(p.sub), hex(sky)), 4.5);
+  }
+  row(`${name}: call-to-action label on its pill`, ratio(hex(p.pillInk), hex(p.pill)), 4.5);
+  row(`${name}: footer text on the ground`, ratio(hex(p.text), hex(p.ground)), 4.5);
+  row(`${name}: muted links on the ground`, ratio(hex(p.muted), hex(p.ground)), 4.5);
+}
 
 if (failed) {
   console.error(`\n${failed} check(s) failed.`);

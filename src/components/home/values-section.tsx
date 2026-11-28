@@ -1,8 +1,15 @@
+import { RevealList } from "@/components/motion/reveal-list";
 import { Eyebrow, Heading, Section } from "@/components/ui/layout";
 import { VALUES } from "@/content/company";
 import { HOME_SECTIONS } from "@/content/home";
+import type { CSSProperties } from "react";
 
-/** The five values spell OASIS, echoing the logo's wide geometric capitals. */
+/**
+ * The five values spell OASIS, echoing the logo's wide geometric capitals.
+ * When the strip scrolls into view, the tiles rise in one after another, each
+ * letter lifts out of a mask and a short rule draws under it, so the word
+ * OASIS spells itself out (founders' request, 28 November 2026).
+ */
 export function ValuesSection() {
   const copy = HOME_SECTIONS.values;
   return (
@@ -11,14 +18,18 @@ export function ValuesSection() {
       <Heading id="values-title" className="mt-4">
         {copy.heading}
       </Heading>
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-brand border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+      <RevealList className="mt-12 grid gap-px overflow-hidden rounded-brand border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
         {VALUES.map((v, i) => (
-          <li key={`${v.letter}-${i}`} className="flex gap-5 bg-surface p-6 sm:block sm:p-7">
-            <span
-              aria-hidden="true"
-              className="block w-10 shrink-0 font-heading text-4xl font-bold leading-none text-heading sm:w-auto sm:text-5xl"
-            >
-              {v.letter}
+          <li
+            key={`${v.letter}-${i}`}
+            className="bo-rv flex gap-5 bg-surface p-6 sm:block sm:p-7"
+            style={{ "--i": i } as CSSProperties}
+          >
+            <span aria-hidden="true" className="block w-10 shrink-0 sm:w-auto">
+              <span className="bo-letter-mask">
+                <span className="bo-letter font-heading text-4xl font-bold leading-none text-heading sm:text-5xl">{v.letter}</span>
+              </span>
+              <span className="bo-letter-rule mt-3 block h-0.5 w-8 bg-btn" />
             </span>
             <div>
               <h3 className="font-heading text-lg font-semibold text-heading sm:mt-5">{v.name}</h3>
@@ -26,7 +37,7 @@ export function ValuesSection() {
             </div>
           </li>
         ))}
-      </ol>
+      </RevealList>
     </Section>
   );
 }

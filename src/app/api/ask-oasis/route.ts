@@ -108,10 +108,10 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) return fail("rate_limited", 429);
 
-  const { messages: turns, currency, page } = parsed.data;
+  const { messages: turns, page } = parsed.data;
   const question = turns.at(-1)!.text;
   const turnNumber = turns.filter((m) => m.role === "user").length;
-  after(() => logQuestion(question, { page, currency, turn: turnNumber }));
+  after(() => logQuestion(question, { page, turn: turnNumber }));
 
   const messages: Anthropic.Beta.BetaMessageParam[] = turns.map((m) =>
     m.role === "user"
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
   // Per-visitor details travel as a system message after the question, so the cached instructions stay identical.
   messages.push({
     role: "system",
-    content: `Website note (not from the visitor): the visitor's currency is ${currency === "NGN" ? "NGN (Nigerian naira)" : "USD (US dollars)"}, and they are on the ${page} page.`,
+    content: `Website note (not from the visitor): the visitor is on the ${page} page.`,
   });
 
   systemPrompt ??= buildSystemPrompt();

@@ -79,7 +79,7 @@ function PackageCard({ packageId }: { packageId: string }) {
       <p className="font-heading text-lg font-semibold text-heading">{pkg.name}</p>
       <p className="text-sm text-muted">{pkg.note}</p>
       <p className="mt-2 font-heading text-2xl font-bold text-heading">
-        <Price priced={pkg.price} fallback={{ NGN: ASK_OASIS.nairaRetainer }} />
+        <Price priced={pkg.price} fallback="Priced on request" />
       </p>
       <ul className="mt-3 space-y-1 text-sm">
         {pkg.highlights.map((h) => (

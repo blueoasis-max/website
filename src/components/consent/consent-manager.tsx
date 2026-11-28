@@ -108,7 +108,7 @@ export function ConsentManager() {
       ) : (
         <p className="mt-2 text-sm leading-relaxed">
           This site doesn&apos;t use analytics or advertising cookies. It only stores what it needs to work and your
-          own choices (theme, currency and animations), in your browser.{" "}
+          own choices (theme and animations), in your browser.{" "}
           <Link href="/privacy" className="font-semibold text-link underline underline-offset-4">
             Privacy policy
           </Link>

@@ -14,7 +14,7 @@ export const CONTACT_PAGE = {
   bookingNotLive:
     "Online booking is coming soon. Until then, send us your details below or email us, and we'll arrange a time that suits you.",
   formHeading: "Request your free strategy call",
-  formIntro: "Fields marked required are needed so we can reply. Everything else helps us prepare.",
+  formIntro: "Fields marked * are needed so we can reply. Everything else helps us prepare.",
   detailsHeading: "Contact details",
   international: "Outside Nigeria? We schedule calls in US mornings — Lagos is 6 hours ahead of the US East Coast.",
 };
@@ -31,13 +31,14 @@ export const FORM_FIELDS = {
   country: { label: "Country" },
   teamSize: { label: "Team size" },
   goal: { label: "Main goal", hint: "For example: stop missing enquiries, get more leads, or free up time spent on social media." },
-  budget: { label: "Monthly budget range", hint: "A rough range is fine, in naira or dollars." },
+  budget: { label: "Monthly budget range", hint: "A rough range is fine, in any currency." },
   message: { label: "Message", required: true },
   callTime: { label: "Preferred call time", hint: "Include your time zone, e.g. weekday mornings, US Eastern." },
 } as const;
 
 export const FORM_STATUS = {
   submit: "Send my request",
+  reset: "Clear form",
   sending: "Sending…",
   invalid: "Please check the highlighted fields.",
   notConfigured:

@@ -22,7 +22,7 @@ export function RateCard() {
                 {row.item}
               </th>
               <td className="font-semibold text-heading sm:py-4 sm:pr-8 sm:text-right">
-                <Price priced={{ NGN: row.NGN, USD: row.USD }} />
+                <Price priced={row.price} />
               </td>
             </tr>
           ))}

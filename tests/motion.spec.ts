@@ -6,23 +6,23 @@ import { expect, test } from "./fixtures";
 test.use({ motion: "on" });
 test.describe.configure({ timeout: 120_000 });
 
-// Corridor cards mount once the browser is idle after hydration.
-const cardState = async (page: import("@playwright/test").Page) => {
-  await page.locator(".bo-corridor-card").first().waitFor({ state: "attached" });
-  return page.evaluate(() => getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState);
-};
+// While the hero plays, its section is a tall scroll track (the morph follows the
+// scroll); shown still, it is one screen tall.
+const heroIsTrack = (page: import("@playwright/test").Page) =>
+  page.locator('section[aria-labelledby="hero-title"]').evaluate((el) => el.getBoundingClientRect().height > window.innerHeight + 1000);
 
 test("pause animations stops motion and survives a reload", async ({ page }) => {
   await page.goto("/");
-  expect(await cardState(page)).toBe("running");
+  await expect.poll(() => heroIsTrack(page)).toBe(true);
   await page.getByRole("button", { name: /pause animations/i }).first().click();
 
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
-  expect(await cardState(page)).toBe("paused");
+  await expect.poll(() => heroIsTrack(page)).toBe(false);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
-  expect(await cardState(page)).toBe("paused");
+  await expect.poll(() => heroIsTrack(page)).toBe(false);
 
   await page.getByRole("button", { name: /play animations/i }).first().click();
   await expect(page.locator("html")).not.toHaveAttribute("data-motion", "paused");
@@ -67,15 +67,39 @@ test("booking buttons and same-page links never trigger the ripple", async ({ pa
   await expect(page.locator(".bo-ripple")).toHaveCount(0);
 });
 
-test("the footer ridges and headline rise in when the footer comes into view", async ({ page }) => {
+test("the hero headline and buttons fade in as the visitor scrolls", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator('section[aria-labelledby="hero-title"]');
+  const content = hero.locator("h1").locator("..");
+  await expect(hero.getByText("Strategic digital growth")).toBeVisible({ timeout: 10_000 });
+  await expect.poll(() => content.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.1);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect.poll(() => content.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 15_000 }).toBeGreaterThan(0.9);
+  await expect(hero.getByRole("link", { name: "See pricing" })).toBeVisible();
+});
+
+test("the OASIS values and 'How it works' play once when scrolled into view", async ({ page }) => {
+  await page.goto("/about");
+  const values = page.locator("[data-reveal]").first();
+  await expect(values).toHaveAttribute("data-reveal", "armed");
+  await values.scrollIntoViewIfNeeded();
+  await expect(values).toHaveAttribute("data-reveal", "shown");
+
+  await page.goto("/services");
+  const steps = page.locator("#ai-follow-up [data-reveal]");
+  await steps.scrollIntoViewIfNeeded();
+  await expect(steps).toHaveAttribute("data-reveal", "shown");
+  await expect(steps.getByRole("heading", { name: "Human handoff" })).toBeVisible();
+});
+
+test("the footer hills and headline rise in when the footer comes into view", async ({ page }) => {
   await page.goto("/about");
   const footer = page.getByRole("contentinfo");
-  await expect(footer).toHaveClass(/rf-armed/);
-  await expect(footer).not.toHaveClass(/rf-in/);
+  await expect(footer).not.toHaveClass(/mrf-in/);
   await footer.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  // The reveal waits for the ridges to finish painting (spread over frames).
-  await expect(footer).toHaveClass(/rf-in/, { timeout: 30_000 });
+  // The reveal waits for the hills to finish painting.
+  await expect(footer).toHaveClass(/mrf-in/, { timeout: 30_000 });
   await expect(footer.getByText("Strategy first.")).toBeVisible();
 });
 
@@ -85,9 +109,16 @@ test.describe("reduced motion", () => {
   test("the footer is shown still, with nothing hidden for an entrance", async ({ page }) => {
     await page.goto("/about");
     const footer = page.getByRole("contentinfo");
+    // Before the footer is ever seen, its text is already in place.
+    await expect(footer.locator(".mrf-sub")).toHaveCSS("opacity", "1");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer).not.toHaveClass(/rf-armed/);
     await expect(footer.getByText("Strategy first.")).toBeVisible();
+  });
+
+  test("the OASIS values show at once, with no entrance", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.locator("[data-reveal]")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Shared growth" })).toBeVisible();
   });
 
   test("page changes are instant, with no ripple", async ({ page }) => {
@@ -105,13 +136,11 @@ test.describe("reduced motion", () => {
     await expect(section.getByText("Hi, do you have a room this weekend?")).toBeVisible();
   });
 
-  test("freezes the corridor and skips the headline reveal", async ({ page }) => {
+  test("shows the finished hero still, with the headline and buttons in place", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".bo-corridor-card").first().waitFor({ state: "attached" });
-    const state = await page.evaluate(() => ({
-      card: getComputedStyle(document.querySelector(".bo-corridor-card")!).animationPlayState,
-      reveal: getComputedStyle(document.querySelector(".bo-reveal-line > span")!).animationName,
-    }));
-    expect(state).toEqual({ card: "paused", reveal: "none" });
+    await expect.poll(() => heroIsTrack(page)).toBe(false);
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "See pricing" })).toBeVisible();
   });
 });

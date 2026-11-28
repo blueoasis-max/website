@@ -14,9 +14,9 @@ const ORDER: RetainerFeatureKey[] = [
   "reporting",
 ];
 
-/** Growth retainer tiers. USD prices; naira visitors see "Contact us for naira pricing". */
+/** Growth retainer tiers, priced in US dollars. */
 export function RetainerTiers({ source = "pricing-card" }: { source?: string }) {
-  const { tiers, featureLabels, nairaNote, adSpendNote } = PRICING.retainers;
+  const { tiers, featureLabels, adSpendNote } = PRICING.retainers;
   return (
     <ul className="grid gap-6 lg:grid-cols-3">
       {tiers.map((tier) => (
@@ -26,8 +26,8 @@ export function RetainerTiers({ source = "pricing-card" }: { source?: string }) 
               {tier.name}
             </h3>
             <p className="mt-1 text-muted">Best for: {tier.bestFor.charAt(0).toLowerCase() + tier.bestFor.slice(1)}</p>
-            <p className="mt-5 font-heading text-[1.75rem] leading-tight font-bold text-heading">
-              <Price priced={tier.price} fallback={{ NGN: nairaNote }} />
+            <p data-price className="mt-5 font-heading text-[1.75rem] leading-tight font-bold text-heading">
+              <Price priced={tier.price} fallback="Priced on request" />
             </p>
             {tier.adSpendSeparate ? <p className="mt-1 text-sm text-muted">{adSpendNote}</p> : null}
 

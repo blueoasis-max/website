@@ -17,14 +17,24 @@ test.describe("homepage sections", () => {
     const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
     expect(headings).toEqual([
       "Missed enquiries and slow replies cost customers.",
-      "What could missed enquiries be costing you?",
       "See an enquiry turn into a booking.",
-      "Two ways to grow, both measured in leads and revenue.",
+      "Everything you need to grow, measured in leads and revenue.",
       "Growth architects for ambitious businesses.",
       "How we work with you.",
       "Owner-led businesses with 2–10 people, in Nigeria and worldwide.",
     ]);
     // The closing call to action now lives in the footer on every page (tests/shell.spec.ts).
+  });
+
+  test("what we offer shows every service and the one-off projects", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("section", { has: page.getByRole("heading", { name: /Everything you need to grow/ }) });
+    await expect(section.getByRole("heading", { name: "Never lose an enquiry again." })).toBeVisible();
+    for (const area of ["Strategy", "Content & video", "Paid ads", "Funnels & lead gen", "Executive advisory"]) {
+      await expect(section.getByRole("heading", { name: area, exact: true })).toBeVisible();
+    }
+    for (const addOn of ["Website build", "Brand identity package"]) await expect(section.getByText(addOn)).toBeVisible();
+    await expect(page.locator("#calculator")).toHaveCount(0);
   });
 
   test("offer buttons open booking with the offer pre-selected", async ({ page }) => {

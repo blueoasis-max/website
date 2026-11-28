@@ -49,7 +49,6 @@ export const askRequestSchema = z
       .array(z.discriminatedUnion("role", [userTurn, assistantTurn]))
       .min(1)
       .max(LIMITS.turns * 2),
-    currency: z.enum(["NGN", "USD"]),
     /** The page the visitor is on, e.g. "/pricing". */
     page: z.string().regex(/^\/[a-z0-9\-/]{0,60}$/).catch("/"),
   })

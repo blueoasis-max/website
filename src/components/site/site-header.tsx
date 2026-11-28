@@ -9,8 +9,8 @@ import { PauseToggle } from "@/components/motion/pause-toggle";
 import { ThemeSwitch } from "@/components/theme/theme-switch";
 import { CTA, NAV } from "@/content/site";
 
-/** Pages whose first section is the dark hero water; the header floats over it. */
-const OVERLAY_ROUTES = new Set(["/", "/lab/hero"]);
+/** Pages whose first section is a dark hero the header floats over (none at present). */
+const OVERLAY_ROUTES = new Set<string>([]);
 
 function isCurrent(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

@@ -10,7 +10,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - Day-to-night refinement (for accessibility): colours blend gradually within the light family (dawn → day) and the
   dark family (dusk → night); the switch between light and dark at **06:30 and 18:30 Lagos** (build document, 28 Nov)
   is a 1.2-second colour fade, because no gradual blend from a white page to a navy one keeps text at WCAG AA
-  contrast. The hero water still blends continuously all day, with its warm dusk tint 17:00–18:30.
+  contrast. (The hero's own blend and dusk tint went with the old hero on 28 Nov.)
 - Hero experiment: combine the ripple water with the image corridor from `hero section 1.md` (see below).
 - "Watch it work" is built with native browser features (CSS sticky, IntersectionObserver, CSS transitions) instead
   of GSAP + Lenis, following WORKFLOW.md's "lightest suitable technology" rule: no extra JavaScript, and native
@@ -42,6 +42,13 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   switcher on Pricing and Services; the closing call to action moved into a new footer set over rising ridges
   (fifth motion moment), replacing the separate final-CTA sections. No new npm packages (the snippets assumed
   shadcn, Radix, motion and icon libraries; built natively instead).
+- Founders' second round of notes (28 Nov, later): the hero rebuilt from `hero - 1.md` (scroll-morph hero, its own
+  light grey look, on the Motion library); the pricing switcher, contact form and footer now use the founders'
+  components as is (Pricing 7, shadcn form layout, Meadow Rise Footer with its green hills); prices in US dollars
+  only (currency detection, toggle and the country cookie removed); Home shows every offer; the missed-enquiry
+  calculator removed from Home and Services, "Watch it work" removed from Services (Home keeps it until the founders'
+  video arrives); the About founders section removed; the OASIS values and Services "How it works" animate once.
+  New packages: `motion` and `lucide-react` (both named in the founders' component files).
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
   notes.
 
@@ -51,14 +58,17 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
       (day set 06:30–18:30, following the light/dark crossover).
 - [x] Founders chose the combined "ripple corridor" hero; `Blue_Oasis_Website_Build.md` sections 6, 7, 8.4 and 12
       updated to match.
+- [x] 28 Nov: replaced by the scroll-morph hero from `hero - 1.md` (founders' decision); `/lab/hero` removed.
 - [ ] Hero photo licences — founders will handle closer to launch (`docs/hero-image-sources.md`). Not blocking.
 - [x] Slightly soft largest cards on retina laptops (~736 px source images) accepted by the founders.
-- [ ] Confirm the licence of the `hero section 1` component source (copied from a component gallery) before launch.
-- [ ] Confirm the licences of the other component sources adapted on 28 Nov (`button.md`, `cta.md` "Meadow Rise
-      Footer", `price component.md` "Pricing 7") before launch.
-- [ ] Check the hero corridor's 3D perspective in a real browser: headless test browsers on this machine draw it
-      flat (its computed 3D transforms are correct; the old build renders the same way there).
-- [ ] Real-device check of the footer ridges (painting time and battery on a mid-range Android).
+- [ ] Confirm the licences of the component sources (from a component gallery) before launch: `hero - 1.md`
+      (scroll-morph hero), `button.md`, `cta.md` "Meadow Rise Footer", `price component.md` "Pricing 7",
+      `contact - component.md` (form layout 01).
+- [ ] Watch it work: rebuild the animation to match the founders' video once it arrives.
+- [ ] Real-device check of the new hero (it re-renders 20 cards per frame while morphing) and the footer hills
+      (painting time and battery on a mid-range Android).
+- [ ] Decide later whether to bring the hero, pricing switcher, contact form and footer into the brand colours
+      (used as is for now, founders' decision).
 - [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
 
 ## Placeholders in the build
@@ -105,7 +115,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   weaker answers. Estimates, to confirm from the token lines the server prints and the Anthropic Console.
 - **What it knows:** generated from `src/content/*` and `pricing.json` (`src/lib/ask-oasis/knowledge.ts`); no
   separate copy to keep in sync. Instructions and guardrails: `src/lib/ask-oasis/prompt.ts`.
-- **Buttons it can show:** a package card (price drawn from `pricing.json` in the visitor's currency, never typed by
+- **Buttons it can show:** a package card (price drawn from `pricing.json`, never typed by
   the model), the booking calendar (inline in the chat panel once Cal.com is set), and a handoff to a person.
 - **Privacy:** the chat shows a notice before the first message (AI assistant; messages go to Anthropic; no
   sensitive details) with a link to the privacy policy, which already names Anthropic. The conversation is kept in
@@ -114,7 +124,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 ## Launch checklist
 
-- [ ] Remove `/lab/hero` and `/lab/styleguide` (both `noindex` and blocked in `robots.txt` meanwhile).
+- [ ] Remove `/lab/styleguide` (`noindex` and blocked in `robots.txt` meanwhile).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
 - [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, Resend email +
@@ -136,9 +146,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 ## Privacy notes for the policy (when written)
 
-- `bo-country` cookie: country code from the host's geo header, 1 day, used only to choose NGN or USD. No personal data.
-- localStorage on the visitor's device: theme choice (`bo:theme`), animation pause (`bo:motion`), currency choice
-  (`bo:currency`). Nothing is sent to a server.
+- localStorage on the visitor's device: theme choice (`bo:theme`) and animation pause (`bo:motion`). Nothing is sent
+  to a server. (The `bo-country` cookie and the currency choice were removed on 28 Nov with the dollars-only prices.)
 - `bo:consent` in localStorage: the visitor's cookie choice (strictly necessary). GA4 cookies (`_ga`, `_ga_*`) only
   after "Accept analytics"; declining later deletes them. Cal.com loads only when the booking calendar is opened.
 - Ask Oasis: messages are sent to Anthropic to generate replies. The conversation stays in the visitor's browser tab
@@ -152,7 +161,6 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] WhatsApp, Telegram, Instagram and TikTok handles/numbers
 - [ ] Designer's original vector logo, if one exists (traced SVGs in `logo/` are in use)
 - [ ] Case studies and testimonials (from founding clients)
-- [ ] Naira pricing for growth retainers
 - [ ] Contract terms for Nigerian clients
 - [ ] Lawyer review of the privacy policy and terms (and business registration details)
 - [ ] GitHub organisation/account for the repository

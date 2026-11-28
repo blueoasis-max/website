@@ -40,7 +40,6 @@ export const ASK_OASIS = {
   turnLimit:
     "We've covered a lot. The best next step is a free strategy call, where the team can answer everything in detail.",
   pricesMayChange: "Prices may change.",
-  nairaRetainer: "We'll share naira pricing on a call",
   handoff: {
     whatsapp: "Continue on WhatsApp",
     sms: "Continue by text message",

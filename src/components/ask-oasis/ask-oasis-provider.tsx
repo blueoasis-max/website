@@ -109,10 +109,6 @@ function subscribe(listener: () => void) {
   };
 }
 
-function currentCurrency(): "NGN" | "USD" {
-  return document.documentElement.dataset.currency === "NGN" ? "NGN" : "USD";
-}
-
 export function AskOasisProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   const stored = useSyncExternalStore(subscribe, readConversation, () => EMPTY);
   const messages = enabled ? stored : EMPTY;
@@ -176,7 +172,6 @@ export function AskOasisProvider({ enabled, children }: { enabled: boolean; chil
         try {
           const body: AskRequest = {
             messages: [...history, { role: "user", text }],
-            currency: currentCurrency(),
             page: window.location.pathname,
           };
           const res = await fetch("/api/ask-oasis", {

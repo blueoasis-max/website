@@ -50,8 +50,8 @@ test.describe("contact form", () => {
       "Message",
       "Preferred call time",
     ]) {
-      // Required fields' names end with "(required)", so match on how the label starts.
-      await expect(page.getByLabel(new RegExp(`^${label}( \\(required\\))?$`))).toBeVisible();
+      // Required fields show an asterisk and end with "(required)" for screen readers.
+      await expect(page.getByLabel(new RegExp(`^${label}\\s*\\*?\\s*(\\(required\\))?$`))).toBeVisible();
     }
     await expect(page.getByLabel("Team size").locator("option")).toHaveText(["Choose…", "Just me", "2–10 people", "11–50 people", "50+ people"]);
   });
@@ -68,16 +68,12 @@ test.describe("contact form", () => {
 });
 
 test.describe("about, insights and case studies", () => {
-  test("about shows founders' names and titles only", async ({ page }) => {
+  test("about has no founders section (removed 28 Nov 2026)", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Growth architects, not content managers.");
-    const founders = page.locator("section", { has: page.getByRole("heading", { name: "Founders" }) });
-    await expect(founders.locator("li")).toHaveCount(2);
-    await expect(founders).toContainText("Wisdom Olotu");
-    await expect(founders).toContainText("Founder");
-    await expect(founders).toContainText("Faith Sinachi");
-    await expect(founders).toContainText("Creative Director");
-    await expect(founders.locator("img")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Founders" })).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Wisdom Olotu");
+    await expect(page.getByRole("heading", { name: "How we work with you." })).toBeVisible();
   });
 
   test("insights launches with zero posts and an honest empty state", async ({ page }) => {

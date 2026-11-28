@@ -1,17 +1,14 @@
-import type { Currency } from "@/lib/currency";
 import data from "./pricing.json";
 
-export type { Currency };
-
+/** Every price is in US dollars (founders' decision, 28 November 2026). */
 export type PriceCell = { amount: number; prefix?: string; suffix?: string } | { text: string };
-export type Priced = Record<Currency, PriceCell | null>;
 
 export type AiPackage = {
   id: string;
   name: string;
   billing: string;
-  price: Priced;
-  listPrice?: Priced;
+  price: PriceCell;
+  listPrice?: PriceCell;
   priceNote?: string;
   includes: string[];
 };
@@ -22,12 +19,12 @@ export type RetainerTier = {
   id: string;
   name: string;
   bestFor: string;
-  price: Priced;
+  price: PriceCell | null;
   adSpendSeparate?: boolean;
   features: Record<RetainerFeatureKey, string | null>;
 };
 
-export type RateCardItem = { item: string } & Record<Currency, PriceCell>;
+export type RateCardItem = { item: string; price: PriceCell };
 
 export const PRICING = {
   disclaimer: data.disclaimer,
@@ -36,7 +33,6 @@ export const PRICING = {
   aiPackages: data.aiFollowUp.packages as AiPackage[],
   rateCard: data.aiFollowUp.rateCard as { title: string; items: RateCardItem[] },
   retainers: {
-    nairaNote: data.retainers.nairaNote,
     adSpendNote: data.retainers.adSpendNote,
     tiers: data.retainers.tiers as RetainerTier[],
     featureLabels: data.retainers.featureLabels as Record<RetainerFeatureKey, string>,
@@ -44,12 +40,10 @@ export const PRICING = {
   addOns: data.addOns,
 };
 
-const SYMBOL: Record<Currency, string> = { NGN: "₦", USD: "$" };
-
-/** "₦200,000", "From $1,500/month", or the cell's text. */
-export function formatPrice(cell: PriceCell | null | undefined, currency: Currency): string | null {
+/** "$997", "From $1,500/month", or the cell's text. */
+export function formatPrice(cell: PriceCell | null | undefined): string | null {
   if (!cell) return null;
   if ("text" in cell) return cell.text;
   const n = cell.amount.toLocaleString("en-US");
-  return `${cell.prefix ? `${cell.prefix} ` : ""}${SYMBOL[currency]}${n}${cell.suffix ?? ""}`;
+  return `${cell.prefix ? `${cell.prefix} ` : ""}$${n}${cell.suffix ?? ""}`;
 }

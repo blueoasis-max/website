@@ -1,80 +1,228 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import { AskBar } from "@/components/ask-oasis/ask-bar";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { RingIcon } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
-import { HERO_CHIPS } from "@/content/ask-oasis";
 import { HOME_HERO } from "@/content/home";
 import type { HeroImageSets } from "@/content/hero-images";
-import { STAGE_PALETTES, type Stage } from "@/lib/lagos-time";
-import { heroCssVars } from "@/lib/theme";
+import { useMotionPreference } from "@/lib/motion";
+import { SITE_TOKENS, siteCssVars } from "@/lib/theme";
 import { useResolvedTheme } from "@/lib/use-theme";
-import { ImageCorridor } from "./image-corridor";
 
-const CARDS = 9;
-const SPEED = 34;
+/**
+ * The Home hero (build document, section 6, moment 1), built from the
+ * founders' "hero - 1.md" (scroll-morph hero), kept to its layout, colours and
+ * timing. Photo cards scatter in, line up and close into a circle around a
+ * short line, then, as the visitor scrolls, open into an arc along the bottom
+ * while the headline, supporting line and buttons fade in above it.
+ *
+ * Changes from the original, each for usability or honesty:
+ * - Scrolling drives the morph through a sticky section, not by capturing the
+ *   wheel, so the page never gets stuck and keyboard, scrollbar and touch
+ *   scrolling all work.
+ * - The cards use Blue Oasis's own hero photos (day or night set) instead of
+ *   stock images, and their backs show the ring O instead of "View Details"
+ *   (the cards don't link anywhere).
+ * - With reduced motion or Pause, the finished arc is shown still.
+ */
+
+export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
+
+type Target = { x: number; y: number; rotation: number; scale: number; opacity: number };
+
+const IMG_WIDTH = 60;
+const IMG_HEIGHT = 85;
+const TOTAL_IMAGES = 20;
+/** Virtual scroll range of the original component. */
+const MAX_SCROLL = 3000;
+/** Page scroll (px) that plays the whole virtual range. */
+const TRACK = 2000;
+
+const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * t;
+
+/** The hero keeps its light background in every theme, so its buttons and focus ring use the daytime colours. */
+const DAY_COLOURS = { ...siteCssVars(SITE_TOKENS.day), "--focus-ring": "rgb(var(--c-focus))" } as CSSProperties;
+
+function FlipCard({ src, target, still }: { src: string; target: Target; still: boolean }) {
+  return (
+    <motion.div
+      initial={false}
+      animate={{ x: target.x, y: target.y, rotate: target.rotation, scale: target.scale, opacity: target.opacity }}
+      transition={still ? { duration: 0 } : { type: "spring", stiffness: 40, damping: 15 }}
+      style={{ position: "absolute", width: IMG_WIDTH, height: IMG_HEIGHT, transformStyle: "preserve-3d", perspective: "1000px" }}
+      className="group"
+    >
+      <motion.div
+        className="relative h-full w-full"
+        style={{ transformStyle: "preserve-3d" }}
+        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+        whileHover={still ? undefined : { rotateY: 180 }}
+      >
+        {/* Front face */}
+        <div className="absolute inset-0 h-full w-full overflow-hidden rounded-xl bg-gray-200 shadow-lg" style={{ backfaceVisibility: "hidden" }}>
+          <Image src={src} alt="" width={216} height={306} sizes="216px" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-transparent" />
+        </div>
+        {/* Back face */}
+        <div
+          className="absolute inset-0 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-700 bg-gray-900 p-4 shadow-lg"
+          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+        >
+          <RingIcon title={null} className="w-5 text-blue-400" />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 type Props = {
   images: HeroImageSets;
-  /** Fixes the Lagos time stage (for previews). Follows the site theme when omitted. */
-  stage?: Stage;
 };
 
-const STAGE_SET: Record<Stage, "day" | "night"> = { dawn: "day", day: "day", dusk: "night", night: "night" };
-
-/**
- * The Home hero (build document, section 6, moment 1): the photo corridor
- * flowing out of the ring O, on a calm blue background coloured by the Lagos
- * time of day. Adapted from "hero section 1.md".
- */
-export function HomeHero({ images, stage }: Props) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const askRef = useRef<HTMLDivElement>(null);
+export function HomeHero({ images }: Props) {
+  const { motionAllowed } = useMotionPreference();
+  const still = !motionAllowed;
   const theme = useResolvedTheme();
+  const set = theme?.family === "dark" ? images.night : images.day;
+  const srcs = useMemo(() => Array.from({ length: TOTAL_IMAGES }, (_, i) => set[i % set.length].src), [set]);
 
-  // Normally the hero inherits its colours and photo set from <html> (set by
-  // the theme). A fixed preview stage overrides both locally.
+  const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [introPhase, setIntroPhase] = useState<AnimationPhase>("scatter");
+  const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
+
+  // --- Container size ---
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = containerRef.current;
     if (!el) return;
-    const vars = heroCssVars(STAGE_PALETTES[stage ?? "day"]);
-    for (const [k, v] of Object.entries(vars)) {
-      if (stage) el.style.setProperty(k, v);
-      else el.style.removeProperty(k);
-    }
-    if (stage) document.documentElement.dataset.heroSet = STAGE_SET[stage];
-    else if (theme) document.documentElement.dataset.heroSet = theme.family === "light" ? "day" : "night";
-  }, [stage, theme]);
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) setContainerSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-  // On large screens the corridor sits behind the hero. Its vanishing point is
-  // placed below the text (cards grow with width, hence the width term) so no
-  // card ever passes behind the headline or buttons, at any viewport height.
+  // The sticky stage sits below the site header.
   useEffect(() => {
     const section = sectionRef.current;
-    const content = contentRef.current;
-    const ask = askRef.current;
-    if (!section || !content || !ask) return;
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const update = () => {
-      if (!wide.matches) return section.style.removeProperty("--axis");
-      const s = section.getBoundingClientRect();
-      const below = content.getBoundingClientRect().bottom - s.top + s.width * 0.085;
-      const limit = ask.getBoundingClientRect().top - s.top - 12;
-      section.style.setProperty("--axis", `${Math.round(Math.min(below, limit))}px`);
-    };
+    const header = document.querySelector("header");
+    if (!section || !header) return;
+    const update = () => section.style.setProperty("--hdr", `${header.offsetHeight}px`);
     const ro = new ResizeObserver(update);
-    ro.observe(section);
-    ro.observe(content);
-    wide.addEventListener("change", update);
+    ro.observe(header);
     update();
-    return () => {
-      ro.disconnect();
-      wide.removeEventListener("change", update);
-    };
+    return () => ro.disconnect();
   }, []);
+
+  // --- Virtual scroll, driven by how far the page has scrolled through the section ---
+  const virtualScroll = useMotionValue(0);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (still) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const top = section.getBoundingClientRect().top - (parseFloat(section.style.getPropertyValue("--hdr")) || 0);
+      const progress = Math.min(Math.max(-top / TRACK, 0), 1);
+      virtualScroll.set(progress * MAX_SCROLL);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [still, virtualScroll]);
+
+  // 1. Morph progress: 0 (circle) -> 1 (bottom arc), between virtual scroll 0 and 600.
+  const morphProgress = useTransform(virtualScroll, [0, 600], [0, 1]);
+  const smoothMorph = useSpring(morphProgress, { stiffness: 40, damping: 20 });
+  // 2. Scroll rotation (shuffling) after the morph.
+  const scrollRotate = useTransform(virtualScroll, [600, 3000], [0, 360]);
+  const smoothScrollRotate = useSpring(scrollRotate, { stiffness: 40, damping: 20 });
+
+  // --- Mouse parallax ---
+  const mouseX = useMotionValue(0);
+  const smoothMouseX = useSpring(mouseX, { stiffness: 30, damping: 20 });
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || still) {
+      mouseX.jump(0);
+      return;
+    }
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      const normalizedX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouseX.set(normalizedX * 100);
+    };
+    container.addEventListener("mousemove", handleMouseMove);
+    return () => container.removeEventListener("mousemove", handleMouseMove);
+  }, [mouseX, still]);
+
+  // --- Intro sequence ---
+  useEffect(() => {
+    if (still) return;
+    const timer1 = setTimeout(() => setIntroPhase("line"), 500);
+    const timer2 = setTimeout(() => setIntroPhase("circle"), 2500);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, [still]);
+  const phase: AnimationPhase = still ? "circle" : introPhase;
+
+  // --- Random scatter positions (fixed per visit) ---
+  const scatterPositions = useMemo(
+    () =>
+      Array.from({ length: TOTAL_IMAGES }, (_, i) => {
+        const r = (n: number) => {
+          const v = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
+          return v - Math.floor(v);
+        };
+        return { x: (r(1) - 0.5) * 1500, y: (r(2) - 0.5) * 1000, rotation: (r(3) - 0.5) * 180, scale: 0.6, opacity: 0 };
+      }),
+    [],
+  );
+
+  // --- Render loop values ---
+  const [morphValue, setMorphValue] = useState(0);
+  const [rotateValue, setRotateValue] = useState(0);
+  const [parallaxValue, setParallaxValue] = useState(0);
+  useEffect(() => {
+    const a = smoothMorph.on("change", setMorphValue);
+    const b = smoothScrollRotate.on("change", setRotateValue);
+    const c = smoothMouseX.on("change", setParallaxValue);
+    return () => {
+      a();
+      b();
+      c();
+    };
+  }, [smoothMorph, smoothScrollRotate, smoothMouseX]);
+  const morph = still ? 1 : morphValue;
+  const rotate = still ? 0 : rotateValue;
+  const parallax = still ? 0 : parallaxValue;
+
+  // --- Content opacity: fades in once the arc has formed ---
+  const contentOpacity = useTransform(smoothMorph, [0.8, 1], [0, 1]);
+  const contentY = useTransform(smoothMorph, [0.8, 1], [20, 0]);
+  const contentShown = morph > 0.6;
+
+  // Keyboard users tabbing into the buttons are scrolled to where they show.
+  const revealForFocus = () => {
+    const section = sectionRef.current;
+    if (still || !section || morph >= 0.95) return;
+    const top = section.getBoundingClientRect().top + window.scrollY - (parseFloat(section.style.getPropertyValue("--hdr")) || 0);
+    window.scrollTo({ top: top + (TRACK * 650) / MAX_SCROLL, behavior: "instant" });
+  };
 
   const copy = HOME_HERO;
 
@@ -82,83 +230,118 @@ export function HomeHero({ images, stage }: Props) {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="bo-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[rgb(var(--hero-base))] text-white [--focus-ring:#fff] lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[680px] lg:[--axis:72%] lg:has-[[data-ask-answer]]:h-auto lg:has-[[data-ask-answer]]:max-h-none"
+      className="relative bg-[#FAFAFA] [overflow:clip]"
+      style={{ ...DAY_COLOURS, height: still ? undefined : `calc(max(100svh - var(--hdr, 0px), 600px) + ${TRACK}px)` }}
     >
       <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[radial-gradient(130%_70%_at_50%_100%,rgb(var(--hero-warm)/var(--hero-warm-amt)),transparent_70%),radial-gradient(120%_80%_at_50%_100%,rgb(var(--hero-light)/0.18),transparent_60%),radial-gradient(90%_70%_at_50%_0%,rgb(var(--hero-deep)),transparent_70%)]"
-      />
-      <div
-        ref={contentRef}
-        className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-28 text-center sm:px-8 lg:pt-[clamp(6.5rem,13vh,10rem)]"
+        ref={containerRef}
+        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden bg-[#FAFAFA]"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-[-10%] -top-10 bottom-[-4rem] -z-10 bg-[radial-gradient(closest-side,rgb(var(--hero-deep)/0.55),transparent)]"
-        />
-        <p className="font-heading text-xs font-medium uppercase tracking-[0.22em] text-white sm:text-sm">
-          {copy.eyebrow}
-        </p>
-        <h1
-          id="hero-title"
-          className="mt-5 max-w-[18ch] text-balance font-heading text-[2rem] leading-[1.1] font-bold sm:text-5xl lg:text-[3.5rem]"
-        >
-          {copy.headlineLines.map((line, i) => (
-            <span key={line} className="bo-reveal-line" style={{ "--i": i } as CSSProperties}>
-              <span>{line}</span>
-            </span>
-          ))}
-        </h1>
-        <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-white sm:text-xl">{copy.sub}</p>
-        <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <BookCallButton source="hero" variant="primaryOnDark">
-            {copy.primaryCta.label}
-          </BookCallButton>
-          <ButtonLink href={copy.secondaryCta.href} variant="secondaryOnDark" data-cta="hero-see-pricing">
-            {copy.secondaryCta.label}
-          </ButtonLink>
+        <div className="flex h-full w-full flex-col items-center justify-center [perspective:1000px]">
+          {/* Intro text (fades out) */}
+          <div className="pointer-events-none absolute top-1/2 z-0 flex -translate-y-1/2 flex-col items-center justify-center px-4 text-center">
+            <motion.p
+              initial={still ? false : { opacity: 0, y: 20, filter: "blur(10px)" }}
+              animate={
+                phase === "circle" && morph < 0.5
+                  ? { opacity: 1 - morph * 2, y: 0, filter: "blur(0px)" }
+                  : { opacity: 0, filter: "blur(10px)" }
+              }
+              transition={still ? { duration: 0 } : { duration: 1 }}
+              className="max-w-[11rem] text-2xl font-medium tracking-tight text-balance text-gray-800 md:max-w-none md:text-4xl"
+            >
+              {copy.eyebrow}
+            </motion.p>
+            <motion.p
+              aria-hidden="true"
+              initial={still ? false : { opacity: 0 }}
+              animate={phase === "circle" && morph < 0.5 ? { opacity: 0.5 - morph } : { opacity: 0 }}
+              transition={still ? { duration: 0 } : { duration: 1, delay: 0.2 }}
+              className="mt-4 text-xs font-bold tracking-[0.2em] text-gray-500 uppercase"
+            >
+              {copy.scrollHint}
+            </motion.p>
+          </div>
+
+          {/* Arc content (fades in) */}
+          <motion.div
+            style={{ opacity: still ? 1 : contentOpacity, y: still ? 0 : contentY }}
+            onFocus={revealForFocus}
+            className="pointer-events-none absolute top-[10%] z-10 flex flex-col items-center justify-center px-4 text-center"
+          >
+            <h1 id="hero-title" className="mb-4 max-w-[20ch] text-3xl font-semibold tracking-tight text-balance text-gray-900 md:text-5xl">
+              {copy.headlineLines.join(" ")}
+            </h1>
+            <p className="max-w-lg text-sm leading-relaxed text-gray-600 md:text-base">{copy.sub}</p>
+            <div className={`mt-6 flex flex-col gap-3 sm:flex-row ${contentShown ? "pointer-events-auto" : ""}`}>
+              <BookCallButton source="hero">{copy.primaryCta.label}</BookCallButton>
+              <ButtonLink href={copy.secondaryCta.href} variant="secondary" data-cta="hero-see-pricing" className="bg-white">
+                {copy.secondaryCta.label}
+              </ButtonLink>
+            </div>
+          </motion.div>
+
+          {/* Cards */}
+          <div aria-hidden="true" className="relative flex h-full w-full items-center justify-center">
+            {srcs.map((src, i) => {
+              let target: Target = { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 };
+
+              if (phase === "scatter") {
+                target = scatterPositions[i];
+              } else if (phase === "line") {
+                const lineSpacing = 70;
+                const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
+                target = { x: i * lineSpacing - lineTotalWidth / 2, y: 0, rotation: 0, scale: 1, opacity: 1 };
+              } else {
+                const isMobile = containerSize.width < 768;
+                const minDimension = Math.min(containerSize.width, containerSize.height);
+
+                // A. Circle position
+                const circleRadius = Math.min(minDimension * 0.35, 350);
+                const circleAngle = (i / TOTAL_IMAGES) * 360;
+                const circleRad = (circleAngle * Math.PI) / 180;
+                const circlePos = {
+                  x: Math.cos(circleRad) * circleRadius,
+                  y: Math.sin(circleRad) * circleRadius,
+                  rotation: circleAngle + 90,
+                };
+
+                // B. Bottom arc position ("rainbow" arch, convex up)
+                const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
+                const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
+                const arcApexY = containerSize.height * (isMobile ? 0.35 : 0.25);
+                const arcCenterY = arcApexY + arcRadius;
+                const spreadAngle = isMobile ? 100 : 130;
+                const startAngle = -90 - spreadAngle / 2;
+                const step = spreadAngle / (TOTAL_IMAGES - 1);
+
+                // Scroll shuffle, bounded so the last card stays in view.
+                const scrollProgress = Math.min(Math.max(rotate / 360, 0), 1);
+                const boundedRotation = -scrollProgress * spreadAngle * 0.8;
+                const currentArcAngle = startAngle + i * step + boundedRotation;
+                const arcRad = (currentArcAngle * Math.PI) / 180;
+                const arcPos = {
+                  x: Math.cos(arcRad) * arcRadius + parallax,
+                  y: Math.sin(arcRad) * arcRadius + arcCenterY,
+                  rotation: currentArcAngle + 90,
+                  scale: isMobile ? 1.4 : 1.8,
+                };
+
+                // C. Interpolate (morph)
+                target = {
+                  x: lerp(circlePos.x, arcPos.x, morph),
+                  y: lerp(circlePos.y, arcPos.y, morph),
+                  rotation: lerp(circlePos.rotation, arcPos.rotation, morph),
+                  scale: lerp(1, arcPos.scale, morph),
+                  opacity: 1,
+                };
+              }
+
+              return <FlipCard key={i} src={src} target={target} still={still} />;
+            })}
+          </div>
         </div>
       </div>
-
-      <ImageCorridor
-        sets={images}
-        cards={CARDS}
-        speed={SPEED}
-        className="bo-hero-corridor -mx-[25%] mt-4 h-[78vw] max-h-[420px] min-h-[260px] w-[150%] max-lg:[--axis:50%] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:w-full"
-        source={
-          <div className="relative grid place-items-center">
-            <RingIcon title={null} className="w-[clamp(20px,3.2cqw,46px)] text-white drop-shadow-[0_0_18px_rgb(var(--hero-light)/0.55)]" />
-          </div>
-        }
-      />
-
-      <div ref={askRef} className="relative z-10 mx-auto mt-auto w-full max-w-3xl px-4 pt-6 pb-6 sm:px-8 lg:pb-8">
-        <AskBar tone="hero" source="hero" chips={HERO_CHIPS} fallback={<AskOasisComingSoon />} />
-      </div>
     </section>
-  );
-}
-
-/** The ask bar until Ask Oasis is configured: visibly not live yet. */
-function AskOasisComingSoon() {
-  const copy = HOME_HERO;
-  return (
-    <div className="flex items-center gap-3 rounded-brand border border-white/20 bg-[rgb(var(--hero-deep)/0.82)] p-2 pl-4">
-      <RingIcon title={null} className="size-5 shrink-0 text-white" />
-      <label htmlFor="ask-oasis-hero" className="sr-only">
-        {copy.askOasis.label}
-      </label>
-      <input
-        id="ask-oasis-hero"
-        type="text"
-        disabled
-        placeholder={copy.askOasis.placeholder}
-        className="min-w-0 flex-1 bg-transparent py-2 text-base text-white placeholder:text-mist disabled:cursor-not-allowed"
-      />
-      <span className="shrink-0 rounded-[6px] bg-white/12 px-3 py-2 text-sm font-semibold text-white">
-        <span className="sr-only">{copy.askOasis.label}: </span>
-        {copy.askOasis.status}
-      </span>
-    </div>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "_about": "All prices are tentative (Blue_Oasis_Website_Build.md, section 4). Edit here only; layouts read from this file. A price cell is either { amount, prefix?, suffix? } or { text }. null means not priced in that currency.",
+  "_about": "All prices are tentative (Blue_Oasis_Website_Build.md, section 4) and shown in US dollars only (founders' decision, 28 November 2026). Edit here only; layouts read from this file. A price cell is either { amount, prefix?, suffix? } or { text }. null means not priced.",
   "disclaimer": "Prices may change.",
   "cta": "Book a call to get started",
   "foundingOffer": {
@@ -14,12 +14,10 @@
         "name": "Starter setup",
         "billing": "One-time",
         "price": {
-          "NGN": { "amount": 200000 },
-          "USD": { "amount": 997 }
+          "amount": 997
         },
         "listPrice": {
-          "NGN": { "amount": 300000 },
-          "USD": { "amount": 1500 }
+          "amount": 1500
         },
         "priceNote": "Founding price for the first 5 clients",
         "includes": [
@@ -35,8 +33,8 @@
         "name": "Care plan",
         "billing": "Monthly",
         "price": {
-          "NGN": { "amount": 100000, "suffix": "/month" },
-          "USD": { "amount": 397, "suffix": "/month" }
+          "amount": 397,
+          "suffix": "/month"
         },
         "priceNote": "Minimum monthly plan after setup",
         "includes": [
@@ -52,11 +50,12 @@
         "name": "Premium",
         "billing": "Monthly",
         "price": {
-          "NGN": { "amount": 500000, "prefix": "From", "suffix": "/month" },
-          "USD": { "amount": 1500, "prefix": "From", "suffix": "/month" }
+          "amount": 1500,
+          "prefix": "From",
+          "suffix": "/month"
         },
         "includes": [
-          "Discovery workshop (paid: ₦100,000 / $350, credited to the project; separate from the free strategy call)",
+          "Discovery workshop (paid: $350, credited to the project; separate from the free strategy call)",
           "Monthly strategy session",
           "Priority support",
           "Custom automations"
@@ -68,35 +67,60 @@
       "items": [
         {
           "item": "Social media management, per platform per month",
-          "NGN": { "amount": 60000 },
-          "USD": { "amount": 350 }
+          "price": {
+            "amount": 350
+          }
         },
-        { "item": "Extra post (graphic or carousel)", "NGN": { "amount": 10000 }, "USD": { "amount": 35 } },
-        { "item": "Short video, edited from your footage", "NGN": { "amount": 30000 }, "USD": { "amount": 75 } },
-        { "item": "Short video, shot and edited", "NGN": { "amount": 60000 }, "USD": { "text": "Not offered outside Nigeria" } },
-        { "item": "Extra email campaign", "NGN": { "amount": 25000 }, "USD": { "amount": 125 } },
+        {
+          "item": "Extra post (graphic or carousel)",
+          "price": {
+            "amount": 35
+          }
+        },
+        {
+          "item": "Short video, edited from your footage",
+          "price": {
+            "amount": 75
+          }
+        },
+        {
+          "item": "Short video, shot and edited",
+          "price": {
+            "text": "Nigeria only, priced on request"
+          }
+        },
+        {
+          "item": "Extra email campaign",
+          "price": {
+            "amount": 125
+          }
+        },
         {
           "item": "Advisory session (paid, for existing clients)",
-          "NGN": { "amount": 100000, "suffix": " per session" },
-          "USD": { "text": "On request" }
+          "price": {
+            "text": "On request"
+          }
         },
         {
           "item": "Websites and custom automations",
-          "NGN": { "text": "Quoted after your free strategy call" },
-          "USD": { "text": "Quoted after your free strategy call" }
+          "price": {
+            "text": "Quoted after your free strategy call"
+          }
         }
       ]
     }
   },
   "retainers": {
-    "nairaNote": "Contact us for naira pricing",
     "adSpendNote": "Ad spend billed separately",
     "tiers": [
       {
         "id": "foundation",
         "name": "Foundation",
         "bestFor": "Small businesses getting structured",
-        "price": { "NGN": null, "USD": { "amount": 750, "suffix": "/month" } },
+        "price": {
+          "amount": 750,
+          "suffix": "/month"
+        },
         "features": {
           "platforms": "1–2",
           "contentAssets": "12 posts",
@@ -113,7 +137,10 @@
         "id": "growth",
         "name": "Growth",
         "bestFor": "Businesses ready to generate leads",
-        "price": { "NGN": null, "USD": { "amount": 1750, "suffix": "/month" } },
+        "price": {
+          "amount": 1750,
+          "suffix": "/month"
+        },
         "features": {
           "platforms": "Up to 3",
           "contentAssets": "16–20",
@@ -130,7 +157,10 @@
         "id": "scale",
         "name": "Scale & Authority",
         "bestFor": "Established brands scaling and expanding",
-        "price": { "NGN": null, "USD": { "amount": 3500, "suffix": "/month" } },
+        "price": {
+          "amount": 3500,
+          "suffix": "/month"
+        },
         "adSpendSeparate": true,
         "features": {
           "platforms": "Multi-platform, with expansion strategy",

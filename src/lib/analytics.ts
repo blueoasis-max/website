@@ -4,16 +4,14 @@ import { GA_MEASUREMENT_ID } from "./public-config";
  * Analytics events from the build document (section 10). Sent to Google
  * Analytics 4 only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set AND the visitor
  * has accepted analytics cookies; otherwise every call is silently dropped.
- * Never send personal details or what a visitor typed (e.g. calculator numbers).
+ * Never send personal details or what a visitor typed (e.g. form answers).
  */
 export type AnalyticsEvent =
   | "booking_opened"
   | "booking_completed"
   | "enquiry_sent"
   | "cta_click"
-  | "currency_toggle"
   | "theme_switch"
-  | "calculator_used"
   | "ask_oasis_opened"
   | "ask_oasis_question"
   | "ask_oasis_handoff"

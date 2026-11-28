@@ -12,8 +12,7 @@ import { STATS } from "@/content/stats";
  * for the assistant alone, so it can't drift from the site.
  */
 
-const both = (p: Record<"NGN" | "USD", PriceCell | null>, ngnFallback = "not set") =>
-  `NGN ${formatPrice(p.NGN, "NGN") ?? ngnFallback} | USD ${formatPrice(p.USD, "USD") ?? "not set"}`;
+const usd = (p: PriceCell | null | undefined) => formatPrice(p) ?? "not set";
 
 const list = (items: readonly string[]) => items.map((i) => `- ${i}`).join("\n");
 
@@ -22,8 +21,8 @@ function aiPackages() {
     .map((p) => {
       const lines = [
         `### ${p.name} (package id: ${p.id}) — ${p.billing}`,
-        `Price: ${both(p.price)}`,
-        p.listPrice ? `List price after the founding offer: ${both(p.listPrice)}` : null,
+        `Price: ${usd(p.price)}`,
+        p.listPrice ? `List price after the founding offer: ${usd(p.listPrice)}` : null,
         p.priceNote ? `Note: ${p.priceNote}` : null,
         `Includes:\n${list(p.includes)}`,
       ];
@@ -33,7 +32,7 @@ function aiPackages() {
 }
 
 function rateCard() {
-  return PRICING.rateCard.items.map((i) => `- ${i.item}: ${both(i)}`).join("\n");
+  return PRICING.rateCard.items.map((i) => `- ${i.item}: ${usd(i.price)}`).join("\n");
 }
 
 function retainers() {
@@ -46,7 +45,7 @@ function retainers() {
       return [
         `### ${t.name} (package id: ${t.id})`,
         `Best for: ${t.bestFor}`,
-        `Price: ${both(t.price, "no naira price yet; we'll share naira pricing on a call")}${t.adSpendSeparate ? ` (${PRICING.retainers.adSpendNote.toLowerCase()})` : ""}`,
+        `Price: ${usd(t.price)}${t.adSpendSeparate ? ` (${PRICING.retainers.adSpendNote.toLowerCase()})` : ""}`,
         features,
       ].join("\n");
     })
@@ -102,7 +101,6 @@ ${rateCard()}
 ${GROWTH_RETAINERS.summary}
 Areas:
 ${RETAINER_AREAS.map((a) => `- ${a.label}: ${a.body}`).join("\n")}
-Retainers are priced in US dollars. Naira prices aren't set yet.
 
 ${retainers()}
 

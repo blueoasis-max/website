@@ -10,8 +10,15 @@ test.describe("services page", () => {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.locator("#onboarding li")).toHaveCount(5);
-    await expect(page.locator("#services-watch-it-work")).toBeVisible();
-    await expect(page.locator("#calculator")).toBeVisible();
+    // Removed on 28 Nov 2026 (founders' decision): the calculator and the second "Watch it work".
+    await expect(page.locator("#calculator")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "See an enquiry turn into a booking." })).toHaveCount(0);
+    // "How it works": three steps, all readable.
+    const steps = page.locator("#ai-follow-up ol").first().locator("li");
+    await expect(steps).toHaveCount(3);
+    for (const step of ["Instant reply", "Follow-up", "Human handoff"]) {
+      await expect(page.locator("#ai-follow-up").getByRole("heading", { name: step, exact: true })).toBeVisible();
+    }
   });
 
   test("switcher tabs work by click and keyboard, and the illustration follows", async ({ page }) => {
@@ -59,8 +66,8 @@ test.describe("services page", () => {
   test("home offer links land on the matching services section", async ({ page }) => {
     await page.goto("/");
     await page
-      .getByRole("article", { name: "Strategy, content, ads and systems — working as one." })
-      .getByRole("link", { name: "See how it works" })
+      .getByRole("group", { name: "Growth services" })
+      .getByRole("link", { name: "See what's included" })
       .click();
     await expect(page).toHaveURL(/\/services#growth-retainers$/);
   });

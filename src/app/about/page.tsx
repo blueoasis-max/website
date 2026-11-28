@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ValuesSection } from "@/components/home/values-section";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { ABOUT_PAGE as copy } from "@/content/about";
-import { AUDIENCE, COMPANY, FOUNDERS } from "@/content/company";
+import { AUDIENCE, COMPANY } from "@/content/company";
 
 export const metadata: Metadata = {
   title: "About",
@@ -65,18 +65,6 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
-      </Section>
-
-      <Section tone="alt" labelledBy="founders-title">
-        <Heading id="founders-title">{copy.foundersHeading}</Heading>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
-          {FOUNDERS.map((f) => (
-            <li key={f.name} className="rounded-brand border border-line bg-surface p-6">
-              <p className="font-heading text-xl font-semibold text-heading">{f.name}</p>
-              <p className="mt-1 text-muted">{f.title}</p>
-            </li>
-          ))}
-        </ul>
       </Section>
 
     </main>

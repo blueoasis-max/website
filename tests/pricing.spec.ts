@@ -1,46 +1,28 @@
 import { expect, test } from "./fixtures";
 
 const visiblePrice = (page: import("@playwright/test").Page, pkgName: string) =>
-  page.getByRole("article", { name: pkgName }).locator("p.font-bold").first();
+  page.getByRole("article", { name: pkgName }).locator("[data-price]").first();
 
-test.describe("currency detection", () => {
-  test.describe("visitor in Nigeria (locale)", () => {
-    test.use({ locale: "en-NG", timezoneId: "Africa/Lagos" });
-    test("defaults to naira, and retainers ask to contact for naira pricing", async ({ page }) => {
-      await page.goto("/pricing");
-      await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
-      await expect(visiblePrice(page, "Starter setup")).toHaveText("₦200,000", { useInnerText: true });
-      await expect(visiblePrice(page, "Foundation")).toHaveText("Contact us for naira pricing", { useInnerText: true });
+test.describe("prices in US dollars only", () => {
+  for (const visitor of [
+    { where: "Nigeria", locale: "en-NG", timezoneId: "Africa/Lagos" },
+    { where: "the US", locale: "en-US", timezoneId: "America/New_York" },
+  ]) {
+    test.describe(`visitor in ${visitor.where}`, () => {
+      test.use({ locale: visitor.locale, timezoneId: visitor.timezoneId });
+      test("sees dollar prices, with no currency switch", async ({ page }) => {
+        await page.goto("/pricing");
+        await expect(page.getByText("All prices are in US dollars.")).toBeVisible();
+        await expect(visiblePrice(page, "Starter setup")).toHaveText("$997");
+        await expect(visiblePrice(page, "Foundation")).toHaveText("$750/month");
+        await page.getByRole("tab", { name: /Care plan/ }).click();
+        await expect(visiblePrice(page, "Care plan")).toHaveText("$397/month");
+        await expect(page.locator("html")).not.toHaveAttribute("data-currency", /.*/);
+        await expect(page.getByRole("radio", { name: /naira/i })).toHaveCount(0);
+        await expect(page.locator("main")).not.toContainText(/₦|naira/i);
+      });
     });
-  });
-
-  test.describe("visitor in the US", () => {
-    test.use({ locale: "en-US", timezoneId: "America/New_York" });
-    test("defaults to dollars", async ({ page }) => {
-      await page.goto("/pricing");
-      await expect(page.locator("html")).toHaveAttribute("data-currency", "USD");
-      await expect(visiblePrice(page, "Starter setup")).toHaveText("$997", { useInnerText: true });
-      await expect(visiblePrice(page, "Foundation")).toHaveText("$750/month", { useInnerText: true });
-    });
-
-    test("a country cookie from the host's geo header wins over the browser locale", async ({ page, context }) => {
-      await context.addCookies([{ name: "bo-country", value: "NG", url: "http://localhost:3200" }]);
-      await page.goto("/pricing");
-      await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
-    });
-
-    test("the visible toggle switches currency and the choice persists", async ({ page, context }) => {
-      await context.addCookies([{ name: "bo-country", value: "US", url: "http://localhost:3200" }]);
-      await page.goto("/pricing");
-      await page.getByText("₦ NGN").click();
-      await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
-      await page.getByRole("tab", { name: /Care plan/ }).click();
-      await expect(visiblePrice(page, "Care plan")).toHaveText("₦100,000/month", { useInnerText: true });
-      await page.reload();
-      await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
-      await expect(page.getByRole("radio", { name: "Nigerian naira" })).toBeChecked();
-    });
-  });
+  }
 });
 
 test.describe("AI follow-up package tabs", () => {
@@ -63,7 +45,8 @@ test.describe("AI follow-up package tabs", () => {
 
     // Hidden panels stay in the page source, so every price can be crawled.
     const html = await (await page.request.get("/pricing")).text();
-    for (const price of ["$997", "$397/month", "$1,500/month", "₦200,000", "₦100,000/month"]) expect(html).toContain(price);
+    for (const price of ["$997", "$397", "$1,500"]) expect(html).toContain(price);
+    expect(html).not.toContain("₦");
   });
 });
 

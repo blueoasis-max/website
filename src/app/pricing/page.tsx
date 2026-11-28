@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AskBar } from "@/components/ask-oasis/ask-bar";
 import { AiPackages } from "@/components/pricing/ai-packages";
-import { CurrencyToggle } from "@/components/pricing/currency-toggle";
 import { FaqList } from "@/components/pricing/faq-list";
 import { QuestionChips } from "@/components/pricing/question-link";
 import { RateCard } from "@/components/pricing/rate-card";
@@ -36,10 +35,9 @@ export default function PricingPage() {
             {copy.title}
           </h1>
           <Lead className="mt-6 max-w-2xl">{copy.intro}</Lead>
-          <div className="mt-8 flex flex-col gap-6 border-t border-line pt-8 lg:flex-row lg:items-center lg:justify-between">
-            <CurrencyToggle />
-            <p className="text-sm text-muted">{PRICING.disclaimer}</p>
-          </div>
+          <p className="mt-8 border-t border-line pt-8 text-sm text-muted">
+            All prices are in US dollars. {PRICING.disclaimer}
+          </p>
           <AskBar
             tone="page"
             source="pricing"
@@ -63,10 +61,8 @@ export default function PricingPage() {
       </div>
 
       <Section labelledBy="ai-title" id="ai-follow-up">
-        <Heading id="ai-title">{copy.aiHeading}</Heading>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{copy.aiIntro}</p>
-        <div className="mt-10">
-          <AiPackages />
+        <div>
+          <AiPackages header={{ id: "ai-title", badge: copy.aiBadge, title: copy.aiHeading, intro: copy.aiIntro }} />
         </div>
         <div className="mt-10">
           <RateCard />

@@ -5,6 +5,7 @@ export const HOME_HERO = {
   eyebrow: "Strategic digital growth",
   headlineLines: ["From online presence", "to market authority."],
   sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative.",
+  scrollHint: "Scroll to explore",
   primaryCta: { label: "Book a free strategy call", href: "/contact" },
   secondaryCta: { label: "See pricing", href: "/pricing" },
   askOasis: {
@@ -23,7 +24,12 @@ export const HOME_SECTIONS = {
   },
   offers: {
     eyebrow: "What we offer",
-    heading: "Two ways to grow, both measured in leads and revenue.",
+    heading: "Everything you need to grow, measured in leads and revenue.",
+    intro:
+      "Start with AI follow-up so no enquiry is missed, or bring us in for any part of your growth — strategy, content, ads, funnels and senior advice.",
+    servicesHeading: "Growth services",
+    servicesNote: "Combined into Foundation, Growth and Scale & Authority monthly plans.",
+    addOnsLabel: "One-off projects, priced on request:",
   },
   why: {
     eyebrow: "Why Blue Oasis",

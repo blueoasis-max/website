@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
-import { CalculatorSection } from "@/components/calculator/calculator-section";
+import { RevealList } from "@/components/motion/reveal-list";
 import { AiPackages } from "@/components/pricing/ai-packages";
 import { PackageSummary, RETAINER_SUMMARY } from "@/components/services/package-summary";
 import { ServicesSwitcher } from "@/components/services/services-switcher";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { TextLink } from "@/components/ui/text-link";
-import { WatchItWork } from "@/components/watch-it-work/watch-it-work";
 import { AI_FOLLOW_UP, GROWTH_RETAINERS, ONBOARDING_STEPS } from "@/content/offers";
 import { SERVICES_PAGE as copy } from "@/content/pages";
 import { PRICING } from "@/content/pricing";
@@ -52,15 +52,21 @@ export default function ServicesPage() {
         </Heading>
         <Lead className="mt-5 max-w-2xl">{AI_FOLLOW_UP.summary}</Lead>
 
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        {/* How it works: each step's bar draws in turn, then its text rises in. */}
+        <RevealList className="mt-10 grid gap-6 md:grid-cols-3 md:gap-0" threshold={0.4}>
           {AI_FOLLOW_UP.howItWorks.map((s, i) => (
-            <li key={s.step} className="border-t-2 border-btn pt-5">
-              <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>
-              <p className="mt-2 text-lg leading-relaxed">{s.body}</p>
+            <li key={s.step} className="relative pt-5 md:pr-6" style={{ "--i": i } as CSSProperties}>
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line" />
+              <span aria-hidden="true" className="bo-step-bar absolute inset-x-0 top-0 h-0.5 bg-btn" />
+              <span aria-hidden="true" className="bo-step-dot absolute top-[-5px] left-0 size-3 rounded-full bg-btn" />
+              <div className="bo-step-body">
+                <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>
+                <p className="mt-2 text-lg leading-relaxed">{s.body}</p>
+              </div>
             </li>
           ))}
-        </ol>
+        </RevealList>
 
         <div className="mt-12">
           <Heading as="h3" size="md">
@@ -85,23 +91,18 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <WatchItWork id="services-watch-it-work" />
-
-      <Section tone="alt" labelledBy="ai-packages-title">
-        <Heading id="ai-packages-title" size="md">
-          {copy.packagesHeading}
-        </Heading>
-        <p className="mt-3 text-lg">{copy.packagesNote}</p>
-        <div className="mt-8">
-          <AiPackages source="services-ai-package" onAlt />
+      <Section labelledBy="ai-packages-title">
+        <div>
+          <AiPackages
+            source="services-ai-package"
+            header={{ id: "ai-packages-title", badge: copy.packagesBadge, title: copy.packagesHeading, intro: copy.packagesNote }}
+          />
         </div>
-        <p className="mt-6">
+        <p className="mt-8 text-center">
           <TextLink href="/pricing#ai-follow-up">{copy.comparePricing}</TextLink>
           <span className="ml-3 text-sm text-muted">{PRICING.disclaimer}</span>
         </p>
       </Section>
-
-      <CalculatorSection source="services-calculator" tone="base" />
 
       {/* Growth retainers */}
       <Section tone="alt" id="growth-retainers" labelledBy="retainers-title" className="scroll-mt-20">

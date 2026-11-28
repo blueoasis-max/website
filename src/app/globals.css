@@ -77,23 +77,6 @@
   }
 }
 
-/* Prices: both currencies are in the HTML; show the one chosen on <html>.
-   Without JavaScript (no attribute) both show, separated by a dot. */
-html[data-currency="NGN"] [data-cur="USD"],
-html[data-currency="USD"] [data-cur="NGN"],
-html[data-currency] [data-cur-sep] {
-  display: none;
-}
-
-/* While an Ask Oasis answer is open under the hero bar, the hero grows to fit it. On large
-   screens the corridor would then grow too and pass behind the buttons, so it steps aside
-   and the calm blue background stays. */
-@media (min-width: 1024px) {
-  .bo-hero:has([data-ask-answer]) .bo-hero-corridor {
-    visibility: hidden;
-  }
-}
-
 /* Buttons, adapted from button.md (the gradient menu): on hover and keyboard focus a
    soft gradient fades in over the button, with a blurred glow beneath it. Brand colours
    only (Oasis Blue easing into a touch of Oasis Aqua), and labels always show. Each
@@ -173,27 +156,6 @@ html[data-currency] [data-cur-sep] {
   }
 }
 
-/* Package switcher (src/components/pricing/ai-packages.tsx): after the visitor picks a tab,
-   the chosen card rises into place. Not on first load, with reduced motion, or paused. */
-@keyframes bo-tab-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(2px);
-  }
-}
-.bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
-  animation: bo-tab-in 420ms var(--ease-water);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
-    animation: none;
-  }
-}
-html[data-motion="paused"] .bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
-  animation: none;
-}
-
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */
 html[data-consent-open] .bo-book-bar,
 html[data-consent-open] .bo-ask-launcher {
@@ -212,29 +174,6 @@ html[data-theme-animating] *::after {
     fill 1.2s ease !important;
 }
 
-/* Headline reveal: each line rises once on load. Skipped for reduced motion
-   and when the visitor has paused animations. */
-.bo-reveal-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.bo-reveal-line > span {
-  display: block;
-  animation: bo-rise 1.1s var(--ease-water) both;
-  animation-delay: calc(var(--i, 0) * 140ms + 150ms);
-}
-
-@keyframes bo-rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
-  }
-}
 
 /* Ripple page transition: the circle grows from the clicked link, then fades
    to reveal the new page. Only mounted when motion is allowed. */
@@ -336,58 +275,125 @@ html[data-motion="paused"] .bo-ill [pathLength] {
   }
 }
 
-/* Hero image corridor. One photo set at a time, chosen by data-hero-set on
-   <html> (Lagos time, set before first paint). Day is the no-JavaScript default. */
-.bo-corridor-set {
-  display: none;
-}
 
-html:not([data-hero-set="night"]) .bo-corridor-set[data-set="day"],
-html[data-hero-set="night"] .bo-corridor-set[data-set="night"] {
+/* Reveal lists (src/components/motion/reveal-list.tsx): the OASIS values and the
+   Services "How it works" steps play once when scrolled into view. data-reveal is
+   only set when motion is allowed, so without JavaScript, with reduced motion or
+   when paused, everything simply shows. */
+[data-reveal] .bo-rv {
+  transition:
+    opacity 700ms var(--ease-water) calc(var(--i, 0) * 120ms),
+    transform 900ms var(--ease-water) calc(var(--i, 0) * 120ms);
+}
+[data-reveal="armed"] .bo-rv {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.bo-letter-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.bo-letter {
   display: block;
 }
-
-.bo-corridor-set {
-  animation: bo-fade-in 0.9s ease both;
+[data-reveal] .bo-letter {
+  transition: transform 1000ms var(--ease-water) calc(var(--i, 0) * 120ms + 200ms);
+}
+[data-reveal="armed"] .bo-letter {
+  transform: translateY(110%);
+}
+.bo-letter-rule {
+  transform-origin: left;
+}
+[data-reveal] .bo-letter-rule {
+  transition: transform 800ms var(--ease-water) calc(var(--i, 0) * 120ms + 550ms);
+}
+[data-reveal="armed"] .bo-letter-rule {
+  transform: scaleX(0);
+}
+.bo-step-bar {
+  transform-origin: left;
+}
+[data-reveal] .bo-step-bar {
+  transition: transform 700ms var(--ease-water) calc(var(--i, 0) * 450ms);
+}
+[data-reveal="armed"] .bo-step-bar {
+  transform: scaleX(0);
+}
+[data-reveal] .bo-step-dot {
+  transition:
+    transform 500ms var(--ease-water) calc(var(--i, 0) * 450ms),
+    opacity 300ms ease calc(var(--i, 0) * 450ms);
+}
+[data-reveal="armed"] .bo-step-dot {
+  transform: scale(0);
+  opacity: 0;
+}
+[data-reveal] .bo-step-body {
+  transition:
+    opacity 600ms var(--ease-water) calc(var(--i, 0) * 450ms + 300ms),
+    transform 700ms var(--ease-water) calc(var(--i, 0) * 450ms + 300ms);
+}
+[data-reveal="armed"] .bo-step-body {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
-@keyframes bo-fade-in {
-  from {
-    opacity: 0;
-  }
+/* Pricing 7 switcher (src/components/pricing/ai-packages.tsx): the original's neutral
+   shadcn palette, light and dark (founders' decision to use the component as is,
+   28 November 2026). Muted text on the grey toggle is a touch darker than the
+   original's #737373 so it meets WCAG AA; so is the header and footnote text, which sits on the
+   page background (Mist Blue at dawn). */
+.bo-p7 {
+  --p7-muted: #f5f5f5;
+  --p7-card: #ffffff;
+  --p7-fg: #0a0a0a;
+  --p7-mfg: #737373;
+  --p7-mfg-page: #6b6b6b;
+  --p7-primary: #171717;
+  --p7-primary-fg: #fafafa;
+  --p7-border: #e5e5e5;
+}
+html[data-family="dark"] .bo-p7 {
+  --p7-muted: #262626;
+  --p7-card: #171717;
+  --p7-fg: #fafafa;
+  --p7-mfg: #a1a1a1;
+  --p7-mfg-page: #a1a1a1;
+  --p7-primary: #e5e5e5;
+  --p7-primary-fg: #171717;
+  --p7-border: rgb(255 255 255 / 0.1);
 }
 
-html[data-motion="paused"] .bo-corridor-set {
-  animation: none;
+/* Contact form (src/components/contact/contact-form.tsx): the shadcn neutral palette of
+   the founders' contact component, light and dark. The input border is darker than
+   shadcn's #e5e5e5 so field edges meet WCAG 3:1; the asterisk is red-600 for 4.5:1. */
+.bo-form {
+  --f-bg: #ffffff;
+  --f-fg: #0a0a0a;
+  --f-mfg: #737373;
+  --f-muted: #f5f5f5;
+  --f-border: #e5e5e5;
+  --f-input: #949494;
+  --f-field: transparent;
+  --f-ring: #a1a1a1;
+  --f-primary: #171717;
+  --f-primary-fg: #fafafa;
+  --f-destructive: #dc2626;
+  --f-required: #dc2626;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .bo-corridor-set {
-    animation: none;
-  }
-}
-
-.bo-corridor-card {
-  animation-play-state: running;
-}
-
-html[data-motion="paused"] .bo-corridor-card,
-.bo-corridor[data-inview="false"] .bo-corridor-card {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bo-corridor-card {
-    animation-play-state: paused;
-  }
-}
-
-html[data-motion="paused"] .bo-reveal-line > span {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bo-reveal-line > span {
-    animation: none;
-  }
+html[data-family="dark"] .bo-form {
+  --f-bg: #0a0a0a;
+  --f-fg: #fafafa;
+  --f-mfg: #a1a1a1;
+  --f-muted: #262626;
+  --f-border: rgb(255 255 255 / 0.1);
+  --f-input: rgb(255 255 255 / 0.35);
+  --f-field: rgb(255 255 255 / 0.045);
+  --f-ring: #737373;
+  --f-primary: #e5e5e5;
+  --f-primary-fg: #171717;
+  --f-destructive: #f87171;
+  --f-required: #f87171;
 }

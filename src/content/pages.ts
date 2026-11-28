@@ -7,7 +7,7 @@ export const SERVICES_PAGE = {
   eyebrow: "Services",
   title: "Strategy, content, ads and systems — working as one.",
   intro:
-    "Two offers, one aim: turn attention into paying customers. Start with AI follow-up so no enquiry is missed, or bring us in to run your growth as a monthly partner.",
+    "Every service has one aim: turn attention into paying customers. Start with AI follow-up so no enquiry is missed, or bring us in to run your strategy, content, ads and funnels as a monthly partner.",
   jumpLinks: [
     { href: "#ai-follow-up", label: "AI follow-up" },
     { href: "#growth-retainers", label: "Growth retainers" },
@@ -15,7 +15,8 @@ export const SERVICES_PAGE = {
     { href: "#onboarding", label: "How onboarding works" },
   ],
   channelsHeading: "Channels",
-  packagesHeading: "AI follow-up packages",
+  packagesBadge: "AI follow-up",
+  packagesHeading: "Choose your package",
   packagesNote: "Start with the one-time setup, then keep it running on a monthly plan.",
   switcherHint: "Choose an area to see what's included at each level.",
   tiersHeading: "Growth retainer levels",
@@ -31,14 +32,15 @@ export const SERVICES_PAGE = {
 
 export const PRICING_PAGE = {
   metaDescription:
-    "AI follow-up and growth retainer packages from Blue Oasis, in naira or US dollars. Every package starts with a free strategy call.",
+    "AI follow-up and growth retainer packages from Blue Oasis, in US dollars. Every package starts with a free strategy call.",
   eyebrow: "Pricing",
   title: "Start where you are. Scale as you grow.",
   intro:
     "Every package starts with a free strategy call — there's no online checkout. We'll learn about your business, recommend what fits, and invoice you after the call.",
   questionChips: ["outside-nigeria", "care-plan", "messaging-fees", "get-started"],
-  aiHeading: "AI follow-up",
-  aiIntro: "Never lose an enquiry again. Start with a one-time setup, then keep it running on a monthly plan.",
+  aiBadge: "AI follow-up",
+  aiHeading: "Never lose an enquiry again.",
+  aiIntro: "Start with a one-time setup, then keep it running on a monthly plan.",
   retainersHeading: "Growth retainers",
   retainersIntro: "Strategy, content, ads and systems — working as one, with a performance report every month.",
   addOnsHeading: "Add-ons",

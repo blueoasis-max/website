@@ -48,7 +48,7 @@ test.describe("Ask Oasis without an API key", () => {
     await expect(page).toHaveURL(/#faq-messaging-fees$/);
 
     const res = await request.post("/api/ask-oasis", {
-      data: { messages: [{ role: "user", text: "Hello" }], currency: "USD", page: "/" },
+      data: { messages: [{ role: "user", text: "Hello" }], page: "/" },
     });
     expect(res.status()).toBe(503);
     expect(await res.json()).toEqual({ t: "error", v: "not_configured" });
@@ -62,8 +62,6 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
   test("answers inline under the hero bar, and the key never reaches the browser", async ({ page, request }) => {
     const browserCalls: string[] = [];
     page.on("request", (r) => browserCalls.push(r.url()));
-    // The currency otherwise follows the machine's location (NGN in Lagos).
-    await page.addInitScript(() => localStorage.setItem("bo:currency", "USD"));
     const response = await page.goto("/");
     expect(await response!.text()).not.toContain(TEST_ANTHROPIC_KEY);
 
@@ -89,25 +87,22 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
     // The knowledge comes from the content files, prices included.
     expect(sent.body.system[0].text).toContain("# Approved content");
     expect(sent.body.system[0].text).toContain("$397/month");
-    expect(sent.body.system[0].text).toContain("₦100,000/month");
+    expect(sent.body.system[0].text).not.toMatch(/₦|NGN/);
+    expect(sent.body.system[0].text).toContain("All prices are in US dollars");
     expect(sent.body.system[0].text).not.toContain("gmail");
     const lastMsg = sent.body.messages.at(-1)!;
     expect(lastMsg.role).toBe("system");
-    expect(String(lastMsg.content)).toContain("USD (US dollars)");
+    expect(String(lastMsg.content)).toContain("the visitor is on the / page");
   });
 
-  test("a package answer shows the price in the visitor's currency, with a booking button", async ({ page, request }) => {
-    await page.addInitScript(() => localStorage.setItem("bo:currency", "NGN"));
+  test("a package answer shows the price in dollars, with a booking button", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "What does the Care plan include?" }).click();
     const card = page.getByRole("region", { name: "Care plan" });
     await expect(card).toBeVisible(REPLY);
-    await expect(card).toContainText("₦100,000/month");
-    await expect(card.getByText("$397/month")).toBeHidden();
+    await expect(card).toContainText("$397/month");
+    await expect(card).not.toContainText("₦");
     await expect(card).toContainText("Prices may change.");
-
-    const sent = await lastMockRequest(request);
-    expect(String(sent.body.messages.at(-1)!.content)).toContain("NGN (Nigerian naira)");
 
     await card.getByRole("link", { name: "Book a call to get started" }).click();
     await expect(page.getByRole("dialog", { name: /strategy call/i })).toBeVisible();
@@ -199,9 +194,9 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
   });
 
   test("the API validates requests, accepts only this site, and limits each visitor", async ({ request }) => {
-    const ok = { messages: [{ role: "user", text: "Hello" }], currency: "USD", page: "/" };
+    const ok = { messages: [{ role: "user", text: "Hello" }], page: "/" };
     const ip = { "x-forwarded-for": "192.0.2.77" };
-    expect((await request.post("/api/ask-oasis", { data: { ...ok, currency: "EUR" }, headers: ip })).status()).toBe(400);
+    expect((await request.post("/api/ask-oasis", { data: { ...ok, messages: [] }, headers: ip })).status()).toBe(400);
     expect(
       (await request.post("/api/ask-oasis", { data: { ...ok, messages: [{ role: "assistant", text: "Hi", actions: [] }] }, headers: ip })).status(),
     ).toBe(400);

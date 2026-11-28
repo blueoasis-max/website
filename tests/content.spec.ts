@@ -7,31 +7,27 @@ import { PRICING, formatPrice } from "../src/content/pricing";
 test.describe("content", () => {
   test.skip(({ isMobile }) => isMobile, "runs once");
 
-  test("every AI follow-up package and rate card line is priced in both currencies", () => {
-    for (const pkg of PRICING.aiPackages) {
-      expect(formatPrice(pkg.price.NGN, "NGN"), pkg.name).toBeTruthy();
-      expect(formatPrice(pkg.price.USD, "USD"), pkg.name).toBeTruthy();
-    }
-    for (const row of PRICING.rateCard.items) {
-      expect(formatPrice(row.NGN, "NGN"), row.item).toBeTruthy();
-      expect(formatPrice(row.USD, "USD"), row.item).toBeTruthy();
-    }
+  test("every AI follow-up package has a dollar price and every rate card line a price or note", () => {
+    for (const pkg of PRICING.aiPackages) expect(formatPrice(pkg.price), pkg.name).toContain("$");
+    for (const row of PRICING.rateCard.items) expect(formatPrice(row.price), row.item).toBeTruthy();
   });
 
-  test("growth retainers have USD prices and no naira prices until approved", () => {
+  test("growth retainers have monthly dollar prices", () => {
     for (const tier of PRICING.retainers.tiers) {
-      expect(tier.price.NGN, tier.name).toBeNull();
-      expect(formatPrice(tier.price.USD, "USD"), tier.name).toMatch(/^\$[\d,]+\/month$/);
+      expect(formatPrice(tier.price), tier.name).toMatch(/^\$[\d,]+\/month$/);
     }
   });
 
-  test("prices match the build document", () => {
+  test("prices are in dollars only and match the build document", () => {
+    const json = readFileSync(join(process.cwd(), "src", "content", "pricing.json"), "utf8");
+    expect(json).not.toMatch(/₦|NGN|naira/i);
     const starter = PRICING.aiPackages.find((p) => p.id === "starter")!;
-    expect(formatPrice(starter.price.NGN, "NGN")).toBe("₦200,000");
-    expect(formatPrice(starter.price.USD, "USD")).toBe("$997");
-    expect(formatPrice(starter.listPrice!.USD, "USD")).toBe("$1,500");
+    expect(formatPrice(starter.price)).toBe("$997");
+    expect(formatPrice(starter.listPrice)).toBe("$1,500");
+    const care = PRICING.aiPackages.find((p) => p.id === "care")!;
+    expect(formatPrice(care.price)).toBe("$397/month");
     const premium = PRICING.aiPackages.find((p) => p.id === "premium")!;
-    expect(formatPrice(premium.price.USD, "USD")).toBe("From $1,500/month");
+    expect(formatPrice(premium.price)).toBe("From $1,500/month");
   });
 
   test("no founding-spots counter unless a real number is set", () => {

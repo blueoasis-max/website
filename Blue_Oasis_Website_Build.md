@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API; hero water removed, footer call to action set over rising ridges, new button and pricing styles).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API; hero water removed, footer call to action set over rising ridges, new button and pricing styles; later the same day: hero rebuilt from the founders' `hero - 1.md`, their pricing, contact and footer components used as is, prices shown in US dollars only, every offer shown on Home, the calculator and the founders section removed, the OASIS values and "How it works" animated).
 >
 > **Maintenance:** this copy in the repository is the master. The founders send changes as notes, and Claude applies them here. Don't replace this file with a whole new copy.
 
@@ -89,7 +89,9 @@ Short form for the site: **On time. Analytics-led. Strategy first. In the open. 
 
 ## 4. Offers and pricing
 
-Blue Oasis sells **two offers**. All prices are tentative and must live in one editable data file.
+Blue Oasis's services fall into two groups — **AI follow-up** and the **growth services** (strategy, content & video, paid ads, funnels & lead generation and executive advisory, sold together as growth retainers) — plus one-off add-ons. The website presents every service, not just two offers (founders' note, 28 November 2026). All prices are tentative and must live in one editable data file.
+
+> **Prices on the website are in US dollars only** (decided 28 November 2026): no naira prices, no currency detection and no NGN/USD toggle. The naira figures below are kept for reference and are not shown on the site.
 
 > **Display only — no online buying.** Packages and prices appear on the site so visitors can understand the options and Ask Oasis can recommend one, but every package button says **"Book a call to get started"**. Clients are invoiced after the call.
 >
@@ -136,7 +138,7 @@ AI that replies to enquiries instantly, follows up with every lead, and hands ov
 | Executive advisory | — | — | Included |
 | Reporting | Monthly performance analytics report | Monthly report | Monthly report |
 
-For Nigerian visitors, show retainers with **"Contact us for naira pricing"** instead of a number.
+(Superseded 28 November 2026: every visitor sees the US dollar prices.)
 
 ### Add-ons (one-off, priced on request)
 Website build · Landing page design · Email marketing setup · CRM integration · WhatsApp automation · Brand identity package
@@ -209,6 +211,9 @@ Calm, premium, in control — a clear source of strategy in a noisy market (the 
 ### Buttons (decided 28 November 2026)
 Labels always visible. On hover and keyboard focus a soft gradient fades in over the button (Oasis Blue easing into a touch of Oasis Aqua, or white into Aqua on dark backgrounds), with a blurred glow beneath it. Adapted from the founders' "gradient menu" reference (`button.md`), in brand colours only. Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
 
+### Founders' components used as is (decided 28 November 2026)
+The founders asked for four supplied components to be used as designed, without recolouring them to the brand palette for now: the **hero** (`hero - 1.md`, scroll-morph hero: light grey background, grey type), the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks) and the **footer** (`cta.md`, "Meadow Rise Footer": green hills by day, a moonlit range in the dark theme, serif italic accent). They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
+
 ### Voice and tone
 A confident senior adviser who explains things simply.
 - **Clear over clever** — short sentences, plain words.
@@ -232,12 +237,11 @@ A confident senior adviser who explains things simply.
 ### The concept
 The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis is calm water in a noisy desert; Blue Oasis is calm strategy in a noisy digital market. Motion should feel like **water: slow, smooth, responsive, never frantic.**
 
-### The five motion moments (and only these)
-1. **Corridor hero (Home).** A stream of images flowing out of the ring O, on a calm blue background coloured by the Lagos time of day (adapted from the founders' `hero section 1.md`). The animated water layer and its pointer ripples were removed on 28 November 2026 (founders' decision):
-   - **The corridor:** the ring O sits at a vanishing point below the headline, and two mirrored rails of portrait photo cards (water, oasis and lagoon scenes — no people) stream slowly out of it toward the viewer. Cards move at a calm pace (about 34 seconds per journey), carry a light blue tint so they sit in the palette, and never pass behind the headline, subheading or buttons: on large screens the vanishing point sits below the text; on phones the corridor is its own band under the buttons.
-   - **Day and night photo sets:** daytime photos show 06:30–18:30 Lagos time and night photos otherwise, switching with the light/dark crossover (Section 8.4). Only the visible set downloads. Files: `public/hero/day/` and `public/hero/night/`, listed in `src/content/hero-images.ts`.
-   - The headline reveals line by line once on load. This is the site's single "wow" moment. Corridor photos are atmosphere only — never present them as client work or results.
-2. **"Watch it work" scroll story (Home and Services).** A pinned section that demonstrates the AI follow-up offer as the visitor scrolls:
+### The motion moments (and only these)
+1. **Scroll-morph hero (Home; rebuilt 28 November 2026 from the founders' `hero - 1.md`, replacing the corridor).** Twenty portrait photo cards (water, oasis and lagoon scenes — no people) scatter in, line up and close into a circle around the line "Strategic digital growth" with "Scroll to explore". As the visitor scrolls, the circle opens into an arc along the bottom of the screen while the headline, subheading and buttons fade in above it; scrolling further shuffles the cards along the arc, and the arc leans gently toward the pointer. Hovering a card flips it to show the ring O. The hero stays on screen (sticky) while it plays, then the page scrolls on; scrolling is never captured, so keyboard, scrollbar and touch all work, and keyboard users tabbing to the buttons are taken to where they show.
+   - **Day and night photo sets:** daytime photos in the light theme, night photos in the dark theme (Section 8.4). Files: `public/hero/day/` and `public/hero/night/`, listed in `src/content/hero-images.ts`. Photos are atmosphere only — never present them as client work or results.
+   - The Ask Oasis bar sits in its own band directly under the hero (the component has no room for it).
+2. **"Watch it work" scroll story (Home; removed from Services 28 November 2026).** The founders will supply a video of how this animation should look; rebuild it to match once it arrives. A pinned section that demonstrates the AI follow-up offer as the visitor scrolls:
    1. An enquiry arrives (a message bubble appears on a phone mock-up: "Hi, do you have a room this weekend?")
    2. The AI replies in seconds (typing indicator → reply; a small timer shows "Replied in 4 seconds" — illustrative, label it as an example)
    3. The AI follows up later ("Just checking in — shall I hold the room for you?")
@@ -246,9 +250,11 @@ The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis
 3. **Ripple page transitions.** When moving between pages, a blue ripple expands from the centre (or from the clicked link) and clears to reveal the new page.
 4. **Services switcher.** On the Services page, as the visitor moves through the **five growth-retainer areas — Strategy → Content & video → Paid ads → Funnels & lead gen → Executive advisory** — one illustration changes state to match the active area (line-drawn, Oasis Blue on white). The AI follow-up offer is not part of the switcher; it has its own "Watch it work" story.
 
-5. **Footer ridges (every page; added 28 November 2026, founders' decision).** The closing call to action and the site footer sit in a range of soft ridges, adapted from the founders' "Meadow Rise Footer" reference (`cta.md`) and recoloured from pale Mist through Oasis Blue to Deep Navy. When the footer comes into view, the ridges rise back to front out of a pale haze and the headline rises word by word; afterwards mist drifts slowly between the ridges and the light leans toward the pointer. In the dark theme the sky turns to night, with stars and a moon. The canvas paints in small slices so the page never stalls, and stops when the footer is off-screen.
+5. **Footer hills (every page; added 28 November 2026, founders' decision).** The closing call to action and the site footer are the founders' "Meadow Rise Footer" (`cta.md`), used as is: a serif-italic accent in a pale sky over six ridges of green hills that roll into haze, the nearest darkening into the footer ground. When the footer comes into view, a horizon line draws out, the hills rise back to front while the fog lifts, the headline rises word by word, and faint wildflower drawings sketch themselves into the ground; afterwards mist drifts between the ridges, the light follows the pointer, and the hills shift in parallax. In the dark theme the range is moonlit, with stars. The hills are painted once per size and composited each frame, and the canvas sleeps when the footer is off-screen.
+6. **OASIS values (Home and About; added 28 November 2026).** When the values strip scrolls into view, the five tiles rise in one after another, each letter lifts out of a mask and a short rule draws under it, so O-A-S-I-S spells itself out. Plays once.
+7. **"How it works" (Services; added 28 November 2026).** The three AI follow-up steps (instant reply → follow-up → human handoff): a line draws across each step in turn, then its text rises in. Plays once.
 
-Everything else stays **still and clean**: no fade-up on every section, no hover animation on every card, no scattered effects. Two small feedback effects are not motion moments: the button hover (Section 5, Buttons) and the card fade in the AI follow-up package switcher when a tab is chosen (Section 7, Pricing).
+Everything else stays **still and clean**: no fade-up on every section, no hover animation on every card, no scattered effects. Two small feedback effects are not motion moments: the button hover (Section 5, Buttons) and the card rising in when a tab is chosen in the AI follow-up package switcher (Section 7, Pricing).
 
 ### What we borrow from each reference site
 
@@ -265,11 +271,11 @@ Everything else stays **still and clean**: no fade-up on every section, no hover
 If the founders choose Framer instead of custom code: **Conversion** (free — https://www.framer.com/marketplace/templates/conversion/), **Viper** (free — https://www.framer.com/marketplace/templates/viper/) or **Mandala** (paid — https://library.veloxthemes.com/templates/mandala). Re-skin fully with the Blue Oasis brand; do not ship template copy or imagery. [[TBD: Framer vs custom code]]
 
 ### Motion rules
-- **Tooling (custom-code build):** native browser features — CSS sticky, IntersectionObserver and CSS transitions — for "Watch it work", the switcher and page transitions. **GSAP and Lenis are not used for now** (decided 28 November 2026; smooth scrolling can be added later if wanted, switched off for reduced motion and paused animations). Hero corridor: CSS 3D transforms and keyframes (no animation library); no WebGL. Footer ridges: a 2D canvas painted once per size and composited each frame. Services illustration: inline SVG (Lottie or Rive only if SVG can't do the job).
-- **Performance budget:** home page ≤ 2 MB on first load on mobile (the hero experiment measured about 0.8 MB including photos); hero photos must not block the headline or CTA from rendering; lazy-load everything below the fold; cap the footer canvas to about 30 fps while idle; pause the corridor and the footer ridges when off-screen or the tab is hidden.
-- **Reduced motion:** respect `prefers-reduced-motion` — freeze the corridor as a still composition, show the footer ridges still with the text already in place, show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
-- **Pause control:** a small "Pause animations" toggle in the header, remembered in localStorage; it stops the corridor, the footer ridges and every other motion moment.
-- **Low-power fallback:** the hero background is plain CSS, so it always shows; unloaded corridor cards show as solid deep-blue panels. Without JavaScript the footer text shows over the Deep Navy ground.
+- **Tooling (custom-code build):** native browser features — CSS sticky, IntersectionObserver and CSS transitions — for "Watch it work", the switcher and page transitions. **GSAP and Lenis are not used for now** (decided 28 November 2026; smooth scrolling can be added later if wanted, switched off for reduced motion and paused animations). Hero and pricing switcher: the **Motion** library (`motion`, formerly Framer Motion), as the founders' components use it; no WebGL. Footer hills: the founders' 2D canvas, painted once per size and composited each frame. Values and "How it works": IntersectionObserver and CSS transitions. Services illustration: inline SVG (Lottie or Rive only if SVG can't do the job).
+- **Performance budget:** home page ≤ 2 MB on first load on mobile (the hero experiment measured about 0.8 MB including photos); hero photos must not block the headline or CTA from rendering; lazy-load everything below the fold; the footer canvas sleeps when off-screen; hero photos are served resized by Next's image optimiser.
+- **Reduced motion:** respect `prefers-reduced-motion` — show the hero's finished arc still, with the headline and buttons in place; show the footer hills still with the text already in place; show the OASIS values and "How it works" at once; show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
+- **Pause control:** a small "Pause animations" toggle in the header, remembered in localStorage; it stops the hero, the footer hills and every other motion moment.
+- **Low-power fallback:** without JavaScript the hero headline, subheading and buttons are still in the page for search engines and screen readers, and the footer text shows over its dark ground.
 - **Speed and feel:** easing should be soft (e.g. `power2.out` / `expo.out`), durations 0.6–1.2 s for reveals, ripples expand slowly; nothing bounces, flashes or spins.
 - **Accessibility:** motion never carries information on its own — every step of "Watch it work" also exists as readable text.
 
@@ -281,7 +287,7 @@ If the founders choose Framer instead of custom code: **Conversion** (free — h
 /                 Home
 /about            About
 /services         Services (AI follow-up + growth retainers + add-ons)
-/pricing          Pricing (NGN / USD)
+/pricing          Pricing (US dollars)
 /case-studies     Case studies  ← build the template, keep it HIDDEN from nav until real content exists
 /insights         Insights (blog)
 /contact          Contact / book a call
@@ -293,14 +299,13 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Home `/`
 - **Hero:** H1 "From online presence to market authority." Sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative." CTA: Book a free strategy call · secondary: See pricing.
-- **Corridor hero** (Section 6, moment 1): the photo corridor flowing out of the ring O below the headline, on a calm blue background coloured — and its photo set chosen — by the Lagos time of day (Section 8).
-- **Ask Oasis bar** in the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
+- **Scroll-morph hero** (Section 6, moment 1): photo cards circle the opening line, then open into an arc as the visitor scrolls while the headline, subheading and buttons fade in.
+- **Ask Oasis bar** directly under the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
 - **Problem strip:** missed enquiries and slow replies cost customers (use a sourced stat from Section 11).
-- **Missed-enquiry calculator** (Section 8).
 - **"Watch it work" scroll story** (Section 6, moment 2) for the AI follow-up offer.
-- **Two offers** as cards: AI follow-up ("Never lose an enquiry again") and Growth retainers.
+- **What we offer — every service** (restructured 28 November 2026): AI follow-up ("Never lose an enquiry again") as the lead card; beside it the five growth services (Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory), noting they combine into the Foundation, Growth and Scale & Authority plans; underneath, the one-off add-ons.
 - **Why Blue Oasis:** the 5 differentiators.
-- **OASIS values** strip.
+- **OASIS values** strip (animated, Section 6, moment 6).
 - **Who we help:** owner-led businesses with 2–10 people, in Nigeria and worldwide; also established companies.
 - **Proof:** 6+ years combined expertise; monthly transparent reporting. Testimonials section hidden until real ones exist.
 - **Final CTA:** in the site footer on every page (Section 6, moment 5): "Strategy first. Results always.", the measure-leads line, "Book a free strategy call" and "See pricing".
@@ -308,11 +313,11 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 ### About `/about`
 - Message: "Growth architects, not content managers."
 - Mission, vision, OASIS values; Lagos base and international reach.
-- Founders: Wisdom Olotu (Founder), Faith Sinachi (Creative Director) — **names and titles only; no bios or photos** unless provided later.
+- No founders section (removed 28 November 2026, founders' decision). The founders' names and titles stay in the site's structured data and in Ask Oasis's facts only; no bios or photos.
 
 ### Services `/services`
 - Message: "Strategy, content, ads and systems — working as one."
-- Section 1: **AI follow-up** — the "Watch it work" story (Section 6), how it works (instant reply → follow-up → human handoff), channels, and the Starter/Care/Premium package switcher (as on Pricing).
+- Section 1: **AI follow-up** — how it works (instant reply → follow-up → human handoff, animated: Section 6, moment 7), channels, and the Starter/Care/Premium package switcher (as on Pricing). The "Watch it work" story and the calculator were removed from Services on 28 November 2026.
 - Section 2: **Growth retainers** — presented with the Services switcher (Section 6, moment 4), one state per area: Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory.
 - Section 3: **Add-ons**.
 - Section 4: **Onboarding steps** (5 steps).
@@ -320,9 +325,9 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Pricing `/pricing`
 - Message: "Start where you are. Scale as you grow."
-- **Currency logic:** default to NGN for visitors in Nigeria and USD for everyone else (IP/geo or browser locale), with a visible **NGN / USD toggle**. Remember the choice in localStorage.
-- Show AI follow-up packages + rate card (both currencies) and growth retainers (USD; NGN visitors see "Contact us for naira pricing").
-- **AI follow-up packages as a switcher** (decided 28 November 2026, adapted from the founders' `price component.md`): tabs for Starter setup / Care plan / Premium and one card for the chosen package (what's included, price in the visitor's currency, "Book a call to get started"). All three stay in the page's HTML for search engines. Growth retainers stay side by side, so the tiers can be compared.
+- **Prices in US dollars only** for every visitor (decided 28 November 2026; replaces the NGN/USD detection and toggle), with "All prices are in US dollars" near the top.
+- Show AI follow-up packages + rate card and growth retainers.
+- **AI follow-up packages as a switcher** (decided 28 November 2026; the founders' `price component.md`, "Pricing 7", used as is): a centred badge, heading and intro, a pill toggle for Starter setup / Care plan / Premium, and one card for the chosen package (what's included, the price in dollars, "Book a call to get started"), then "Not sure which plan is right? Talk to our team". All three stay in the page's HTML for search engines. Growth retainers stay side by side, so the tiers can be compared.
 - Every package card button: **"Book a call to get started"** (opens the booking flow with that package pre-selected as the visitor's interest). No "Buy", "Subscribe" or checkout buttons anywhere.
 - Founding-client offer banner ("First 5 clients: founding price + 6-month price lock"). Optional live counter ("3 of 5 founding spots left") **only if driven by a real number** the founders update.
 - Add-ons: "Priced on request."
@@ -339,12 +344,13 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - Message: "Let's talk growth."
 - **Booking form fields:** name, email, phone/WhatsApp, business name, industry, country, team size (1 / 2–10 / 11–50 / 50+), main goal, monthly budget range, message, preferred call time.
 - Submissions go to email (blueoasis@blueoasis.me) and/or a CRM; send an auto-confirmation email.
-- **Primary: embedded booking calendar** (Section 8). The form above is the fallback if the calendar fails to load.
+- **Primary: embedded booking calendar** (Section 8). The form is the alternative for visitors who'd rather send details.
+- **Form layout:** the founders' `contact - component.md` (shadcn form layout), used as is: small labels with a red asterisk on required fields, a six-column grid, a divider, then "Clear form" and "Send my request" on the right. Email and location sit under the page intro.
 - Contact details (see Section 9).
 
 ### Global elements
 - **Header:** logo, nav (Home, About, Services, Pricing, Insights, Contact), CTA button.
-- **Footer:** the closing call to action over the ridges (Section 6, moment 5), then logo (reversed on Deep Navy), short positioning line, Lagos status line, nav links, contact details, socials (once handles exist), privacy/terms, Cookie settings, Pause animations, © Blue Oasis.
+- **Footer:** the closing call to action over the hills (Section 6, moment 5): "Strategy first. *Results always.*", the measure-leads line and "Book a free strategy call"; then the logo, positioning line, Lagos status line, "Explore" and "Contact" link columns, socials (once handles exist), © Blue Oasis, privacy/terms, Pause animations and Cookie settings. The component's newsletter signup is off until there is a newsletter and a list to store sign-ups.
 - **Ask Oasis chat bubble** on every page (Section 8), with a handoff option to WhatsApp (Nigeria) or SMS (US). [[TBD: numbers]]
 - **Sticky "Book a call" button** on mobile.
 - **Lagos status line** in the header or footer (Section 8).
@@ -362,7 +368,7 @@ The site exists to turn visitors into booked strategy calls. Four features do th
 - **Qualifying questions at booking** (set up in Cal.com; identifiers in brackets): business name (`business_name`), business type/industry (`industry`), team size, 1 / 2–10 / 11–50 / 50+ (`team_size`), country (`country`), main goal (`main_goal`), monthly budget range (`budget`), the package they're interested in (`package`, pre-filled if they came from a package card), WhatsApp number (`whatsapp`), plus Cal.com's own additional-notes field (`notes`). Each answer is logged in the Google Sheet under its identifier.
 - **Confirmation and reminders** by email, plus WhatsApp (Nigeria) or SMS (US) if the tool supports it — reduce no-shows.
 - Bookings go to the founders' calendar, are emailed to blueoasis@blueoasis.me, and are logged as a row in a **Google Sheet** (the lead log — no separate CRM for now).
-- Track as the primary conversion event in analytics (`booking_completed`), with the source (hero, pricing card, Ask Oasis, calculator).
+- Track as the primary conversion event in analytics (`booking_completed`), with the source (hero, pricing card, Ask Oasis, footer).
 - **No checkout, payment or subscription flow** in this version.
 
 ### 8.2 Ask Oasis — the AI assistant (replaces the FAQ page and the chat widget)
@@ -374,17 +380,17 @@ It appears in three places, as one assistant with one memory per visit:
 3. **Contextual "?" prompts** beside relevant content (e.g. "Who pays WhatsApp fees?" next to the Care plan price) that open the answer in Ask Oasis.
 
 **Answers come with action buttons, not just text:**
-- Pricing question → shows the price in the visitor's currency + **"Book a call to get started"**.
+- Pricing question → shows the price (in US dollars) + **"Book a call to get started"**.
 - "Can we talk?" / "I want to start" → opens the **booking calendar inside the chat**.
 - "I'd rather WhatsApp" (Nigeria) / "Text me" (US) → hands over to WhatsApp or SMS with a summary of the conversation.
 - Collects name and email/phone before any human handoff.
 
-**The 60-second Growth check (guided mode):** Ask Oasis asks 4–5 short questions — business type, team size, biggest problem (e.g. missed enquiries, no leads, no time for social media), country, rough monthly budget — then recommends **one** package with its price (in the right currency), a one-line reason, and a booking button. It recommends; it never sells or takes payment.
+**The 60-second Growth check (guided mode):** Ask Oasis asks 4–5 short questions — business type, team size, biggest problem (e.g. missed enquiries, no leads, no time for social media), country, rough monthly budget — then recommends **one** package with its price (in US dollars), a one-line reason, and a booking button. It recommends; it never sells or takes payment.
 
 **Guardrails (must follow):**
 - Answers **only from approved content** (this file / a knowledge file generated from it). If it doesn't know, it says so and offers a call.
 - Never invents prices, results, timelines, guarantees, clients or testimonials. Never promises outcomes.
-- Shows NGN to Nigerian visitors and USD to others (same logic as the Pricing page); growth retainers in NGN → "We'll share naira pricing on a call."
+- Quotes prices in US dollars only, for every visitor (as on the Pricing page).
 - Friendly, clear, brief — follows the voice guide in Section 5.
 - Logs questions (anonymised) so the founders can see what customers ask most.
 - Clear label that it is an AI assistant; easy route to a human.
@@ -395,16 +401,13 @@ It appears in three places, as one assistant with one memory per visit:
 **As built (28 November 2026):**
 - Model: **Claude Opus 5.5**, at low effort for quick, short replies (switchable to Sonnet 5.5 or Haiku 5.5 in settings). If Anthropic's safety checks decline a reply, it is re-run on Anthropic's recommended fallback model.
 - Knowledge: generated from the site's own content files (company facts, offers, `pricing.json`, approved FAQ answers and statistics), so the assistant and the pages never disagree. It is small enough to send in full with every message, cached, so no separate retrieval step is needed.
-- Package cards show the price from `pricing.json` in the visitor's currency; the model never types the card's price.
+- Package cards show the price from `pricing.json`; the model never types the card's price.
 - Until WhatsApp and SMS numbers exist (Section 9), the handoff offers a pre-filled email and the free strategy call.
 - Without an API key the site shows the ask bar as "Coming soon" and keeps the written answers.
 - Estimated cost: about 1–2 US cents per message, roughly 5–10 cents per conversation (to confirm with real traffic). Set a monthly spend limit in the Anthropic Console.
 
-### 8.3 Missed-enquiry calculator (Home and Services)
-- Inputs: enquiries missed per week, average value of a customer, currency (defaults by location).
-- Output: estimated yearly revenue at risk, shown with a clear "estimate" label and the assumptions used.
-- CTA under the result: **"Book a call to stop losing enquiries."**
-- Must not present the estimate as a guarantee or as Blue Oasis's results.
+### 8.3 Missed-enquiry calculator — removed
+Removed from Home and Services on 28 November 2026 (founders' decision).
 
 ### 8.4 Day-to-night theme on Lagos time
 The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for every visitor — it reflects Blue Oasis's working day, not the visitor's clock.
@@ -412,14 +415,14 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 | Lagos time | Look |
 | --- | --- |
 | Dawn, 06:30–08:00 | Soft Mist Blue (#E8F0FA) base, pale light |
-| Day, 08:00–18:30 | White base with Oasis Blue (#004AAD). From 17:00 the hero background gains a faint warm dusk tint while the page stays light |
+| Day, 08:00–18:30 | White base with Oasis Blue (#004AAD) |
 | Dusk, 18:30–20:00 | The page turns dark at 18:30 in deeper blue tones, then blends to full night by 20:00 |
 | Night, 20:00–06:30 | Deep Navy (#0B1F3F) base; the footer sky shows stars and a moon; text switches to white/Mist |
 
 - **Light ↔ dark crossover at 06:30 and 18:30 Lagos time** (decided), roughly Lagos sunrise and sunset, with a short fade. Within the light stages (dawn → day) and the dark stages (dusk → night), colours blend gradually: dawn → day around 07:30–08:30, dusk → night 19:00–20:00. Optionally compute the exact daily sunrise/sunset for Lagos (6.52° N, 3.38° E) instead of fixed times.
 - **Gradual within light and within dark:** interpolate the colour tokens (CSS custom properties) between stages based on Lagos minutes; update every few minutes; never flicker. A gradual blend from the light page to the dark one isn't used, because text would fail WCAG AA contrast partway through.
-- **Dusk timing (decided):** the hero background's warm dusk tint starts at 17:00; the whole site turns dark at 18:30; full night by 20:00.
-- The hero background uses the same time-based colours (it blends continuously all day, as it is always dark), and the hero corridor shows its day photo set 06:30–18:30 and its night set otherwise.
+- **Dusk timing (decided):** the whole site turns dark at 18:30; full night by 20:00. (The hero's 17:00 warm dusk tint went with the old hero on 28 November 2026: the new hero keeps its own light grey background.)
+- The hero shows its day photo set in the light theme and its night set in the dark theme.
 - **Status line tied to the offer:**
   - During Lagos working hours — **Monday to Friday, 9:00–17:00 Lagos time** (decided): "We're in the studio in Lagos right now."
   - Outside them: "It's night in Lagos — our AI is still answering. Ask Oasis anything." (opens Ask Oasis)
@@ -450,7 +453,7 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 - **Mobile-first and fast:** most Nigerian visitors are on phones and mobile data. Target Lighthouse ≥ 90 for performance and accessibility; compress images (WebP/AVIF), lazy-load media, self-host or preload fonts.
 - **Accessibility:** WCAG 2.1 AA — semantic HTML, alt text, keyboard navigation, visible focus states, sufficient contrast (never Aqua text on white).
 - **SEO:** unique title and meta description per page; Open Graph/Twitter cards using the logo; `sitemap.xml`, `robots.txt`; schema.org `Organization` / `ProfessionalService` with Lagos address area and founders. Target themes: "digital growth agency Lagos", "AI follow-up for small business", "AI lead follow-up", "social media management Nigeria", "missed enquiries".
-- **Analytics from day one:** **Google Analytics 4** (decided), loaded **only after the visitor accepts analytics cookies** in a consent banner (decline by default), with Consent Mode set to denied until then, + event tracking on `booking_completed` (primary conversion), booking opened, Ask Oasis opened/question asked/handoff, Growth check completed, calculator used, CTA clicks, currency toggle and theme switch. Consent banner where required (decline non-essential by default).
+- **Analytics from day one:** **Google Analytics 4** (decided), loaded **only after the visitor accepts analytics cookies** in a consent banner (decline by default), with Consent Mode set to denied until then, + event tracking on `booking_completed` (primary conversion), booking opened, Ask Oasis opened/question asked/handoff, Growth check completed, CTA clicks and theme switch. Consent banner where required (decline non-essential by default).
 - **Content editable without code:** prices, FAQs, testimonials and blog posts in data files or a simple CMS.
 - **No payments or checkout** in this version.
 - **Form and booking emails:** sent with **Resend** (decided) to blueoasis@blueoasis.me, with an auto-confirmation to the visitor; each submission also appended to the **Google Sheet** lead log (via a service account or Apps Script webhook). Keys live in `.env.local`, never in code.
@@ -484,10 +487,11 @@ Use only these, always with the source link.
 - WhatsApp, Telegram, Instagram and TikTok handles/numbers
 - Designer's original vector logo, if one exists (traced SVGs are provided and usable)
 - Case studies and testimonials (from founding clients)
-- Naira pricing for growth retainers
 - Contract terms for Nigerian clients
 - Lawyer review of the privacy policy and terms (business registration details to be added once registered)
 - GitHub organisation/account for the repository
 - Domain registrar and DNS access for blueoasis.me (and where its email is hosted)
 - Privacy policy and terms text
-- Licences for the hero corridor photos (supplied by the founders; to be cleared or replaced before launch — see `docs/hero-image-sources.md`)
+- The founders' video for the "Watch it work" animation
+- Licences of the supplied components (hero, pricing, contact form, footer, button)
+- Licences for the hero photos (supplied by the founders; to be cleared or replaced before launch — see `docs/hero-image-sources.md`)

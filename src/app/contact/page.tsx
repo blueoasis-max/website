@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { BookCallButton } from "@/components/booking/book-call-button";
 import { ContactBooking } from "@/components/contact/contact-booking";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Container, Eyebrow, Heading, Lead } from "@/components/ui/layout";
 import { CONTACT_PAGE as copy } from "@/content/contact";
 import { CONTACT } from "@/content/site";
-import { CAL_LINK } from "@/lib/public-config";
 
 export const metadata: Metadata = {
   title: "Book a free strategy call",
@@ -26,6 +24,21 @@ export default function ContactPage() {
             {copy.title}
           </h1>
           <Lead className="mt-6 max-w-2xl">{copy.intro}</Lead>
+          <dl aria-label={copy.detailsHeading} className="mt-8 flex flex-col gap-x-10 gap-y-3 border-t border-line pt-6 sm:flex-row sm:flex-wrap">
+            <div>
+              <dt className="text-sm text-muted">Email</dt>
+              <dd>
+                <a href={`mailto:${CONTACT.email}`} className="font-semibold text-link underline underline-offset-4">
+                  {CONTACT.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Based in</dt>
+              <dd>{CONTACT.location}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{copy.international}</p>
         </Container>
       </section>
 
@@ -40,41 +53,9 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="form-title" className="bg-bg pb-20 sm:pb-28">
-        <Container className="grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
-          <div>
-            <Heading id="form-title" size="md">
-              {copy.formHeading}
-            </Heading>
-            <p className="mt-2 text-muted">{copy.formIntro}</p>
-            <div className="mt-8">
-              <ContactForm />
-            </div>
-          </div>
-
-          <aside aria-labelledby="details-title" className="space-y-6 lg:pt-14">
-            <div className="rounded-brand border border-line bg-surface p-6">
-              <h2 id="details-title" className="font-heading text-lg font-semibold text-heading">
-                {copy.detailsHeading}
-              </h2>
-              <dl className="mt-4 space-y-4">
-                <div>
-                  <dt className="text-sm text-muted">Email</dt>
-                  <dd>
-                    <a href={`mailto:${CONTACT.email}`} className="font-semibold text-link underline underline-offset-4">
-                      {CONTACT.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-muted">Based in</dt>
-                  <dd>{CONTACT.location}</dd>
-                </div>
-              </dl>
-              <p className="mt-6 text-sm leading-relaxed text-muted">{copy.international}</p>
-            </div>
-            {CAL_LINK ? <BookCallButton source="contact-aside" className="w-full" /> : null}
-          </aside>
+      <section aria-labelledby="form-title" className="bg-bg pb-12 sm:pb-16">
+        <Container>
+          <ContactForm title={copy.formHeading} intro={copy.formIntro} />
         </Container>
       </section>
     </main>
