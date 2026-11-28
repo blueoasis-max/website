@@ -52,6 +52,8 @@
   --hero-deep: 0 52 130;
   --hero-base: 0 74 173;
   --hero-light: 150 190 240;
+  --hero-warm: 0 0 0;
+  --hero-warm-amt: 0;
 
   --focus-ring: rgb(var(--c-focus));
 }
@@ -85,11 +87,111 @@ html[data-currency] [data-cur-sep] {
 
 /* While an Ask Oasis answer is open under the hero bar, the hero grows to fit it. On large
    screens the corridor would then grow too and pass behind the buttons, so it steps aside
-   and the water stays. */
+   and the calm blue background stays. */
 @media (min-width: 1024px) {
   .bo-hero:has([data-ask-answer]) .bo-hero-corridor {
     visibility: hidden;
   }
+}
+
+/* Buttons, adapted from button.md (the gradient menu): on hover and keyboard focus a
+   soft gradient fades in over the button, with a blurred glow beneath it. Brand colours
+   only (Oasis Blue easing into a touch of Oasis Aqua), and labels always show. Each
+   gradient end keeps the label's contrast at WCAG AA (checked in check-contrast). In the
+   components layer, so utilities such as `fixed` on a button still win. */
+@layer components {
+  .bo-btn {
+    position: relative;
+    isolation: isolate;
+  }
+  .bo-btn::before,
+  .bo-btn::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(45deg, var(--btn-from), var(--btn-to));
+    transition: opacity 500ms var(--ease-water);
+  }
+  .bo-btn::before {
+    inset: 0;
+    z-index: -1;
+  }
+  .bo-btn::after {
+    inset: 10px 0 -10px;
+    z-index: -2;
+    filter: blur(15px);
+  }
+  @media (hover: hover) {
+    .bo-btn:hover::before {
+      opacity: 1;
+    }
+    .bo-btn:hover::after {
+      opacity: var(--btn-glow);
+    }
+  }
+  .bo-btn:focus-visible::before {
+    opacity: 1;
+  }
+  .bo-btn:focus-visible::after {
+    opacity: var(--btn-glow);
+  }
+  .bo-btn:disabled::before,
+  .bo-btn:disabled::after {
+    opacity: 0;
+  }
+  .bo-btn-primary {
+    --btn-from: var(--color-btn);
+    --btn-to: color-mix(in srgb, var(--color-btn) 80%, var(--color-accent));
+    --btn-glow: 0.5;
+  }
+  .bo-btn-secondary {
+    --btn-from: var(--color-alt);
+    --btn-to: color-mix(in srgb, var(--color-alt) 85%, var(--color-accent));
+    --btn-glow: 0.25;
+  }
+  .bo-btn-primary-on-dark {
+    --btn-from: #ffffff;
+    --btn-to: color-mix(in srgb, #ffffff 80%, var(--color-accent));
+    --btn-glow: 0.45;
+  }
+  .bo-btn-secondary-on-dark {
+    --btn-from: rgb(255 255 255 / 0.12);
+    --btn-to: rgb(46 196 214 / 0.24);
+    --btn-glow: 0.3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bo-btn::before,
+    .bo-btn::after {
+      transition: none;
+    }
+  }
+  html[data-motion="paused"] .bo-btn::before,
+  html[data-motion="paused"] .bo-btn::after {
+    transition: none;
+  }
+}
+
+/* Package switcher (src/components/pricing/ai-packages.tsx): after the visitor picks a tab,
+   the chosen card rises into place. Not on first load, with reduced motion, or paused. */
+@keyframes bo-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+}
+.bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
+  animation: bo-tab-in 420ms var(--ease-water);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
+    animation: none;
+  }
+}
+html[data-motion="paused"] .bo-tabs[data-interacted] .bo-tab-panel:not([hidden]) {
+  animation: none;
 }
 
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */

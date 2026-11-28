@@ -66,9 +66,13 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
   (`ANTHROPIC_API_KEY`) and streams the reply as JSON lines; its knowledge is generated from `src/content/`. Without
   the key the hero shows "Coming soon" and the pricing page keeps its written answers. Tests use a mock API
   (`tests/mock-anthropic.mjs`) and a second build with the assistant on (see `playwright.config.ts`).
-- **Motion** (the four moments only): hero water + corridor (`src/components/hero/`), "Watch it work"
+- **Motion** (the five moments only): hero photo corridor (`src/components/hero/`), "Watch it work"
   (`src/components/watch-it-work/`), services switcher (`src/components/services/`), ripple page transition
-  (`src/components/motion/ripple-transition.tsx`). All respect reduced motion and the Pause control.
+  (`src/components/motion/ripple-transition.tsx`), and the footer ridges behind the closing call to action
+  (`src/components/site/site-footer.tsx`, `ridge-scene.ts`). All respect reduced motion and the Pause control.
+- **Buttons** share one hover/focus effect (`.bo-btn` in `src/app/globals.css`, variants in
+  `src/components/ui/button-link.tsx`). The AI follow-up packages are a tabbed switcher
+  (`src/components/pricing/ai-packages.tsx`).
 
 ## Internal pages (not public)
 

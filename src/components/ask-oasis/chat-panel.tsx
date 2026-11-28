@@ -161,7 +161,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           <button
             type="submit"
             disabled={busy || !text.trim()}
-            className="min-h-11 shrink-0 rounded-brand bg-btn px-4 text-sm font-semibold text-btn-ink hover:bg-btn/88 disabled:cursor-not-allowed disabled:opacity-60"
+            className="bo-btn bo-btn-primary min-h-11 shrink-0 rounded-brand bg-btn px-4 text-sm font-semibold text-btn-ink disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? ASK_OASIS.sending : ASK_OASIS.send}
           </button>

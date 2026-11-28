@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
 import { CalculatorSection } from "@/components/calculator/calculator-section";
-import { FinalCta } from "@/components/home/proof-and-cta";
-import { AI_SUMMARY, PackageSummary, RETAINER_SUMMARY } from "@/components/services/package-summary";
+import { AiPackages } from "@/components/pricing/ai-packages";
+import { PackageSummary, RETAINER_SUMMARY } from "@/components/services/package-summary";
 import { ServicesSwitcher } from "@/components/services/services-switcher";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { TextLink } from "@/components/ui/text-link";
@@ -93,7 +93,7 @@ export default function ServicesPage() {
         </Heading>
         <p className="mt-3 text-lg">{copy.packagesNote}</p>
         <div className="mt-8">
-          <PackageSummary items={AI_SUMMARY} source="services-ai-package" />
+          <AiPackages source="services-ai-package" onAlt />
         </div>
         <p className="mt-6">
           <TextLink href="/pricing#ai-follow-up">{copy.comparePricing}</TextLink>
@@ -160,7 +160,6 @@ export default function ServicesPage() {
         <GrowthCheckPrompt className="mt-10" />
       </Section>
 
-      <FinalCta source="services-final" />
     </main>
   );
 }

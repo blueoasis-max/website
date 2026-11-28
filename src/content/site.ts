@@ -40,6 +40,17 @@ export const SOCIALS: { label: string; href: string | null }[] = [
   { label: "TikTok", href: null }, // [[TBD: TikTok handle]]
 ];
 
+/**
+ * The closing call to action in the site footer, on every page. The headline is
+ * an approved option (build document, section 5); the second line is the accent.
+ */
+export const FOOTER_CTA = {
+  headingLines: ["Strategy first.", "Results always."],
+  accentLine: 1,
+  body: "Unlike content agencies that measure likes, we measure leads and sales — and show the numbers every month.",
+  secondary: "See pricing",
+} as const;
+
 export const POSITIONING_LINE = "We don't operate as content managers. We operate as growth architects.";
 
 export const CTA = {

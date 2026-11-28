@@ -23,8 +23,8 @@ test.describe("homepage sections", () => {
       "Growth architects for ambitious businesses.",
       "How we work with you.",
       "Owner-led businesses with 2–10 people, in Nigeria and worldwide.",
-      "Strategy first. Results always.",
     ]);
+    // The closing call to action now lives in the footer on every page (tests/shell.spec.ts).
   });
 
   test("offer buttons open booking with the offer pre-selected", async ({ page }) => {

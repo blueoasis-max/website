@@ -44,8 +44,4 @@ export const HOME_SECTIONS = {
       { figure: "Every month", label: "a transparent report — you'll always know what we're doing and what it's producing" },
     ],
   },
-  finalCta: {
-    heading: "Strategy first. Results always.",
-    body: "Unlike content agencies that measure likes, we measure leads and sales — and show the numbers every month.",
-  },
 } as const;

@@ -134,6 +134,8 @@ export function applyTheme(root: HTMLElement, theme: ResolvedTheme, pref: ThemeP
   root.style.setProperty("--hero-deep", c(theme.hero.deep));
   root.style.setProperty("--hero-base", c(theme.hero.base));
   root.style.setProperty("--hero-light", c(theme.hero.light));
+  root.style.setProperty("--hero-warm", c(theme.hero.warm));
+  root.style.setProperty("--hero-warm-amt", String(Math.round(theme.hero.warmAmt * 1000) / 1000));
   root.style.colorScheme = theme.family;
   root.dataset.family = theme.family;
   root.dataset.heroSet = theme.family === "light" ? "day" : "night";
@@ -156,5 +158,11 @@ export function siteCssVars(tokens: SiteTokens): Record<string, string> {
 
 export function heroCssVars(p: Palette): Record<string, string> {
   const c = (x: RGB) => `${Math.round(x[0])} ${Math.round(x[1])} ${Math.round(x[2])}`;
-  return { "--hero-deep": c(p.deep), "--hero-base": c(p.base), "--hero-light": c(p.light) };
+  return {
+    "--hero-deep": c(p.deep),
+    "--hero-base": c(p.base),
+    "--hero-light": c(p.light),
+    "--hero-warm": c(p.warm),
+    "--hero-warm-amt": String(Math.round(p.warmAmt * 1000) / 1000),
+  };
 }

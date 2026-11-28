@@ -34,6 +34,7 @@ test.describe("currency detection", () => {
       await page.goto("/pricing");
       await page.getByText("₦ NGN").click();
       await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
+      await page.getByRole("tab", { name: /Care plan/ }).click();
       await expect(visiblePrice(page, "Care plan")).toHaveText("₦100,000/month", { useInnerText: true });
       await page.reload();
       await expect(page.locator("html")).toHaveAttribute("data-currency", "NGN");
@@ -42,10 +43,36 @@ test.describe("currency detection", () => {
   });
 });
 
+test.describe("AI follow-up package tabs", () => {
+  test("show one package at a time, switch by click or arrow keys, and keep every price in the HTML", async ({ page }) => {
+    await page.goto("/pricing");
+    const tabs = page.getByRole("tablist", { name: "AI follow-up packages" });
+    await expect(tabs.getByRole("tab")).toHaveText([/Starter setup/, /Care plan/, /Premium/]);
+    await expect(tabs.getByRole("tab", { name: /Starter setup/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+    await expect(page.getByRole("tabpanel").getByRole("heading", { name: "Starter setup" })).toBeVisible();
+
+    await tabs.getByRole("tab", { name: /Starter setup/ }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.getByRole("tab", { name: /Care plan/ })).toBeFocused();
+    await expect(tabs.getByRole("tab", { name: /Care plan/ })).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("End");
+    await expect(page.getByRole("tabpanel").getByRole("heading", { name: "Premium" })).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.getByRole("tab", { name: /Starter setup/ })).toHaveAttribute("aria-selected", "true");
+
+    // Hidden panels stay in the page source, so every price can be crawled.
+    const html = await (await page.request.get("/pricing")).text();
+    for (const price of ["$997", "$397/month", "$1,500/month", "₦200,000", "₦100,000/month"]) expect(html).toContain(price);
+  });
+});
+
 test.describe("pricing page rules", () => {
   test("package buttons say 'Book a call to get started' and open booking with the package", async ({ page }) => {
     await page.goto("/pricing");
-    await expect(page.getByRole("link", { name: "Book a call to get started" })).toHaveCount(6);
+    // One AI follow-up package shows at a time (tabs), plus the three retainer tiers.
+    await expect(page.getByRole("link", { name: "Book a call to get started" })).toHaveCount(4);
+    await page.getByRole("tab", { name: /Care plan/ }).click();
     await page.getByRole("article", { name: "Care plan" }).getByRole("link", { name: "Book a call to get started" }).click();
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toContainText(
       "You're interested in: AI follow-up — Care plan",
@@ -67,6 +94,7 @@ test.describe("pricing page rules", () => {
 
   test("question prompts jump to written answers, published as FAQPage data", async ({ page }) => {
     await page.goto("/pricing");
+    await page.getByRole("tab", { name: /Care plan/ }).click();
     await page
       .getByRole("article", { name: "Care plan" })
       .getByRole("link", { name: "Who pays WhatsApp and SMS fees?" })

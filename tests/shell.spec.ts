@@ -17,6 +17,26 @@ for (const path of ROUTES) {
   });
 }
 
+test("every page ends with the footer call to action", async ({ page }) => {
+  for (const path of ["/", "/contact", "/insights", "/privacy"]) {
+    await page.goto(path);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("heading", { level: 2, name: "Strategy first. Results always." })).toBeAttached();
+    await expect(footer.getByRole("link", { name: "Book a free strategy call" })).toBeAttached();
+    await expect(footer.getByRole("link", { name: "See pricing" })).toHaveAttribute("href", "/pricing");
+  }
+});
+
+test("with animations paused, the footer is shown still, with nothing hidden for an entrance", async ({ page }) => {
+  // The fixture pauses animations by default.
+  await page.goto("/about");
+  const footer = page.getByRole("contentinfo");
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer).not.toHaveClass(/rf-armed/);
+  await expect(footer.getByText("Strategy first.")).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Home", exact: true })).toBeVisible();
+});
+
 test("unknown pages return 404 with a way back", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
@@ -37,7 +57,8 @@ test("footer shows the public email only, and the Lagos time", async ({ page }) 
 test("every Book button opens the booking dialog, which says booking isn't live yet", async ({ page }) => {
   await page.goto("/about");
   const dialog = page.getByRole("dialog", { name: "Book your free strategy call" });
-  await page.getByRole("main").getByRole("link", { name: "Book a free strategy call" }).click();
+  // The closing call to action now lives in the footer on every page.
+  await page.getByRole("contentinfo").getByRole("link", { name: "Book a free strategy call" }).click();
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("Online booking is being set up");
   await expect(dialog.getByRole("link", { name: /Email blueoasis@blueoasis\.me/ })).toHaveAttribute(

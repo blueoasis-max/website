@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { FinalCta } from "@/components/home/proof-and-cta";
 import { ValuesSection } from "@/components/home/values-section";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { ABOUT_PAGE as copy } from "@/content/about";
@@ -80,7 +79,6 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <FinalCta source="about-final" />
     </main>
   );
 }

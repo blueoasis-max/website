@@ -1,15 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { HomeHero, type HeroVariant } from "@/components/hero/home-hero";
+import { HomeHero } from "@/components/hero/home-hero";
 import type { HeroImageSets } from "@/content/hero-images";
 import type { Stage } from "@/lib/lagos-time";
-
-const VARIANTS: { value: HeroVariant; label: string }[] = [
-  { value: "combined", label: "Combined" },
-  { value: "ripple", label: "Ripple only" },
-  { value: "stream", label: "Stream only" },
-];
 
 const STAGES: { value: Stage | "live"; label: string }[] = [
   { value: "live", label: "Live (Lagos)" },
@@ -58,15 +52,12 @@ function Choice<T extends string>({
 }
 
 export function HeroLab({ images }: { images: HeroImageSets }) {
-  const [variant, setVariant] = useState<HeroVariant>("combined");
   const [stage, setStage] = useState<Stage | "live">("live");
 
   return (
     <>
       <HomeHero
-        key={variant}
         images={images}
-        variant={variant}
         stage={stage === "live" ? undefined : stage}
       />
       <aside
@@ -74,7 +65,6 @@ export function HeroLab({ images }: { images: HeroImageSets }) {
         className="fixed right-4 bottom-4 z-40 w-[min(22rem,calc(100vw-2rem))] space-y-3 rounded-brand border border-mist bg-white p-4 text-navy shadow-lg"
       >
         <p className="text-sm font-semibold">Hero experiment (not public)</p>
-        <Choice legend="Version" name="variant" options={VARIANTS} value={variant} onChange={setVariant} />
         <Choice legend="Time of day" name="stage" options={STAGES} value={stage} onChange={setStage} />
       </aside>
     </>

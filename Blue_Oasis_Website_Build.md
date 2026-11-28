@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API; hero water removed, footer call to action set over rising ridges, new button and pricing styles).
 >
 > **Maintenance:** this copy in the repository is the master. The founders send changes as notes, and Claude applies them here. Don't replace this file with a whole new copy.
 
@@ -206,6 +206,9 @@ Headings in sentence case. Eyebrow labels echo the logo's "GROWTH & AUTOMATIONS"
 ### Visual feel
 Calm, premium, in control — a clear source of strategy in a noisy market (the "oasis"). Generous white space, clean grids, flat design. Avoid gradients-heavy, glossy or hype aesthetics. Use real photography or clean illustration; no stock images of people presented as clients or team.
 
+### Buttons (decided 28 November 2026)
+Labels always visible. On hover and keyboard focus a soft gradient fades in over the button (Oasis Blue easing into a touch of Oasis Aqua, or white into Aqua on dark backgrounds), with a blurred glow beneath it. Adapted from the founders' "gradient menu" reference (`button.md`), in brand colours only. Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
+
 ### Voice and tone
 A confident senior adviser who explains things simply.
 - **Clear over clever** — short sentences, plain words.
@@ -229,10 +232,9 @@ A confident senior adviser who explains things simply.
 ### The concept
 The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis is calm water in a noisy desert; Blue Oasis is calm strategy in a noisy digital market. Motion should feel like **water: slow, smooth, responsive, never frantic.**
 
-### The four motion moments (and only these)
-1. **Ripple corridor hero (Home).** Two layers that work as one — calm water, and a stream of images flowing out of the ring O:
-   - **The water:** a calm, slow-moving Oasis Blue field behind the headline (soft water/wave canvas). Where the visitor's cursor moves — or where they tap on mobile — the surface ripples gently outward, echoing the ring O.
-   - **The corridor:** the ring O sits at a vanishing point below the headline, and two mirrored rails of portrait photo cards (water, oasis and lagoon scenes — no people) stream slowly out of it toward the viewer. Each time a card emerges, a soft ripple spreads across the water from the ring. Cards move at a calm pace (about 34 seconds per journey), carry a light blue tint so they sit in the palette, and never pass behind the headline, subheading or buttons: on large screens the vanishing point sits below the text; on phones the corridor is its own band under the buttons.
+### The five motion moments (and only these)
+1. **Corridor hero (Home).** A stream of images flowing out of the ring O, on a calm blue background coloured by the Lagos time of day (adapted from the founders' `hero section 1.md`). The animated water layer and its pointer ripples were removed on 28 November 2026 (founders' decision):
+   - **The corridor:** the ring O sits at a vanishing point below the headline, and two mirrored rails of portrait photo cards (water, oasis and lagoon scenes — no people) stream slowly out of it toward the viewer. Cards move at a calm pace (about 34 seconds per journey), carry a light blue tint so they sit in the palette, and never pass behind the headline, subheading or buttons: on large screens the vanishing point sits below the text; on phones the corridor is its own band under the buttons.
    - **Day and night photo sets:** daytime photos show 06:30–18:30 Lagos time and night photos otherwise, switching with the light/dark crossover (Section 8.4). Only the visible set downloads. Files: `public/hero/day/` and `public/hero/night/`, listed in `src/content/hero-images.ts`.
    - The headline reveals line by line once on load. This is the site's single "wow" moment. Corridor photos are atmosphere only — never present them as client work or results.
 2. **"Watch it work" scroll story (Home and Services).** A pinned section that demonstrates the AI follow-up offer as the visitor scrolls:
@@ -244,7 +246,9 @@ The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis
 3. **Ripple page transitions.** When moving between pages, a blue ripple expands from the centre (or from the clicked link) and clears to reveal the new page.
 4. **Services switcher.** On the Services page, as the visitor moves through the **five growth-retainer areas — Strategy → Content & video → Paid ads → Funnels & lead gen → Executive advisory** — one illustration changes state to match the active area (line-drawn, Oasis Blue on white). The AI follow-up offer is not part of the switcher; it has its own "Watch it work" story.
 
-Everything else stays **still and clean**: no fade-up on every section, no hover animation on every card, no scattered effects.
+5. **Footer ridges (every page; added 28 November 2026, founders' decision).** The closing call to action and the site footer sit in a range of soft ridges, adapted from the founders' "Meadow Rise Footer" reference (`cta.md`) and recoloured from pale Mist through Oasis Blue to Deep Navy. When the footer comes into view, the ridges rise back to front out of a pale haze and the headline rises word by word; afterwards mist drifts slowly between the ridges and the light leans toward the pointer. In the dark theme the sky turns to night, with stars and a moon. The canvas paints in small slices so the page never stalls, and stops when the footer is off-screen.
+
+Everything else stays **still and clean**: no fade-up on every section, no hover animation on every card, no scattered effects. Two small feedback effects are not motion moments: the button hover (Section 5, Buttons) and the card fade in the AI follow-up package switcher when a tab is chosen (Section 7, Pricing).
 
 ### What we borrow from each reference site
 
@@ -261,11 +265,11 @@ Everything else stays **still and clean**: no fade-up on every section, no hover
 If the founders choose Framer instead of custom code: **Conversion** (free — https://www.framer.com/marketplace/templates/conversion/), **Viper** (free — https://www.framer.com/marketplace/templates/viper/) or **Mandala** (paid — https://library.veloxthemes.com/templates/mandala). Re-skin fully with the Blue Oasis brand; do not ship template copy or imagery. [[TBD: Framer vs custom code]]
 
 ### Motion rules
-- **Tooling (custom-code build):** native browser features — CSS sticky, IntersectionObserver and CSS transitions — for "Watch it work", the switcher and page transitions. **GSAP and Lenis are not used for now** (decided 28 November 2026; smooth scrolling can be added later if wanted, switched off for reduced motion and paused animations). Hero water: a small hand-written WebGL shader (no three.js), rendered at reduced resolution. Hero corridor: CSS 3D transforms and keyframes (no animation library). Services illustration: inline SVG (Lottie or Rive only if SVG can't do the job).
-- **Performance budget:** home page ≤ 2 MB on first load on mobile (the hero experiment measured about 0.8 MB including photos); hero canvas and photos must not block the headline or CTA from rendering; lazy-load everything below the fold; cap the canvas to 30 fps on mobile; pause the water and the corridor when off-screen or the tab is hidden.
-- **Reduced motion:** respect `prefers-reduced-motion` — show a still frame of the water instead of the ripple, freeze the corridor as a still composition, show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
-- **Pause control:** a small "Pause animations" toggle in the header, remembered in localStorage; it stops the water, the corridor and every other motion moment.
-- **Low-power fallback:** if WebGL is unavailable or the device is slow, show a static Oasis Blue background behind the hero (the corridor still works, as it needs no WebGL); unloaded corridor cards show as solid deep-blue panels.
+- **Tooling (custom-code build):** native browser features — CSS sticky, IntersectionObserver and CSS transitions — for "Watch it work", the switcher and page transitions. **GSAP and Lenis are not used for now** (decided 28 November 2026; smooth scrolling can be added later if wanted, switched off for reduced motion and paused animations). Hero corridor: CSS 3D transforms and keyframes (no animation library); no WebGL. Footer ridges: a 2D canvas painted once per size and composited each frame. Services illustration: inline SVG (Lottie or Rive only if SVG can't do the job).
+- **Performance budget:** home page ≤ 2 MB on first load on mobile (the hero experiment measured about 0.8 MB including photos); hero photos must not block the headline or CTA from rendering; lazy-load everything below the fold; cap the footer canvas to about 30 fps while idle; pause the corridor and the footer ridges when off-screen or the tab is hidden.
+- **Reduced motion:** respect `prefers-reduced-motion` — freeze the corridor as a still composition, show the footer ridges still with the text already in place, show the "Watch it work" steps as a static sequence, use instant page changes, and turn off smooth scroll.
+- **Pause control:** a small "Pause animations" toggle in the header, remembered in localStorage; it stops the corridor, the footer ridges and every other motion moment.
+- **Low-power fallback:** the hero background is plain CSS, so it always shows; unloaded corridor cards show as solid deep-blue panels. Without JavaScript the footer text shows over the Deep Navy ground.
 - **Speed and feel:** easing should be soft (e.g. `power2.out` / `expo.out`), durations 0.6–1.2 s for reveals, ripples expand slowly; nothing bounces, flashes or spins.
 - **Accessibility:** motion never carries information on its own — every step of "Watch it work" also exists as readable text.
 
@@ -289,7 +293,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Home `/`
 - **Hero:** H1 "From online presence to market authority." Sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative." CTA: Book a free strategy call · secondary: See pricing.
-- **Ripple corridor hero** (Section 6, moment 1): the water behind the headline and the photo corridor flowing out of the ring O below it, coloured — and its photo set chosen — by the Lagos time of day (Section 8).
+- **Corridor hero** (Section 6, moment 1): the photo corridor flowing out of the ring O below the headline, on a calm blue background coloured — and its photo set chosen — by the Lagos time of day (Section 8).
 - **Ask Oasis bar** in the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
 - **Problem strip:** missed enquiries and slow replies cost customers (use a sourced stat from Section 11).
 - **Missed-enquiry calculator** (Section 8).
@@ -299,7 +303,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - **OASIS values** strip.
 - **Who we help:** owner-led businesses with 2–10 people, in Nigeria and worldwide; also established companies.
 - **Proof:** 6+ years combined expertise; monthly transparent reporting. Testimonials section hidden until real ones exist.
-- **Final CTA.**
+- **Final CTA:** in the site footer on every page (Section 6, moment 5): "Strategy first. Results always.", the measure-leads line, "Book a free strategy call" and "See pricing".
 
 ### About `/about`
 - Message: "Growth architects, not content managers."
@@ -308,7 +312,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Services `/services`
 - Message: "Strategy, content, ads and systems — working as one."
-- Section 1: **AI follow-up** — the "Watch it work" story (Section 6), how it works (instant reply → follow-up → human handoff), channels, Starter/Care/Premium summary.
+- Section 1: **AI follow-up** — the "Watch it work" story (Section 6), how it works (instant reply → follow-up → human handoff), channels, and the Starter/Care/Premium package switcher (as on Pricing).
 - Section 2: **Growth retainers** — presented with the Services switcher (Section 6, moment 4), one state per area: Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory.
 - Section 3: **Add-ons**.
 - Section 4: **Onboarding steps** (5 steps).
@@ -318,6 +322,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - Message: "Start where you are. Scale as you grow."
 - **Currency logic:** default to NGN for visitors in Nigeria and USD for everyone else (IP/geo or browser locale), with a visible **NGN / USD toggle**. Remember the choice in localStorage.
 - Show AI follow-up packages + rate card (both currencies) and growth retainers (USD; NGN visitors see "Contact us for naira pricing").
+- **AI follow-up packages as a switcher** (decided 28 November 2026, adapted from the founders' `price component.md`): tabs for Starter setup / Care plan / Premium and one card for the chosen package (what's included, price in the visitor's currency, "Book a call to get started"). All three stay in the page's HTML for search engines. Growth retainers stay side by side, so the tiers can be compared.
 - Every package card button: **"Book a call to get started"** (opens the booking flow with that package pre-selected as the visitor's interest). No "Buy", "Subscribe" or checkout buttons anywhere.
 - Founding-client offer banner ("First 5 clients: founding price + 6-month price lock"). Optional live counter ("3 of 5 founding spots left") **only if driven by a real number** the founders update.
 - Add-ons: "Priced on request."
@@ -339,7 +344,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Global elements
 - **Header:** logo, nav (Home, About, Services, Pricing, Insights, Contact), CTA button.
-- **Footer:** logo (reversed on Deep Navy), short positioning line, nav links, contact details, socials, privacy/terms, © Blue Oasis.
+- **Footer:** the closing call to action over the ridges (Section 6, moment 5), then logo (reversed on Deep Navy), short positioning line, Lagos status line, nav links, contact details, socials (once handles exist), privacy/terms, Cookie settings, Pause animations, © Blue Oasis.
 - **Ask Oasis chat bubble** on every page (Section 8), with a handoff option to WhatsApp (Nigeria) or SMS (US). [[TBD: numbers]]
 - **Sticky "Book a call" button** on mobile.
 - **Lagos status line** in the header or footer (Section 8).
@@ -407,14 +412,14 @@ The site's colours follow **the time of day in Lagos** (Africa/Lagos, UTC+1) for
 | Lagos time | Look |
 | --- | --- |
 | Dawn, 06:30–08:00 | Soft Mist Blue (#E8F0FA) base, pale light |
-| Day, 08:00–18:30 | White base with Oasis Blue (#004AAD). From 17:00 the hero water gains a faint warm dusk tint while the page stays light |
+| Day, 08:00–18:30 | White base with Oasis Blue (#004AAD). From 17:00 the hero background gains a faint warm dusk tint while the page stays light |
 | Dusk, 18:30–20:00 | The page turns dark at 18:30 in deeper blue tones, then blends to full night by 20:00 |
-| Night, 20:00–06:30 | Deep Navy (#0B1F3F) base, glowing blue ripples (moonlight on water); text switches to white/Mist |
+| Night, 20:00–06:30 | Deep Navy (#0B1F3F) base; the footer sky shows stars and a moon; text switches to white/Mist |
 
 - **Light ↔ dark crossover at 06:30 and 18:30 Lagos time** (decided), roughly Lagos sunrise and sunset, with a short fade. Within the light stages (dawn → day) and the dark stages (dusk → night), colours blend gradually: dawn → day around 07:30–08:30, dusk → night 19:00–20:00. Optionally compute the exact daily sunrise/sunset for Lagos (6.52° N, 3.38° E) instead of fixed times.
 - **Gradual within light and within dark:** interpolate the colour tokens (CSS custom properties) between stages based on Lagos minutes; update every few minutes; never flicker. A gradual blend from the light page to the dark one isn't used, because text would fail WCAG AA contrast partway through.
-- **Dusk timing (decided):** the hero water's warm dusk tint starts at 17:00; the whole site turns dark at 18:30; full night by 20:00.
-- The hero water uses the same time-based colours (it blends continuously all day, as it is always dark), and the hero corridor shows its day photo set 06:30–18:30 and its night set otherwise.
+- **Dusk timing (decided):** the hero background's warm dusk tint starts at 17:00; the whole site turns dark at 18:30; full night by 20:00.
+- The hero background uses the same time-based colours (it blends continuously all day, as it is always dark), and the hero corridor shows its day photo set 06:30–18:30 and its night set otherwise.
 - **Status line tied to the offer:**
   - During Lagos working hours — **Monday to Friday, 9:00–17:00 Lagos time** (decided): "We're in the studio in Lagos right now."
   - Outside them: "It's night in Lagos — our AI is still answering. Ask Oasis anything." (opens Ask Oasis)

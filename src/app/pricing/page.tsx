@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AskBar } from "@/components/ask-oasis/ask-bar";
-import { FinalCta } from "@/components/home/proof-and-cta";
 import { AiPackages } from "@/components/pricing/ai-packages";
 import { CurrencyToggle } from "@/components/pricing/currency-toggle";
 import { FaqList } from "@/components/pricing/faq-list";
@@ -109,7 +108,6 @@ export default function PricingPage() {
         <p className="mt-6 text-sm text-muted">{PRICING.disclaimer}</p>
       </Section>
 
-      <FinalCta source="pricing-final" />
     </main>
   );
 }

@@ -36,6 +36,12 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   (`src/lib/cal-questions.ts`).
 - Phase 11 (Ask Oasis) built on the Claude API: Claude Opus 5.5 at low effort by default, behind `ANTHROPIC_API_KEY`
   (server-side only). Without the key the site keeps "Coming soon" and the written answers.
+- Founders' component notes (`button.md`, `cta.md`, `price component.md`, `hero section 1.md`), adapted to the
+  brand: hero water removed (corridor only, warm dusk tint kept in the CSS background); buttons get a soft
+  gradient-and-glow hover in brand colours with labels always visible; the AI follow-up packages are a tabbed
+  switcher on Pricing and Services; the closing call to action moved into a new footer set over rising ridges
+  (fifth motion moment), replacing the separate final-CTA sections. No new npm packages (the snippets assumed
+  shadcn, Radix, motion and icon libraries; built natively instead).
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
   notes.
 
@@ -48,6 +54,11 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Hero photo licences — founders will handle closer to launch (`docs/hero-image-sources.md`). Not blocking.
 - [x] Slightly soft largest cards on retina laptops (~736 px source images) accepted by the founders.
 - [ ] Confirm the licence of the `hero section 1` component source (copied from a component gallery) before launch.
+- [ ] Confirm the licences of the other component sources adapted on 28 Nov (`button.md`, `cta.md` "Meadow Rise
+      Footer", `price component.md` "Pricing 7") before launch.
+- [ ] Check the hero corridor's 3D perspective in a real browser: headless test browsers on this machine draw it
+      flat (its computed 3D transforms are correct; the old build renders the same way there).
+- [ ] Real-device check of the footer ridges (painting time and battery on a mid-range Android).
 - [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
 
 ## Placeholders in the build

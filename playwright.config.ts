@@ -32,8 +32,6 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
-    // Headless Chromium has no GPU; SwiftShader gives the WebGL hero something to render with.
-    launchOptions: { args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] },
   },
   projects: [
     {

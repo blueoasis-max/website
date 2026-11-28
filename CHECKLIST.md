@@ -10,6 +10,8 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 ## 2. Accounts and settings (you)
 
+- [ ] Look at the new hero, buttons, pricing tabs and footer in your own browser (the hero corridor should look
+      3D; headless test browsers here draw it flat)
 - [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
 - [ ] Google Sheet: finish the small tests you mentioned
@@ -34,6 +36,8 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] First Insights article (whenever you have one)
 - [ ] Designer's original vector logo, if one exists
 - [ ] Hero photo licences cleared, or photos replaced
+- [ ] Licences of the component sources you supplied (hero section 1, button, cta "Meadow Rise Footer", price
+      component "Pricing 7")
 
 ## 4. Legal (you)
 

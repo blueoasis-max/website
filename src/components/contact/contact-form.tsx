@@ -112,7 +112,7 @@ export function ContactForm() {
             <p>{FORM_STATUS.notConfigured}</p>
             <a
               href={state.mailto}
-              className="mt-4 inline-flex min-h-12 items-center justify-center rounded-brand bg-btn px-6 font-semibold text-btn-ink hover:bg-btn/88"
+              className="bo-btn bo-btn-primary mt-4 inline-flex min-h-12 items-center justify-center rounded-brand bg-btn px-6 font-semibold text-btn-ink"
             >
               {FORM_STATUS.notConfiguredButton}
             </a>

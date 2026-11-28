@@ -4,15 +4,17 @@ import type { ComponentProps } from "react";
 export type ButtonVariant = "primary" | "secondary" | "primaryOnDark" | "secondaryOnDark";
 
 const BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-brand px-6 text-center text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60";
+  "bo-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-brand px-6 text-center text-base font-semibold disabled:cursor-not-allowed disabled:opacity-60";
 
+// The hover and focus effect (a soft gradient fill with a glow beneath, adapted
+// from button.md) lives in globals.css under .bo-btn; each variant sets its colours.
 const VARIANTS: Record<ButtonVariant, string> = {
   // Follow the site theme (Oasis Blue by day, white by night).
-  primary: "bg-btn text-btn-ink hover:bg-btn/88",
-  secondary: "border border-btn2 text-btn2 hover:bg-alt",
-  // Always on the dark hero water.
-  primaryOnDark: "bg-white text-primary hover:bg-mist",
-  secondaryOnDark: "border border-white/80 text-white hover:bg-white/10",
+  primary: "bo-btn-primary bg-btn text-btn-ink",
+  secondary: "bo-btn-secondary border border-btn2 text-btn2",
+  // Always on the dark hero background.
+  primaryOnDark: "bo-btn-primary-on-dark bg-white text-primary",
+  secondaryOnDark: "bo-btn-secondary-on-dark border border-white/80 text-white",
 };
 
 export function buttonClasses(variant: ButtonVariant = "primary", className = "") {

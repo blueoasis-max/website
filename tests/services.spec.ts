@@ -17,7 +17,9 @@ test.describe("services page", () => {
   test("switcher tabs work by click and keyboard, and the illustration follows", async ({ page }) => {
     await page.goto("/services");
     const tablist = page.getByRole("tablist", { name: "Growth retainer areas" });
-    const panel = page.getByRole("tabpanel");
+    // The page also has the AI follow-up package tabs, so find this switcher's own panel.
+    const panelId = await tablist.getByRole("tab").first().getAttribute("aria-controls");
+    const panel = page.locator(`[id="${panelId}"]`);
 
     await expect(tablist.getByRole("tab", { name: "Strategy" })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator('.bo-ill[data-area="strategy"]')).toHaveAttribute("data-active", "true");

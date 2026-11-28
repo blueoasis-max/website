@@ -1,11 +1,10 @@
 // WCAG 2.1 contrast checks for the brand colours, every site theme palette
-// (each minute of the Lagos day, plus the Light and Dark choices) and the hero
-// text over the water. Run: npm run check:contrast
+// (each minute of the Lagos day, plus the Light and Dark choices), the button hover
+// gradients, and the hero text over the hero background. Run: npm run check:contrast
 import {
+  HERO_HIGHLIGHT,
   HERO_KEYS,
-  RIPPLE_GLINT,
   STAGE_PALETTES,
-  WATER_HIGHLIGHT,
   blendAt,
   familyAtMinute,
 } from "../src/lib/lagos-time.ts";
@@ -81,22 +80,39 @@ for (const [stage, tk] of Object.entries(SITE_TOKENS)) {
   console.log(`info  ${stage.padEnd(5)}  ink/bg ${ratio(tk.ink, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/alt ${ratio(tk.link, tk.alt).toFixed(2)}  button ${ratio(tk.btnInk, tk.btn).toFixed(2)}`);
 }
 
-// Brightest point the hero water can reach: base + highlight + ripple glints.
-const brightest = (p) =>
-  p.base.map((v, i) => Math.min(255, v + p.light[i] * (WATER_HIGHLIGHT + RIPPLE_GLINT) * p.glow));
+// Button hover (globals.css, .bo-btn): the gradient's far end mixes in Oasis Aqua.
+const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
+console.log("\nButton hover gradients: worst case across every palette");
+const hoverPairs = [
+  { what: "primary button text on its hover gradient", fg: (t) => t.site.btnInk, bg: (t) => mix(t.site.btn, C.accent, 0.2) },
+  { what: "secondary button text on its hover gradient", fg: (t) => t.site.btn2, bg: (t) => mix(t.site.alt, C.accent, 0.15) },
+];
+for (const p of hoverPairs) {
+  let worst = { r: Infinity, label: "" };
+  for (const { label, t } of themes) {
+    const r = ratio(p.fg(t), p.bg(t));
+    if (r < worst.r) worst = { r, label };
+  }
+  row(`${p.what} — worst at ${worst.label}`, worst.r, 4.5);
+}
+row("Oasis Blue text on the hero's white button, hover end", ratio(C.primary, mix(C.white, C.accent, 0.2)), 4.5);
 
-console.log("\nHero text over the water, every 10 minutes (worst case, before the text scrim)");
+// Brightest point of the hero background: base + the light highlight + the warm dusk tint.
+const brightest = (p) => mix(mix(p.base, p.light, HERO_HIGHLIGHT), p.warm, p.warmAmt);
+
+console.log("\nHero text over the hero background, every 10 minutes (worst case, before the text scrim)");
 let worstWhite = { r: Infinity };
 let worstMist = { r: Infinity };
 for (let m = 0; m < 1440; m += 10) {
   const bg = brightest(blendAt(m, HERO_KEYS, STAGE_PALETTES));
-  const w = ratio(C.white, bg);
+  // The hero's outlined button fills with up to 24% Aqua on hover, so check white on that too.
+  const w = Math.min(ratio(C.white, bg), ratio(C.white, mix(bg, C.accent, 0.24)));
   const s = ratio(C.mist, bg);
   if (w < worstWhite.r) worstWhite = { r: w, m };
   if (s < worstMist.r) worstMist = { r: s, m };
 }
 row(`White hero text and secondary button, worst at ${hhmm(worstWhite.m)} Lagos`, worstWhite.r, 4.5);
-console.log(`info  Mist on the water, worst at ${hhmm(worstMist.m)} Lagos: ${worstMist.r.toFixed(2)} (so hero body text uses white)`);
+console.log(`info  Mist on the hero background, worst at ${hhmm(worstMist.m)} Lagos: ${worstMist.r.toFixed(2)} (so hero body text uses white)`);
 row("Oasis Blue text on the hero's white primary button", ratio(C.primary, C.white), 4.5);
 
 if (failed) {

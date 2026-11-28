@@ -36,14 +36,6 @@ export function PackageSummary({
   );
 }
 
-export const AI_SUMMARY: Item[] = PRICING.aiPackages.map((p) => ({
-  id: p.id,
-  name: p.name,
-  note: p.priceNote ?? p.billing,
-  price: p.price,
-  packageName: `AI follow-up — ${p.name}`,
-}));
-
 export const RETAINER_SUMMARY: Item[] = PRICING.retainers.tiers.map((t) => ({
   id: t.id,
   name: t.name,

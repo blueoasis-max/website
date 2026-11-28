@@ -9,34 +9,31 @@ import { HERO_CHIPS } from "@/content/ask-oasis";
 import { HOME_HERO } from "@/content/home";
 import type { HeroImageSets } from "@/content/hero-images";
 import { STAGE_PALETTES, type Stage } from "@/lib/lagos-time";
-import { useMotionPreference } from "@/lib/motion";
 import { heroCssVars } from "@/lib/theme";
 import { useResolvedTheme } from "@/lib/use-theme";
 import { ImageCorridor } from "./image-corridor";
-import { RippleField } from "./ripple-field";
-
-export type HeroVariant = "combined" | "ripple" | "stream";
 
 const CARDS = 9;
 const SPEED = 34;
 
 type Props = {
   images: HeroImageSets;
-  variant?: HeroVariant;
   /** Fixes the Lagos time stage (for previews). Follows the site theme when omitted. */
   stage?: Stage;
 };
 
 const STAGE_SET: Record<Stage, "day" | "night"> = { dawn: "day", day: "day", dusk: "night", night: "night" };
 
-export function HomeHero({ images, variant = "combined", stage }: Props) {
+/**
+ * The Home hero (build document, section 6, moment 1): the photo corridor
+ * flowing out of the ring O, on a calm blue background coloured by the Lagos
+ * time of day. Adapted from "hero section 1.md".
+ */
+export function HomeHero({ images, stage }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
-  const sourceRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const askRef = useRef<HTMLDivElement>(null);
   const theme = useResolvedTheme();
-  const palette = stage ? STAGE_PALETTES[stage] : (theme?.hero ?? STAGE_PALETTES.day);
-  const { motionAllowed } = useMotionPreference();
 
   // Normally the hero inherits its colours and photo set from <html> (set by
   // the theme). A fixed preview stage overrides both locally.
@@ -59,7 +56,7 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
     const section = sectionRef.current;
     const content = contentRef.current;
     const ask = askRef.current;
-    if (!section || !content || !ask || variant === "ripple") return;
+    if (!section || !content || !ask) return;
     const wide = window.matchMedia("(min-width: 1024px)");
     const update = () => {
       if (!wide.matches) return section.style.removeProperty("--axis");
@@ -77,10 +74,8 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
       ro.disconnect();
       wide.removeEventListener("change", update);
     };
-  }, [variant]);
+  }, []);
 
-  const showRipple = variant !== "stream";
-  const showStream = variant !== "ripple";
   const copy = HOME_HERO;
 
   return (
@@ -91,19 +86,8 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_50%_100%,rgb(var(--hero-light)/0.18),transparent_60%),radial-gradient(90%_70%_at_50%_0%,rgb(var(--hero-deep)),transparent_70%)]"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(130%_70%_at_50%_100%,rgb(var(--hero-warm)/var(--hero-warm-amt)),transparent_70%),radial-gradient(120%_80%_at_50%_100%,rgb(var(--hero-light)/0.18),transparent_60%),radial-gradient(90%_70%_at_50%_0%,rgb(var(--hero-deep)),transparent_70%)]"
       />
-      {showRipple ? (
-        <RippleField
-          palette={palette}
-          animate={motionAllowed}
-          hostRef={sectionRef}
-          sourceRef={showStream ? sourceRef : undefined}
-          sourceEvery={showStream ? SPEED / CARDS : 0}
-          className="absolute inset-0 -z-10"
-        />
-      ) : null}
-
       <div
         ref={contentRef}
         className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-28 text-center sm:px-8 lg:pt-[clamp(6.5rem,13vh,10rem)]"
@@ -136,19 +120,17 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
         </div>
       </div>
 
-      {showStream ? (
-        <ImageCorridor
-          sets={images}
-          cards={CARDS}
-          speed={SPEED}
-          className="bo-hero-corridor -mx-[25%] mt-4 h-[78vw] max-h-[420px] min-h-[260px] w-[150%] max-lg:[--axis:50%] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:w-full"
-          source={
-            <div ref={sourceRef} className="relative grid place-items-center">
-              <RingIcon title={null} className="w-[clamp(20px,3.2cqw,46px)] text-white drop-shadow-[0_0_18px_rgb(var(--hero-light)/0.55)]" />
-            </div>
-          }
-        />
-      ) : null}
+      <ImageCorridor
+        sets={images}
+        cards={CARDS}
+        speed={SPEED}
+        className="bo-hero-corridor -mx-[25%] mt-4 h-[78vw] max-h-[420px] min-h-[260px] w-[150%] max-lg:[--axis:50%] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:w-full"
+        source={
+          <div className="relative grid place-items-center">
+            <RingIcon title={null} className="w-[clamp(20px,3.2cqw,46px)] text-white drop-shadow-[0_0_18px_rgb(var(--hero-light)/0.55)]" />
+          </div>
+        }
+      />
 
       <div ref={askRef} className="relative z-10 mx-auto mt-auto w-full max-w-3xl px-4 pt-6 pb-6 sm:px-8 lg:pb-8">
         <AskBar tone="hero" source="hero" chips={HERO_CHIPS} fallback={<AskOasisComingSoon />} />

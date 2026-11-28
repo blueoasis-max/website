@@ -26,9 +26,12 @@ export const STAGE_PALETTES: Record<Stage, Palette> = {
   night: { deep: [6, 18, 40], base: [11, 31, 63], light: [70, 132, 224], warm: [0, 0, 0], warmAmt: 0, glow: 1.25 },
 };
 
-/** How strongly the water's highlights and ripple glints add `light` (times `glow`). */
-export const WATER_HIGHLIGHT = 0.12;
-export const RIPPLE_GLINT = 0.07;
+/**
+ * The hero background: `base`, a soft `light` highlight rising from the bottom at this
+ * strength, and (from 17:00) the warm dusk tint at `warmAmt`. Must match the gradients
+ * on the hero section in src/components/hero/home-hero.tsx; check-contrast uses it.
+ */
+export const HERO_HIGHLIGHT = 0.18;
 
 /**
  * Hero minute-of-day anchors (Lagos time). Between two anchors of the same

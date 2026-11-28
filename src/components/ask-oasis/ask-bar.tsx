@@ -81,8 +81,8 @@ export function AskBar({ tone, source, chips, fallback, className = "" }: Props)
         <button
           type="submit"
           disabled={busy || !text.trim()}
-          className={`min-h-10 shrink-0 rounded-[6px] px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
-            onDark ? "bg-white text-primary hover:bg-mist" : "bg-btn text-btn-ink hover:bg-btn/88"
+          className={`bo-btn min-h-10 shrink-0 rounded-[6px] px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
+            onDark ? "bo-btn-primary-on-dark bg-white text-primary" : "bo-btn-primary bg-btn text-btn-ink"
           }`}
         >
           {busy ? ASK_OASIS.sending : ASK_OASIS.send}

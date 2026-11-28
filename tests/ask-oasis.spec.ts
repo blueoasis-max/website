@@ -182,6 +182,8 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
   test("the pricing ask bar and the \"?\" prompts open answers in Ask Oasis", async ({ page }) => {
     await page.goto("/pricing");
     await expect(page.getByText("Common questions")).toHaveCount(0);
+    // The fees prompt sits beside the Care plan, one of the package tabs.
+    await page.getByRole("tab", { name: /Care plan/ }).click();
     await page.getByRole("link", { name: "Who pays WhatsApp and SMS fees?" }).first().click();
     const panel = page.getByRole("dialog", { name: "Ask Oasis" });
     await expect(panel).toBeVisible();

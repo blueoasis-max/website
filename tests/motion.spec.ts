@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 // Runs in the "motion-*" projects, after everything else and one browser at a
-// time: animated WebGL and 3D layers in a software-rendered browser are slow
+// time: animated 3D layers and canvases in a software-rendered browser are slow
 // (real devices draw them on the GPU).
 test.use({ motion: "on" });
 test.describe.configure({ timeout: 120_000 });
@@ -50,7 +50,7 @@ test("Watch it work advances step by step as the visitor scrolls", async ({ page
 
 test("a blue ripple covers the page on navigation, then clears", async ({ page }) => {
   await page.goto("/about");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Pricing" }).click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Pricing", exact: true }).click();
   await expect(page.locator(".bo-ripple")).toBeAttached();
   await expect(page).toHaveURL(/\/pricing$/);
   await expect(page.locator(".bo-ripple")).toHaveCount(0, { timeout: 6000 });
@@ -62,17 +62,37 @@ test("booking buttons and same-page links never trigger the ripple", async ({ pa
   await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Add-ons" }).click();
   await expect(page).toHaveURL(/\/services#add-ons$/);
   await expect(page.locator(".bo-ripple")).toHaveCount(0);
-  await page.getByRole("main").getByRole("link", { name: "Book a free strategy call" }).last().click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Book a free strategy call" }).click();
   await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
   await expect(page.locator(".bo-ripple")).toHaveCount(0);
+});
+
+test("the footer ridges and headline rise in when the footer comes into view", async ({ page }) => {
+  await page.goto("/about");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toHaveClass(/rf-armed/);
+  await expect(footer).not.toHaveClass(/rf-in/);
+  await footer.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  // The reveal waits for the ridges to finish painting (spread over frames).
+  await expect(footer).toHaveClass(/rf-in/, { timeout: 30_000 });
+  await expect(footer.getByText("Strategy first.")).toBeVisible();
 });
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
+  test("the footer is shown still, with nothing hidden for an entrance", async ({ page }) => {
+    await page.goto("/about");
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).not.toHaveClass(/rf-armed/);
+    await expect(footer.getByText("Strategy first.")).toBeVisible();
+  });
+
   test("page changes are instant, with no ripple", async ({ page }) => {
     await page.goto("/about");
-    await page.getByRole("contentinfo").getByRole("link", { name: "Pricing" }).click();
+    await page.getByRole("contentinfo").getByRole("link", { name: "Pricing", exact: true }).click();
     await expect(page).toHaveURL(/\/pricing$/);
     await expect(page.locator(".bo-ripple")).toHaveCount(0);
   });

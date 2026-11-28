@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { FinalCta } from "@/components/home/proof-and-cta";
 import { Container, Eyebrow } from "@/components/ui/layout";
 import type { InsightPost } from "@/content/insights";
 
@@ -35,7 +34,6 @@ export function ArticleLayout({ post, children }: { post: InsightPost; children:
           {children}
         </Container>
       </article>
-      <FinalCta source={`insights-${post.slug}`} />
     </main>
   );
 }
