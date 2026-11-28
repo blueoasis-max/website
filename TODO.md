@@ -102,8 +102,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 ## Still to build (blocked on decisions)
 
 - **Phase 10 — Integrations:** built; waiting for account keys (`SETUP-INTEGRATIONS.md`). Still to do once keys
-  exist: a real end-to-end test of each service, the Resend domain DNS records (needs approval), and the Cal.com
-  webhook on the deployed site.
+  exist: a real end-to-end test of Cal.com and GA4, and the Cal.com webhook on the deployed site. Contact form
+  tested end to end on 28 Nov: Resend domain verified (EU region, records added via Namecheap; Zoho MX untouched),
+  sender `Blue Oasis <blueoasis@blueoasis.me>`, enquiry email, visitor confirmation and Google Sheet row all arrived.
 - **Phase 11 — Ask Oasis:** built and tested against a mock of the Claude API (`tests/ask-oasis.spec.ts`). Still to
   do once a key exists: try it with the real model (answer quality, tone, Growth check recommendations, refusal
   handling), then set `STATUS.askOasisLive` to true. Not yet built: a cross-instance rate limit (the limit is per
@@ -134,8 +135,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [x] Remove `/lab/styleguide` (removed 28 Nov; `/lab/` stays blocked in `robots.txt`).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
-- [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, Resend email +
-      confirmation, Google Sheet rows, GA4 events after consent, Ask Oasis with the real model).
+- [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, GA4 events after
+      consent, Ask Oasis with the real model). Done 28 Nov: Resend email + confirmation, Google Sheet rows.
 - [ ] Anthropic Console spend limit set before Ask Oasis goes live.
 - [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
