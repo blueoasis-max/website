@@ -1,63 +1,55 @@
 export type RGB = readonly [number, number, number];
 
-/**
- * Stages of the Lagos day (Blue_Oasis_Colours.md, section 4). Dawn, day and dusk
- * use the day palette ("Desert Dusk"); evening and night use the night palette
- * ("Desert Night"). The switch between the two is at 06:30 and 18:30.
- */
-export type Stage = "dawn" | "day" | "dusk" | "evening" | "night";
+export type Stage = "dawn" | "day" | "dusk" | "night";
 
 export type StageKeys = ReadonlyArray<readonly [number, Stage]>;
 
-/**
- * Hero background colours: the page ground (`base`) and a soft glow rising from
- * the bottom edge (`glow` at strength `glowAmt`), as Blue_Oasis_Colours.md
- * describes for the hero: blue water by day, a tangerine dusk glow, a faint ember
- * glow in early night, and Sky Blue "moonlight on water" at night. Must match the
- * gradient on the hero section in src/components/hero/home-hero.tsx;
- * check-contrast uses it.
- */
+/** Hero water colours. */
 export type Palette = {
+  deep: RGB;
   base: RGB;
-  glow: RGB;
-  glowAmt: number;
-};
-
-const SAND: RGB = [243, 230, 211];
-const MIDNIGHT: RGB = [11, 31, 63];
-/** Sand blended a little toward white: the softer, paler morning. */
-export const DAWN_SAND: RGB = [248, 240, 229];
-/** Sand deepened slightly for late afternoon. */
-export const DUSK_SAND: RGB = [238, 222, 199];
-
-export const STAGE_PALETTES: Record<Stage, Palette> = {
-  dawn: { base: DAWN_SAND, glow: [59, 120, 208], glowAmt: 0.08 },
-  day: { base: SAND, glow: [59, 120, 208], glowAmt: 0.12 },
-  dusk: { base: DUSK_SAND, glow: [255, 122, 61], glowAmt: 0.2 },
-  evening: { base: MIDNIGHT, glow: [255, 138, 76], glowAmt: 0.15 },
-  night: { base: MIDNIGHT, glow: [111, 168, 255], glowAmt: 0.14 },
+  light: RGB;
+  warm: RGB;
+  warmAmt: number;
+  glow: number;
 };
 
 /**
- * Minute-of-day anchors (Lagos time), shared by the site colours and the hero.
- * Between two anchors of the same stage the colours hold; between different
- * stages of the same family they blend (dawn → day 07:30–08:30, day → dusk
- * 16:30–17:30, evening → night 19:00–20:00). Between families (06:30 and
- * 18:30) they switch, with a short fade, because no blend from a light page to
- * a dark one keeps text at WCAG AA contrast.
+ * Hero water colours for each stage of the Lagos day. White hero text must
+ * stay readable on every one of these, including the blends between them;
+ * `npm run check:contrast` verifies that.
  */
-export const STAGE_KEYS: StageKeys = [
+export const STAGE_PALETTES: Record<Stage, Palette> = {
+  dawn: { deep: [6, 48, 120], base: [18, 76, 164], light: [170, 200, 240], warm: [0, 0, 0], warmAmt: 0, glow: 0.7 },
+  day: { deep: [0, 52, 130], base: [0, 74, 173], light: [150, 190, 240], warm: [0, 0, 0], warmAmt: 0, glow: 1 },
+  dusk: { deep: [6, 32, 86], base: [14, 54, 128], light: [120, 160, 230], warm: [214, 140, 96], warmAmt: 0.22, glow: 1 },
+  night: { deep: [6, 18, 40], base: [11, 31, 63], light: [70, 132, 224], warm: [0, 0, 0], warmAmt: 0, glow: 1.25 },
+};
+
+/**
+ * The hero background: `base`, a soft `light` highlight rising from the bottom at this
+ * strength, and (from 17:00) the warm dusk tint at `warmAmt`. Must match the gradients
+ * on the hero section in src/components/hero/home-hero.tsx; check-contrast uses it.
+ */
+export const HERO_HIGHLIGHT = 0.18;
+
+/**
+ * Hero minute-of-day anchors (Lagos time). Between two anchors of the same
+ * stage the palette holds; between different stages it blends. Stage windows
+ * follow the build document: dawn 06:30–08:00, day 08:00–17:00, dusk 17:00–18:30,
+ * night 18:30–06:30, with each blend centred on the boundary. The hero is always dark, so it can
+ * blend continuously all day.
+ */
+export const HERO_KEYS: StageKeys = [
   [0, "night"],
-  [389, "night"],
-  [390, "dawn"],
+  [360, "night"],
+  [420, "dawn"],
   [450, "dawn"],
   [510, "day"],
   [990, "day"],
   [1050, "dusk"],
-  [1109, "dusk"],
-  [1110, "evening"],
-  [1140, "evening"],
-  [1200, "night"],
+  [1080, "dusk"],
+  [1140, "night"],
   [1440, "night"],
 ];
 

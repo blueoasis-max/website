@@ -34,7 +34,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
         ))}
       </dl>
       {study.quote ? (
-        <figure className="mt-6 border-l-4 border-heading pl-5">
+        <figure className="mt-6 border-l-4 border-btn pl-5">
           <blockquote className="text-lg">“{study.quote.text}”</blockquote>
           <figcaption className="mt-2 text-sm text-muted">
             {study.quote.name}, {study.quote.role}

@@ -26,7 +26,9 @@ import { useResolvedTheme } from "@/lib/use-theme";
  *   stock images, and their backs show the ring O instead of "View Details"
  *   (the cards don't link anywhere).
  * - With reduced motion or Pause, the finished arc is shown still.
- * - Colours follow the site theme (Blue_Oasis_Colours.md).
+ * - Brand colours (build document, section 5) following the site theme: the page
+ *   ground (white by day, Deep Navy at night) with a faint glow in the heading
+ *   colour (Oasis Blue water by day, white moonlight at night).
  * - The layout is measured so nothing overlaps (founders, 28 November 2026):
  *   the opening line is sized to fit inside the ring, "Scroll to explore" sits
  *   below it, and the arc is placed under the headline and buttons (with
@@ -59,15 +61,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), h
 /** Rounded so the server and the browser write the same transform (no hydration mismatch). */
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
-/**
- * Hero glow (Blue_Oasis_Colours.md, section 4), over the page ground: a soft glow
- * rising from the bottom edge — blue water by day, a tangerine glow at dusk, a faint
- * ember in early night and Sky Blue moonlight at night. Values come from the theme
- * (--hero-base, --hero-glow, --hero-glow-amt; STAGE_PALETTES in src/lib/lagos-time.ts).
- */
+/** Hero glow over the page ground, rising from the bottom edge in the heading colour. */
 const HERO_GLOW: CSSProperties = {
-  background:
-    "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--hero-glow) calc(var(--hero-glow-amt) * 100%), transparent), transparent 70%)",
+  background: "radial-gradient(130% 70% at 50% 100%, color-mix(in srgb, var(--color-heading) 10%, transparent), transparent 70%)",
 };
 
 /** When the cards close into the ring, two rings of water spread out from it, once. */
@@ -359,12 +355,12 @@ export function HomeHero({ images }: Props) {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative bg-[var(--hero-base)] [overflow:clip]"
+      className="relative bg-bg [overflow:clip]"
       style={{ height: still ? undefined : `calc(max(100svh - var(--hdr, 0px), 600px) + ${TRACK}px)` }}
     >
       <div
         ref={containerRef}
-        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden bg-[var(--hero-base)]"
+        className="sticky top-[var(--hdr,0px)] h-[calc(100svh-var(--hdr,0px))] min-h-[600px] w-full overflow-hidden bg-bg"
       >
         {/* The glow (water by day, moonlight at night); it fades into the page colour at the end. */}
         <motion.div aria-hidden="true" className="absolute inset-0" style={{ ...HERO_GLOW, opacity: still ? 1 : glowOpacity }} />

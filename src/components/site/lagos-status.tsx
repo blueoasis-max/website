@@ -27,7 +27,7 @@ export function LagosStatus({ className = "" }: { className?: string }) {
 
   return (
     <p className={className}>
-      <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-accent align-middle night:bg-highlight" />
+      <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-accent align-middle" />
       {message ?? (
         <>
           It&apos;s <time>{hhmm(minute)}</time> in Lagos, Nigeria

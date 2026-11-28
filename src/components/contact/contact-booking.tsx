@@ -22,7 +22,7 @@ export function ContactBooking() {
         <p className="max-w-2xl text-lg leading-relaxed">{copy.bookingNotLive}</p>
         <a
           href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Free strategy call")}`}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-brand border border-outline px-6 font-semibold text-outline hover:bg-bg"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-brand border border-btn2 px-6 font-semibold text-btn2 hover:bg-bg"
         >
           Email {CONTACT.email}
         </a>

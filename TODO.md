@@ -49,14 +49,11 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   calculator removed from Home and Services, "Watch it work" removed from Services (Home keeps it until the founders'
   video arrives); the About founders section removed; the OASIS values and Services "How it works" animate once.
   New packages: `motion` and `lucide-react` (both named in the founders' component files).
-- Founders' feedback (28 Nov) applied: accents toned down (filled buttons Oasis Blue by day, Sand by night;
-  Tangerine/Ember for small details only; amendment noted at the top of `Blue_Oasis_Colours.md`), Ask Oasis
-  restyled as a chat window (inline and panel), hero layout made overlap-free, and a ripple ending added to the hero.
-- Colour system replaced by `Blue_Oasis_Colours.md` (Option B, "Desert Dusk" by day, "Desert Night" by night;
-  approved 28 Nov): semantic tokens in `src/lib/theme.ts` and `globals.css`, the Lagos-time switch kept at 06:30 and
-  18:30 (stages dawn / day / dusk by day, early night / night by night), hero, Ask Oasis, buttons, logo, Cal.com
-  colours, sharing image and theme-color updated; Mist Blue and Oasis Aqua retired. The colours file's ripple-hero
-  section was applied to the current scroll-morph hero as a background glow (the water hero no longer exists).
+- Colours back to the original brand palette (founders, 28 Nov): the trial `Blue_Oasis_Colours.md` system ("Desert
+  Dusk" / "Desert Night", adopted and toned down earlier the same day) was reverted. Buttons keep the brand colours at
+  rest and show button.md's blue gradient (#56CCF2 → #2F80ED) on hover/focus with a deep navy label; the footer hills
+  are brand blues instead of green (`src/lib/footer-palettes.ts`); the hero uses the page ground with a faint glow.
+  Kept from the same day: Ask Oasis as a chat window, the overlap-free hero, the ring ripple and the ripple ending.
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
   notes.
 
@@ -75,10 +72,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Watch it work: rebuild the animation to match the founders' video once it arrives.
 - [ ] Real-device check of the new hero (it re-renders 20 cards per frame while morphing) and the footer hills
       (painting time and battery on a mid-range Android).
-- [ ] Decide whether the pricing switcher, contact form and footer should also take the new colour system
-      (`Blue_Oasis_Colours.md`); they keep the founders' component colours for now. The hero already follows it.
-- [ ] Optional from `Blue_Oasis_Colours.md`: make "Watch it work" a filled panel (Navy by day, Oasis Blue by night)
-      and use the error/success colours in forms once the form takes the new colours.
+- [ ] Decide later whether the pricing switcher and contact form should take the brand colours (they keep the
+      founders' component colours for now).
 - [ ] Test on real phones (Android mid-range and iPhone) for smoothness and battery use.
 
 ## Placeholders in the build

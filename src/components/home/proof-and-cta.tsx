@@ -10,7 +10,7 @@ export function ProofSection() {
         <Eyebrow id="proof-title">{copy.eyebrow}</Eyebrow>
         <dl className="mt-8 grid gap-10 sm:grid-cols-2">
           {copy.items.map((item) => (
-            <div key={item.figure} className="border-t-2 border-heading pt-6">
+            <div key={item.figure} className="border-t-2 border-btn pt-6">
               <dt className="font-heading text-4xl font-bold text-heading">{item.figure}</dt>
               <dd className="mt-3 max-w-md text-lg leading-relaxed">{item.label}</dd>
             </div>

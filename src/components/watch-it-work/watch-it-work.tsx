@@ -87,7 +87,7 @@ export function WatchItWork({ id = "watch-it-work", tone = "base" }: { id?: stri
                 data-step={i}
                 aria-current={story && i === shown ? "step" : undefined}
                 className={`border-l-2 py-8 pl-6 transition-colors duration-500 sm:pl-8 ${story ? "min-h-[45vh] lg:min-h-[55vh]" : ""} ${
-                  !story || i === shown ? "border-heading" : "border-line"
+                  !story || i === shown ? "border-btn" : "border-line"
                 }`}
               >
                 <p className="font-heading text-sm font-semibold text-muted">Step {i + 1}</p>
@@ -110,7 +110,7 @@ function Phone({ shown, typing, animate }: { shown: number; typing: boolean; ani
       aria-label="Example conversation on a phone"
       className="mx-auto w-full max-w-[22rem] overflow-hidden rounded-[2rem] border-[6px] border-navy bg-white text-navy shadow-xl"
     >
-      <div className="flex items-center gap-3 border-b border-sand bg-sand/60 px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-mist bg-mist/60 px-4 py-3">
         <span className="grid size-9 place-items-center rounded-full bg-primary text-white">
           <RingIcon title={null} className="size-4" />
         </span>
@@ -130,11 +130,11 @@ function Phone({ shown, typing, animate }: { shown: number; typing: boolean; ani
           return (
             <li key={i} className={`bo-msg flex shrink-0 flex-col ${align}`} data-animate={animate ? "true" : undefined}>
               {m.from === "event" ? (
-                <span className="rounded-full bg-sand px-3 py-1.5 text-xs font-semibold text-primary">{m.text}</span>
+                <span className="rounded-full bg-mist px-3 py-1.5 text-xs font-semibold text-primary">{m.text}</span>
               ) : (
                 <span
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] leading-snug ${
-                    m.from === "customer" ? "rounded-br-sm bg-primary text-white" : "rounded-bl-sm bg-sand text-navy"
+                    m.from === "customer" ? "rounded-br-sm bg-primary text-white" : "rounded-bl-sm bg-mist text-navy"
                   }`}
                 >
                   <span className="sr-only">{m.from === "customer" ? "Customer: " : "AI assistant: "}</span>
@@ -148,7 +148,7 @@ function Phone({ shown, typing, animate }: { shown: number; typing: boolean; ani
         {typing ? (
           <li className="flex shrink-0 items-start">
             <span className="sr-only">AI assistant is typing</span>
-            <span className="flex gap-1 rounded-2xl rounded-bl-sm bg-sand px-4 py-3.5" aria-hidden="true">
+            <span className="flex gap-1 rounded-2xl rounded-bl-sm bg-mist px-4 py-3.5" aria-hidden="true">
               <span className="bo-dot size-2 rounded-full bg-[#3d4f6b]" />
               <span className="bo-dot size-2 rounded-full bg-[#3d4f6b] [animation-delay:150ms]" />
               <span className="bo-dot size-2 rounded-full bg-[#3d4f6b] [animation-delay:300ms]" />

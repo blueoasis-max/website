@@ -11,14 +11,14 @@ import type { ChatMessage } from "./ask-oasis-provider";
 /**
  * The chat building blocks shared by the inline Ask Oasis window (Home, Pricing)
  * and the chat panel: the assistant's avatar, message bubbles and the composer.
- * Colours: Blue_Oasis_Colours.md, section 5, rule 6 — a white panel (Night
- * Surface at night), the visitor's bubbles in Sand (#1D3765 at night) on the
- * right, the assistant's in white with a navy border on the left.
+ * Brand colours (build document, section 5): a white panel (deep blue at
+ * night), the visitor's bubbles in Mist Blue on the right, the assistant's on
+ * the panel colour with a navy border on the left.
  */
 
 export function AssistantAvatar({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full bg-bubble text-heading ${className}`}>
+    <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full bg-alt text-heading ${className}`}>
       <RingIcon title={null} className="size-4" />
     </span>
   );
@@ -56,7 +56,7 @@ export function AssistantBubble({ children, className = "" }: { children: ReactN
 export function VisitorBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-end">
-      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-bubble px-3.5 py-2.5 text-sm leading-relaxed text-ink">
+      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-alt px-3.5 py-2.5 text-sm leading-relaxed text-ink">
         {children}
       </div>
     </div>
@@ -90,7 +90,7 @@ export function ChatThread({
                 type="button"
                 disabled={busy}
                 onClick={() => onChip(c.question)}
-                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-left text-sm font-semibold text-heading hover:bg-bubble disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-left text-sm font-semibold text-heading hover:bg-alt disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {c.label}
               </button>
@@ -184,7 +184,7 @@ export function Composer({
         <button
           type="submit"
           disabled={busy || !value.trim()}
-          className="bo-btn bo-btn-primary grid size-10 shrink-0 place-items-center rounded-full bg-cta text-cta-ink disabled:cursor-not-allowed disabled:opacity-50"
+          className="bo-btn bo-btn-primary grid size-10 shrink-0 place-items-center rounded-full bg-btn text-btn-ink disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ArrowUp aria-hidden="true" className="size-5" strokeWidth={2.25} />
           <span className="sr-only">{busy ? ASK_OASIS.sending : ASK_OASIS.send}</span>
@@ -227,7 +227,7 @@ export function ChatComingSoon({
           disabled
           placeholder={placeholder}
           status={
-            <span className="shrink-0 self-center rounded-full bg-bubble px-3 py-2 text-sm font-semibold text-heading">
+            <span className="shrink-0 self-center rounded-full bg-alt px-3 py-2 text-sm font-semibold text-heading">
               <span className="sr-only">{label}: </span>
               {status}
             </span>

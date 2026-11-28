@@ -7,6 +7,8 @@ import { FullLogo } from "@/components/brand/logo";
 import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { PauseToggle } from "@/components/motion/pause-toggle";
 import { CONTACT, CTA, FOOTER_CTA, LEGAL_NAV, NAV, POSITIONING_LINE, SOCIALS } from "@/content/site";
+import { FOOTER_DAY, FOOTER_NIGHT } from "@/lib/footer-palettes";
+import { useResolvedTheme } from "@/lib/use-theme";
 import { LagosStatus } from "./lagos-status";
 import MeadowRiseFooter, { type MeadowSocial, type MeadowSocialIcon } from "./meadow-rise-footer";
 
@@ -26,7 +28,9 @@ function sourceFor(pathname: string) {
 /**
  * The site footer, with the closing call to action: the founders' "Meadow Rise
  * Footer" (cta.md), used as is (build document, section 6, motion moment 5).
- * Green hills by day, a moonlit range in the dark theme. Blue Oasis content
+ * Its hills are in brand colours (founders, 28 November 2026, instead of the
+ * component's green): Mist to Oasis Blue to Deep Navy by day, a moonlit blue range
+ * at night (src/lib/footer-palettes.ts). Blue Oasis content
  * comes from src/content/site.ts. The newsletter signup is off: there is no
  * newsletter or sign-up list yet (turn on with `newsletter` and `onSubscribe`).
  */
@@ -34,6 +38,7 @@ export function SiteFooter() {
   const pathname = usePathname();
   const { open } = useBooking();
   const source = sourceFor(pathname);
+  const dark = useResolvedTheme()?.family === "dark";
 
   const socials: MeadowSocial[] = SOCIALS.flatMap((s) => {
     const icon = ICONS[s.label];
@@ -44,6 +49,7 @@ export function SiteFooter() {
     <MeadowRiseFooter
       name="Blue Oasis"
       className="max-lg:pb-20"
+      palette={dark ? FOOTER_NIGHT : FOOTER_DAY}
       brandHref="/"
       logo={<FullLogo title={null} className="h-auto w-[170px]" />}
       heading={FOOTER_CTA.headingLines.map((line, i) => (i === FOOTER_CTA.accentLine ? `*${line}*` : line)).join("\n")}

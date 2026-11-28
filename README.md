@@ -71,14 +71,11 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
   footer hills (`src/components/site/meadow-rise-footer.tsx`, wrapped by `site-footer.tsx`), and the OASIS values
   and Services "How it works" entrances (`src/components/motion/reveal-list.tsx`). All respect reduced motion and
   the Pause control, and show their content without JavaScript.
-- **Colours** come from `Blue_Oasis_Colours.md` ("Desert Dusk" by day, "Desert Night" by night). The semantic
-  tokens (`--bg`, `--surface`, `--text`, `--accent` …) are set on `<html>` by `src/lib/theme.ts` following Lagos
-  time, and mapped to Tailwind colours in `src/app/globals.css` (`ink` = text, `muted` = muted text, `line` =
-  border, `alt` = surface; a `night:` variant targets the night palette). `/lab/styleguide` shows every stage.
-- **Founders' components used as is:** the hero layout (`hero - 1.md`, now in the theme colours), the AI follow-up
-  switcher (`src/components/pricing/ai-packages.tsx`, "Pricing 7"), the contact form
-  (`src/components/contact/contact-form.tsx`) and the footer (`cta.md`). The last three keep their own colours
-  (`.bo-p7` and `.bo-form` in `src/app/globals.css`, and the footer file).
+- **Founders' components used as is:** the hero (`hero - 1.md`), the AI follow-up switcher
+  (`src/components/pricing/ai-packages.tsx`, "Pricing 7"), the contact form
+  (`src/components/contact/contact-form.tsx`) and the footer (`cta.md`). The switcher and form keep their own
+  colours (`.bo-p7` and `.bo-form` in `src/app/globals.css`); the hero uses the brand colours and the footer's hills
+  are brand blues (`src/lib/footer-palettes.ts`).
 - **Buttons** share one hover/focus effect (`.bo-btn` in `src/app/globals.css`, variants in
   `src/components/ui/button-link.tsx`).
 

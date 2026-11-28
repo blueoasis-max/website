@@ -61,7 +61,7 @@ export function ServicesSwitcher() {
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className="min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading aria-selected:border-transparent aria-selected:bg-panel aria-selected:text-panel-ink"
+              className="min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading aria-selected:border-btn aria-selected:bg-btn aria-selected:text-btn-ink"
             >
               {a.label}
             </button>

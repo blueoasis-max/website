@@ -55,7 +55,7 @@ export function AskBar({ source, chips, fallback, className = "" }: Props) {
               <button
                 type="button"
                 onClick={() => openPanel(source)}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-link hover:bg-bubble"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-link hover:bg-alt"
               >
                 <Maximize2 aria-hidden="true" className="size-4" />
                 {ASK_OASIS.continueInChat}

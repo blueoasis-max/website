@@ -59,9 +59,8 @@ export function CalInline({ namespace, source, packageName, className = "" }: Pr
       theme: dark ? "dark" : "light",
       hideEventTypeDetails: false,
       cssVarsPerTheme: {
-        // The site's filled buttons: Oasis Blue with white text by day, Sand with Deep Navy by night.
         light: { "cal-brand": "#004AAD", "cal-brand-text": "#FFFFFF" },
-        dark: { "cal-brand": "#F3E6D3", "cal-brand-text": "#0B1F3F" },
+        dark: { "cal-brand": "#E8F0FA", "cal-brand-text": "#0B1F3F" },
       },
     });
     cal("inline", {

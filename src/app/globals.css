@@ -1,15 +1,11 @@
 @import "tailwindcss";
 
-/* night: applies in the night palette (html[data-theme="night"], set by src/lib/theme.ts). */
-@custom-variant night (&:where([data-theme="night"] *));
-
-/* Brand colours — source: Blue_Oasis_Colours.md (approved 28 November 2026). For the few
-   places that stay one colour whatever the theme (the phone mock-up, the services
-   illustration, the page-change ripple). Everything else uses the theme roles below. */
+/* Brand tokens — source: Blue_Oasis_Website_Build.md, section 5. */
 @theme {
   --color-primary: #004aad;
   --color-navy: #0b1f3f;
-  --color-sand: #f3e6d3;
+  --color-mist: #e8f0fa;
+  --color-accent: #2ec4d6;
   --color-white: #ffffff;
 
   --radius-brand: 8px;
@@ -17,61 +13,49 @@
   --ease-water: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Theme roles: the semantic tokens of Blue_Oasis_Colours.md, section 3. The values are
-   set on <html> by src/lib/theme.ts ("Desert Dusk" by day, "Desert Night" by night,
-   following Lagos time or the visitor's Light/Dark choice), so components use these,
-   never raw colours. `ink` is the text role, `muted` the muted text role, `line` the
-   border role, and `alt` (alternate sections) uses the surface colour. */
+/* Theme roles (see src/lib/theme.ts). Values change with Lagos time and the
+   visitor's Auto/Light/Dark choice, so components use these, not raw brand colours. */
 @theme inline {
   --font-heading: var(--font-montserrat), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-alt: var(--surface);
-  --color-ink: var(--text);
-  --color-muted: var(--text-muted);
-  --color-heading: var(--heading);
-  --color-link: var(--link);
-  --color-cta: var(--cta);
-  --color-cta-ink: var(--cta-ink);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-highlight: var(--highlight);
-  --color-highlight-ink: var(--highlight-ink);
-  --color-panel: var(--panel);
-  --color-panel-ink: var(--panel-ink);
-  --color-outline: var(--outline);
-  --color-line: var(--border);
-  --color-bubble: var(--bubble);
+  --color-bg: rgb(var(--c-bg));
+  --color-alt: rgb(var(--c-alt));
+  --color-surface: rgb(var(--c-surface));
+  --color-ink: rgb(var(--c-ink));
+  --color-muted: rgb(var(--c-muted));
+  --color-heading: rgb(var(--c-heading));
+  --color-link: rgb(var(--c-link));
+  --color-line: rgb(var(--c-line));
+  --color-btn: rgb(var(--c-btn));
+  --color-btn-ink: rgb(var(--c-btn-ink));
+  --color-btn2: rgb(var(--c-btn2));
 }
 
 :root {
-  /* Day values for visitors without JavaScript. The inline <head> script replaces
-     them with the Lagos-time or chosen theme. */
-  --bg: #f3e6d3;
-  --surface: #ffffff;
-  --text: #0b1f3f;
-  --text-muted: #4a4a55;
-  --heading: #004aad;
-  --link: #004aad;
-  --cta: #004aad;
-  --cta-ink: #ffffff;
-  --accent: #ff7a3d;
-  --accent-ink: #0b1f3f;
-  --highlight: #ffffff;
-  --highlight-ink: #0b1f3f;
-  --panel: #0b1f3f;
-  --panel-ink: #f3e6d3;
-  --outline: #004aad;
-  --border: rgb(11 31 63 / 0.15);
-  --focus-ring: #004aad;
-  --bubble: #f3e6d3;
+  /* Day values (RGB triplets) for visitors without JavaScript. The inline
+     <head> script replaces them with the Lagos-time or chosen theme. */
+  --c-bg: 255 255 255;
+  --c-alt: 232 240 250;
+  --c-surface: 255 255 255;
+  --c-ink: 11 31 63;
+  --c-muted: 61 79 107;
+  --c-heading: 0 74 173;
+  --c-link: 0 74 173;
+  --c-line: 208 222 240;
+  --c-btn: 0 74 173;
+  --c-btn-ink: 255 255 255;
+  --c-btn2: 0 74 173;
+  --c-focus: 0 74 173;
 
-  --hero-base: #f3e6d3;
-  --hero-glow: #3b78d0;
-  --hero-glow-amt: 0.12;
+  --hero-deep: 0 52 130;
+  --hero-base: 0 74 173;
+  --hero-light: 150 190 240;
+  --hero-warm: 0 0 0;
+  --hero-warm-amt: 0;
+
+  --focus-ring: rgb(var(--c-focus));
 }
 
 @layer base {
@@ -81,8 +65,8 @@
   }
 
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: rgb(var(--c-bg));
+    color: rgb(var(--c-ink));
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
@@ -93,18 +77,21 @@
   }
 }
 
-/* Buttons, adapted from button.md (the gradient menu): on hover and keyboard focus a
-   soft gradient fades in over the button, with a blurred glow beneath it. Filled buttons
-   are Oasis Blue with white text by day and Sand with Deep Navy text by night, deepening
-   toward the text colour on hover (the founders asked on 28 November 2026 for calmer
-   buttons than Tangerine / Ember); outline buttons are Oasis Blue by day and Sky Blue by
-   night, filling with a faint tint. Labels always show, and each
-   gradient end keeps the label's contrast at WCAG AA (checked in check-contrast). In the
-   components layer, so utilities such as `fixed` on a button still win. */
+/* Buttons, from button.md (the gradient menu): on hover and keyboard focus the file's
+   blue gradient (#56CCF2 → #2F80ED, its "Video" item; founders' choice, 28 November 2026)
+   fades in over the button, with a blurred glow beneath it. At rest buttons keep the brand
+   colours. Labels always show; while the gradient shows they turn a deep navy (#071226),
+   which keeps WCAG AA on both ends (checked in check-contrast; white text would fail on the
+   light end). In the components layer, so utilities such as `fixed` on a button still win;
+   the label colour rule below is unlayered so it beats the text utilities. */
 @layer components {
   .bo-btn {
     position: relative;
     isolation: isolate;
+    --btn-from: #56ccf2;
+    --btn-to: #2f80ed;
+    --btn-glow: 0.5;
+    transition: color 500ms var(--ease-water);
   }
   .bo-btn::before,
   .bo-btn::after {
@@ -143,18 +130,9 @@
   .bo-btn:disabled::after {
     opacity: 0;
   }
-  .bo-btn-primary {
-    --btn-from: var(--color-cta);
-    --btn-to: color-mix(in srgb, var(--color-cta) 75%, #0b1f3f);
-    --btn-glow: 0.3;
-  }
-  html[data-theme="night"] .bo-btn-primary {
-    --btn-to: color-mix(in srgb, var(--color-cta) 45%, #ffffff);
-  }
-  .bo-btn-secondary {
-    --btn-from: var(--color-bg);
-    --btn-to: color-mix(in srgb, var(--color-bg) 88%, var(--color-outline));
-    --btn-glow: 0.25;
+  .bo-btn-secondary,
+  .bo-btn-secondary-on-dark {
+    --btn-glow: 0.35;
   }
   @media (prefers-reduced-motion: reduce) {
     .bo-btn::before,
@@ -166,6 +144,24 @@
   html[data-motion="paused"] .bo-btn::after {
     transition: none;
   }
+}
+
+/* The label colour while the button.md gradient shows (see Buttons above). */
+@media (hover: hover) {
+  .bo-btn:not(:disabled):hover {
+    color: #071226;
+  }
+}
+.bo-btn:not(:disabled):focus-visible {
+  color: #071226;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-btn {
+    transition: none;
+  }
+}
+html[data-motion="paused"] .bo-btn {
+  transition: none;
 }
 
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */
@@ -353,16 +349,16 @@ html[data-motion="paused"] .bo-ill [pathLength] {
 }
 
 /* Pricing 7 switcher (src/components/pricing/ai-packages.tsx): the original's neutral
-   shadcn palette, light and dark (the founders' component used as is,
+   shadcn palette, light and dark (founders' decision to use the component as is,
    28 November 2026). Muted text on the grey toggle is a touch darker than the
    original's #737373 so it meets WCAG AA; so is the header and footnote text, which sits on the
-   page background (Warm Sand by day). */
+   page background (Mist Blue at dawn). */
 .bo-p7 {
   --p7-muted: #f5f5f5;
   --p7-card: #ffffff;
   --p7-fg: #0a0a0a;
   --p7-mfg: #737373;
-  --p7-mfg-page: #5c5c5c;
+  --p7-mfg-page: #6b6b6b;
   --p7-primary: #171717;
   --p7-primary-fg: #fafafa;
   --p7-border: #e5e5e5;

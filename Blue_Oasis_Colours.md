@@ -1,8 +1,8 @@
 # Blue Oasis — Colour system (day and night)
 
-> **For Claude Code.** This file is the source of truth for colour on blueoasis.me. It **replaces** the colour palette in Section 5 of `Blue_Oasis_Website_Build.md` (the old optional "Oasis Aqua" accent is retired). Approved 28 November 2026: **Option B, "Desert Dusk" by day and "Desert Night" by night.** Visual reference: the Design canvas *Blue Oasis — Accent colour options* (boards "B — Desert Dusk" and "B — Desert Night").
+> **Not in use (28 November 2026).** The founders reverted the site to the original brand palette in Section 5 of `Blue_Oasis_Website_Build.md` the same day this system was adopted. Kept for reference only; don't apply it unless the founders bring it back.
 
-> **Amendment, 28 November 2026 (founders' feedback: "the accent colours are too prominent").** Filled buttons ("Book a free strategy call", send buttons, the Ask Oasis launcher) no longer use Tangerine / Ember. They use a calm `--cta` role: **Oasis Blue `#004AAD` with white text by day, Sand `#F3E6D3` with Deep Navy text by night** (8.1:1 and 13.3:1). Tangerine and Ember stay in the palette as small details only (the Lagos status dot, the hero's dusk and early-night glow). Badges no longer turn Moon Yellow at night, and the active tab uses the panel colours day and night. Everything else below still applies. Implemented in `src/lib/theme.ts` and checked by `npm run check:contrast`.
+> **For Claude Code.** This file is the source of truth for colour on blueoasis.me. It **replaces** the colour palette in Section 5 of `Blue_Oasis_Website_Build.md` (the old optional "Oasis Aqua" accent is retired). Approved 28 November 2026: **Option B, "Desert Dusk" by day and "Desert Night" by night.** Visual reference: the Design canvas *Blue Oasis — Accent colour options* (boards "B — Desert Dusk" and "B — Desert Night").
 
 ## The idea
 

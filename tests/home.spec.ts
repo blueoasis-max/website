@@ -19,7 +19,7 @@ test.describe("home page", () => {
       base: getComputedStyle(document.documentElement).getPropertyValue("--hero-base").trim(),
       set: document.documentElement.dataset.heroSet,
     }));
-    expect(state.base).toMatch(/^rgb\(\d+ \d+ \d+\)$/);
+    expect(state.base).toMatch(/^\d+ \d+ \d+$/);
     expect(["day", "night"]).toContain(state.set);
   });
 

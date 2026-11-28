@@ -1,8 +1,9 @@
-// WCAG 2.1 contrast checks for the colour system in Blue_Oasis_Colours.md: the brand
-// pairs it lists, every semantic role pair in every theme (each 5 minutes of the Lagos
-// day, plus the Light and Dark choices, so day and night), the button hover gradients,
-// the hero over its glow, and the founders' components that keep their own colours
-// (pricing switcher, contact form, footer). Run: npm run check:contrast
+// WCAG 2.1 contrast checks for the brand colours, every site theme palette
+// (each minute of the Lagos day, plus the Light and Dark choices), the button hover
+// gradient (button.md's blue pair), the hero over its glow, the founders' components
+// used as is (pricing switcher, contact form) and the footer's brand palettes.
+// Run: npm run check:contrast
+import { FOOTER_DAY, FOOTER_NIGHT } from "../src/lib/footer-palettes.ts";
 import { blendAt, familyAtMinute } from "../src/lib/lagos-time.ts";
 import { SITE_TOKENS, THEME_CONFIG, resolveTheme } from "../src/lib/theme.ts";
 
@@ -28,125 +29,87 @@ const row = (label, r, min) => {
 };
 
 const C = {
-  blue: hex("#004AAD"),
-  sand: hex("#F3E6D3"),
-  white: hex("#FFFFFF"),
+  primary: hex("#004AAD"),
   navy: hex("#0B1F3F"),
-  tangerine: hex("#FF7A3D"),
-  muted: hex("#4A4A55"),
-  nightSurface: hex("#14294F"),
-  sky: hex("#6FA8FF"),
-  ember: hex("#FF8A4C"),
-  moon: hex("#FFD23F"),
-  nightMuted: hex("#B9C3D6"),
+  mist: hex("#E8F0FA"),
+  accent: hex("#2EC4D6"),
+  white: hex("#FFFFFF"),
 };
 
-console.log("Brand pairs (Blue_Oasis_Colours.md, section 6)");
-row("Navy text on Sand", ratio(C.navy, C.sand), 4.5);
-row("Oasis Blue on Sand", ratio(C.blue, C.sand), 4.5);
-row("Muted #4A4A55 on Sand", ratio(C.muted, C.sand), 4.5);
-row("Navy on Tangerine", ratio(C.navy, C.tangerine), 4.5);
-row("Navy on White", ratio(C.navy, C.white), 4.5);
-row("Oasis Blue on White", ratio(C.blue, C.white), 4.5);
-row("Sand on Midnight", ratio(C.sand, C.navy), 4.5);
-row("Sand on Night Surface", ratio(C.sand, C.nightSurface), 4.5);
-row("Night muted #B9C3D6 on Midnight", ratio(C.nightMuted, C.navy), 4.5);
-row("Sky Blue on Midnight", ratio(C.sky, C.navy), 4.5);
-row("Sky Blue on Night Surface", ratio(C.sky, C.nightSurface), 4.5);
-row("Ember on Midnight", ratio(C.ember, C.navy), 4.5);
-row("Navy on Ember", ratio(C.navy, C.ember), 4.5);
-row("Navy on Moon Yellow", ratio(C.navy, C.moon), 4.5);
-row("White on Oasis Blue", ratio(C.white, C.blue), 4.5);
-row("Error text on Sand (day, #B42318)", ratio(hex("#B42318"), C.sand), 4.5);
-row("Success text on Sand (day, #0B6644)", ratio(hex("#0B6644"), C.sand), 4.5);
-row("Error text on Midnight (night, #FF8F7A)", ratio(hex("#FF8F7A"), C.navy), 4.5);
-row("Success text on Midnight (night, #6FD6A8)", ratio(hex("#6FD6A8"), C.navy), 4.5);
-console.log("info  Oasis Blue on Midnight:", ratio(C.blue, C.navy).toFixed(2), "(never used for text: Sky Blue is the night text blue)");
-console.log("info  White on Tangerine:", ratio(C.white, C.tangerine).toFixed(2), "(never used: accents always carry Deep Navy text)");
+console.log("Brand pairs");
+row("Oasis Blue on white", ratio(C.primary, C.white), 4.5);
+row("Deep Navy on white", ratio(C.navy, C.white), 4.5);
+row("Oasis Blue on Mist", ratio(C.primary, C.mist), 4.5);
+row("White on Deep Navy", ratio(C.white, C.navy), 4.5);
+row("Mist on Deep Navy", ratio(C.mist, C.navy), 4.5);
+console.log("info  Oasis Blue on Deep Navy:", ratio(C.primary, C.navy).toFixed(2), "(never used for text or controls)");
+console.log("info  Oasis Aqua on white:", ratio(C.accent, C.white).toFixed(2), "(never used as text on white)");
 
-// Every role pair the components use. Text needs 4.5:1; focus rings need 3:1.
-const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
-const borderOn = (t, bg) => mix(bg, t.site.border, t.site.borderAlpha);
+// Every text/control pair the components use. Text needs 4.5:1; button shapes
+// and focus rings need 3:1 against the surfaces they sit on.
+const SURFACES = ["bg", "alt", "surface"];
 const PAIRS = [
-  ...["text", "textMuted", "heading", "link", "outline"].flatMap((fg) =>
-    ["bg", "surface"].map((bg) => ({ fg, bg, min: 4.5, what: `${fg} on ${bg}` })),
+  ...["ink", "muted", "heading", "link", "btn2"].flatMap((fg) =>
+    SURFACES.map((bg) => ({ fg, bg, min: 4.5, what: `${fg} text on ${bg}` })),
   ),
-  { fg: "text", bg: "bubble", min: 4.5, what: "text on bubble (Ask Oasis visitor bubbles, chips)" },
-  { fg: "heading", bg: "bubble", min: 4.5, what: "heading on bubble (chip labels)" },
-  { fg: "ctaInk", bg: "cta", min: 4.5, what: "button text on filled buttons (book a call, send)" },
-  { fg: "cta", bg: "bg", min: 3, what: "filled button shape against the page (WCAG 1.4.11)" },
-  { fg: "cta", bg: "surface", min: 3, what: "filled button shape against cards (WCAG 1.4.11)" },
-  { fg: "accentInk", bg: "accent", min: 4.5, what: "accent ink on accent (if text is ever set on it)" },
-  { fg: "highlightInk", bg: "highlight", min: 4.5, what: "highlight ink on highlight (badges, active tab at night)" },
-  { fg: "panelInk", bg: "panel", min: 4.5, what: "panel ink on panel (feature panels, active tab by day)" },
-  { fg: "focusRing", bg: "bg", min: 3, what: "focus ring on bg" },
-  { fg: "focusRing", bg: "surface", min: 3, what: "focus ring on surface" },
+  { fg: "btnInk", bg: "btn", min: 4.5, what: "primary button text" },
+  ...SURFACES.map((bg) => ({ fg: "btn", bg, min: 3, what: `primary button shape on ${bg}` })),
+  ...SURFACES.map((bg) => ({ fg: "focus", bg, min: 3, what: `focus ring on ${bg}` })),
 ];
 
 const themes = [];
 for (let m = 0; m < 1440; m += 5) themes.push({ label: `Auto ${hhmm(m)} Lagos`, t: resolveTheme(m, "auto", THEME_CONFIG, blendAt, familyAtMinute) });
 themes.push({ label: "Light choice", t: resolveTheme(0, "light", THEME_CONFIG, blendAt, familyAtMinute) });
 themes.push({ label: "Dark choice", t: resolveTheme(0, "dark", THEME_CONFIG, blendAt, familyAtMinute) });
-const worstOf = (fn, family) => {
+
+console.log(`\nSite theme: worst case of each pair across ${themes.length} palettes (every 5 minutes, plus Light and Dark)`);
+for (const p of PAIRS) {
   let worst = { r: Infinity, label: "" };
   for (const { label, t } of themes) {
-    if (family && t.family !== family) continue;
-    const r = fn(t);
+    const r = ratio(t.site[p.fg], t.site[p.bg]);
     if (r < worst.r) worst = { r, label };
   }
-  return worst;
-};
-
-for (const [family, name] of [["light", "Day (Desert Dusk)"], ["dark", "Night (Desert Night)"]]) {
-  console.log(`\n${name}: worst case of each role pair, every 5 minutes plus the ${family === "light" ? "Light" : "Dark"} choice`);
-  for (const p of PAIRS) {
-    const w = worstOf((t) => ratio(t.site[p.fg], t.site[p.bg]), family);
-    row(`${p.what} — worst at ${w.label}`, w.r, p.min);
-  }
-  // Text inside a badge sits on the badge, and badges by day are Sand with a border.
-  const wb = worstOf((t) => ratio(t.site.text, borderOn(t, t.site.bg)), family);
-  row(`text on a bordered Sand badge — worst at ${wb.label}`, wb.r, 4.5);
+  row(`${p.what} — worst at ${worst.label}`, worst.r, p.min);
 }
 
-console.log("\nEach stage at a glance");
+console.log("\nSite theme: each stage at a glance (body text on page background)");
 for (const [stage, tk] of Object.entries(SITE_TOKENS)) {
-  console.log(`info  ${stage.padEnd(7)}  text/bg ${ratio(tk.text, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/surface ${ratio(tk.link, tk.surface).toFixed(2)}  button ${ratio(tk.ctaInk, tk.cta).toFixed(2)}`);
-}
-console.log("info  Tangerine / Ember are now small details only (status dot, the hero's dusk glow); filled buttons use the calm --cta colours.");
-
-console.log("\nButton hover gradients (globals.css, .bo-btn): worst case, day and night");
-const hoverPairs = [
-  // globals.css: .bo-btn-primary eases toward Deep Navy by day (75%) and white by night (45%).
-  { what: "filled button text on its hover end", fg: (t) => t.site.ctaInk, bg: (t) => (t.family === "light" ? mix(t.site.cta, [11, 31, 63], 0.25) : mix(t.site.cta, [255, 255, 255], 0.55)) },
-  { what: "outline button text on its hover end (bg tinted with outline)", fg: (t) => t.site.outline, bg: (t) => mix(t.site.bg, t.site.outline, 0.12) },
-];
-for (const p of hoverPairs) {
-  const w = worstOf((t) => ratio(p.fg(t), p.bg(t)));
-  row(`${p.what} — worst at ${w.label}`, w.r, 4.5);
+  console.log(`info  ${stage.padEnd(5)}  ink/bg ${ratio(tk.ink, tk.bg).toFixed(2)}  heading/bg ${ratio(tk.heading, tk.bg).toFixed(2)}  link/alt ${ratio(tk.link, tk.alt).toFixed(2)}  button ${ratio(tk.btnInk, tk.btn).toFixed(2)}`);
 }
 
-// The hero: the page ground with a glow rising from the bottom (src/components/hero/
-// home-hero.tsx). Checked at full glow strength, the worst case for any text.
-console.log("\nHero text over the hero background at full glow, every 5 minutes");
-const heroBg = (t) => mix(t.hero.base, t.hero.glow, t.hero.glowAmt);
-for (const [fg, what] of [["heading", "Headline"], ["text", "Opening line"], ["textMuted", "Subheading"], ["outline", "Outline button text"]]) {
-  const w = worstOf((t) => ratio(t.site[fg], heroBg(t)));
-  row(`${what} — worst at ${w.label}`, w.r, 4.5);
-}
-const wf = worstOf((t) => ratio(t.site.focusRing, heroBg(t)));
-row(`Focus ring on the hero — worst at ${wf.label}`, wf.r, 3);
-console.log('info  "Scroll to explore" is decorative (hidden from screen readers, 50% opacity, as in the original).');
+// Button hover (globals.css, .bo-btn): button.md's blue gradient fades in and the label
+// turns a deep navy (#071226), on both ends of the gradient, for every button style.
+const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
+console.log("\nButton hover gradient (button.md, #56CCF2 to #2F80ED)");
+const hoverInk = hex("#071226");
+row("Label on the gradient's light end (#56CCF2)", ratio(hoverInk, hex("#56ccf2")), 4.5);
+row("Label on the gradient's dark end (#2F80ED)", ratio(hoverInk, hex("#2f80ed")), 4.5);
+console.log("info  White on #56CCF2:", ratio(C.white, hex("#56ccf2")).toFixed(2), "and Deep Navy on #2F80ED:", ratio(C.navy, hex("#2f80ed")).toFixed(2), "(why the label turns #071226)");
 
 // The founders' components keep their own colours (build document, section 5). Values
 // copied from src/app/globals.css (.bo-p7, .bo-form) and
 // src/components/site/meadow-rise-footer.tsx (PRESETS); keep them in step.
 const over = (fg, alpha, bg) => mix(bg, hex(fg), alpha);
 
+// The hero: the page ground with a glow of 10% of the heading colour at the bottom
+// (src/components/hero/home-hero.tsx). Checked at full glow, the worst case.
+console.log("\nHero text over the hero glow: worst case across every palette");
+const heroBg = (t) => mix(t.site.bg, t.site.heading, 0.1);
+for (const [fg, what] of [["heading", "Headline"], ["ink", "Opening line"], ["muted", "Subheading"], ["btn2", "Outline button text"], ["focus", "Focus ring"]]) {
+  let worst = { r: Infinity, label: "" };
+  for (const { label, t } of themes) {
+    const r = ratio(t.site[fg], heroBg(t));
+    if (r < worst.r) worst = { r, label };
+  }
+  row(`${what} — worst at ${worst.label}`, worst.r, fg === "focus" ? 3 : 4.5);
+}
+console.log('info  "Scroll to explore" is decorative (hidden from screen readers, 50% opacity, as in the original).');
+
 const pageBgs = (family) => themes.filter(({ t }) => t.family === family).map(({ label, t }) => ({ label, bg: t.site.bg }));
 const worstOn = (fg, bgs) => bgs.reduce((w, b) => { const r = ratio(fg, b.bg); return r < w.r ? { r, label: b.label } : w; }, { r: Infinity, label: "" });
 
 const P7 = {
-  light: { muted: "#f5f5f5", card: "#ffffff", fg: "#0a0a0a", mfg: "#737373", page: "#5c5c5c", primary: "#171717", primaryFg: "#fafafa" },
+  light: { muted: "#f5f5f5", card: "#ffffff", fg: "#0a0a0a", mfg: "#737373", page: "#6b6b6b", primary: "#171717", primaryFg: "#fafafa" },
   dark: { muted: "#262626", card: "#171717", fg: "#fafafa", mfg: "#a1a1a1", page: "#a1a1a1", primary: "#e5e5e5", primaryFg: "#171717" },
 };
 console.log("\nPricing switcher (Pricing 7 palette)");
@@ -176,15 +139,17 @@ for (const [family, p] of Object.entries(FORM)) {
   row(`${family}: submit button text`, ratio(hex(p.primaryFg), hex(p.primary)), 4.5);
 }
 
-const MEADOW = {
-  "meadow (day)": { sky: ["#f4f4ef", "#e9ece3"], ground: "#253019", ink: "#11140d", sub: "#3b4234", pill: "#ffffff", pillInk: "#11140d", text: "#eef1e6", muted: "#a9b49c" },
-  "moonlit (dark)": { sky: ["#121a26", "#27324a"], ground: "#0d1510", ink: "#eef0e8", sub: "#b4bdb0", pill: "#eef0e8", pillInk: "#0d1510", text: "#e7ebe1", muted: "#8d9a8a" },
-};
-console.log("\nFooter (Meadow Rise Footer palettes)");
+const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
+console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
 for (const [name, p] of Object.entries(MEADOW)) {
   for (const sky of p.sky) {
     row(`${name}: headline on the sky ${sky}`, ratio(hex(p.ink), hex(sky)), 4.5);
     row(`${name}: supporting line on the sky ${sky}`, ratio(hex(p.sub), hex(sky)), 4.5);
+  }
+  // The headline and supporting line can overlap the two farthest ridges.
+  for (const ridge of p.hills.slice(0, 2).flat()) {
+    row(`${name}: headline on the ridge ${ridge}`, ratio(hex(p.ink), hex(ridge)), 4.5);
+    row(`${name}: supporting line on the ridge ${ridge}`, ratio(hex(p.sub), hex(ridge)), 4.5);
   }
   row(`${name}: call-to-action label on its pill`, ratio(hex(p.pillInk), hex(p.pill)), 4.5);
   row(`${name}: footer text on the ground`, ratio(hex(p.text), hex(p.ground)), 4.5);

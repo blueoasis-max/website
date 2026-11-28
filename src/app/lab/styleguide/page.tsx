@@ -14,18 +14,13 @@ export const metadata: Metadata = {
 };
 
 const STAGES: { stage: Stage; label: string; when: string }[] = [
-  { stage: "dawn", label: "Dawn (Desert Dusk, paler sand)", when: "06:30–08:00 Lagos" },
-  { stage: "day", label: "Day (Desert Dusk)", when: "08:00–17:00 Lagos · Light choice" },
-  { stage: "dusk", label: "Dusk (Desert Dusk, deeper sand)", when: "17:00–18:30 Lagos" },
-  { stage: "evening", label: "Early night (Desert Night)", when: "18:30–20:00 Lagos (ember glow in the hero)" },
-  { stage: "night", label: "Night (Desert Night)", when: "20:00–06:30 Lagos · Dark choice" },
+  { stage: "dawn", label: "Dawn", when: "06:30–08:00 Lagos" },
+  { stage: "day", label: "Day", when: "08:00–18:30 Lagos · Light choice" },
+  { stage: "dusk", label: "Dusk", when: "18:30–20:00 Lagos (hero water: 17:00–18:30)" },
+  { stage: "night", label: "Night", when: "20:00–06:30 Lagos · Dark choice" },
 ];
 
-/** The semantic roles of Blue_Oasis_Colours.md, section 3. */
-const ROLES: Exclude<keyof SiteTokens, "borderAlpha">[] = [
-  "bg", "surface", "text", "textMuted", "heading", "link", "cta", "ctaInk", "accent", "accentInk", "highlight",
-  "highlightInk", "panel", "panelInk", "outline", "border", "focusRing", "bubble",
-];
+const ROLES: (keyof SiteTokens)[] = ["bg", "alt", "surface", "ink", "muted", "heading", "link", "line", "btn", "btnInk", "btn2", "focus"];
 
 function Specimen({ title }: { title: string }) {
   return (
@@ -52,7 +47,7 @@ function Specimen({ title }: { title: string }) {
         </Heading>
         <p className="text-muted">Cards sit on the surface colour with a hairline border.</p>
       </Card>
-      <div className="rounded-brand bg-panel p-4 text-sm text-panel-ink">Feature panel (Navy by day, Oasis Blue by night)</div>
+      <div className="rounded-brand bg-alt p-4 text-sm">Alternate band colour</div>
     </div>
   );
 }
@@ -65,7 +60,7 @@ export default function StyleGuidePage() {
           <Eyebrow>Internal · not public</Eyebrow>
           <h1 className="font-heading text-[2rem] font-bold text-heading sm:text-5xl">Style guide</h1>
           <Lead>
-            Brand tokens (Blue_Oasis_Colours.md: Desert Dusk by day, Desert Night by night) and building blocks in each Lagos-time stage. Colours are roles, not raw values, so every
+            Brand tokens and building blocks in each Lagos-time palette. Colours are roles, not raw values, so every
             component follows the theme.
           </Lead>
           <div className="flex items-center gap-3 text-heading">
@@ -79,7 +74,7 @@ export default function StyleGuidePage() {
             <section
               key={stage}
               aria-label={`${label} palette`}
-              style={siteCssVars(SITE_TOKENS[stage]) as CSSProperties}
+              style={{ ...siteCssVars(SITE_TOKENS[stage]), "--focus-ring": "rgb(var(--c-focus))" } as CSSProperties}
               className="rounded-brand border border-line bg-bg p-6 text-ink sm:p-8"
             >
               <p className="mb-6 text-sm font-semibold text-muted">
@@ -91,7 +86,7 @@ export default function StyleGuidePage() {
                   <li key={role} className="space-y-1">
                     <span
                       className="block h-8 rounded-[4px] border border-line"
-                      style={{ background: siteCssVars(SITE_TOKENS[stage])[`--${role.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`] }}
+                      style={{ background: `rgb(${SITE_TOKENS[stage][role].join(" ")})` }}
                     />
                     <span className="text-muted">{role}</span>
                   </li>

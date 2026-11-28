@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "primaryOnDark" | "secondaryOnDark";
 
 const BASE =
   "bo-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-brand px-6 text-center text-base font-semibold disabled:cursor-not-allowed disabled:opacity-60";
@@ -9,11 +9,12 @@ const BASE =
 // The hover and focus effect (a soft gradient fill with a glow beneath, adapted
 // from button.md) lives in globals.css under .bo-btn; each variant sets its colours.
 const VARIANTS: Record<ButtonVariant, string> = {
-  // Filled buttons in calm brand colours (Oasis Blue with white text by day, Sand with
-  // Deep Navy text by night; the founders asked on 28 Nov 2026 for less Tangerine), and
-  // outline buttons in Oasis Blue by day, Sky Blue by night (Blue_Oasis_Colours.md).
-  primary: "bo-btn-primary bg-cta text-cta-ink",
-  secondary: "bo-btn-secondary border border-outline text-outline",
+  // Follow the site theme (Oasis Blue by day, white by night).
+  primary: "bo-btn-primary bg-btn text-btn-ink",
+  secondary: "bo-btn-secondary border border-btn2 text-btn2",
+  // Always on the dark hero background.
+  primaryOnDark: "bo-btn-primary-on-dark bg-white text-primary",
+  secondaryOnDark: "bo-btn-secondary-on-dark border border-white/80 text-white",
 };
 
 export function buttonClasses(variant: ButtonVariant = "primary", className = "") {

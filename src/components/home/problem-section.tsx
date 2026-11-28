@@ -17,7 +17,7 @@ export function ProblemSection() {
             {copy.heading}
           </Heading>
         </div>
-        <figure className="border-l-4 border-heading pl-6 sm:pl-8">
+        <figure className="border-l-4 border-btn pl-6 sm:pl-8">
           <p aria-hidden="true" className="font-heading text-6xl font-bold leading-none text-heading sm:text-7xl">
             {lead.figure}
           </p>
