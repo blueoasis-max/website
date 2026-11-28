@@ -135,8 +135,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [x] Remove `/lab/styleguide` (removed 28 Nov; `/lab/` stays blocked in `robots.txt`).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
-- [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, GA4 events after
-      consent, Ask Oasis with the real model). Done 28 Nov: Resend email + confirmation, Google Sheet rows.
+- [ ] Integrations configured and tested end to end with real keys (Cal.com webhook on the deployed site, Ask Oasis
+      with the real model). Done 28 Nov: Resend email + confirmation, Google Sheet rows, Cal.com booking from a
+      package card with the package pre-filled, GA4 Realtime after consent.
 - [ ] Anthropic Console spend limit set before Ask Oasis goes live.
 - [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).

@@ -20,9 +20,9 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [x] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email (28 Nov: enquiry,
       confirmation and sheet row all arrived)
 - [x] Google Sheet: finish the small tests you mentioned (contact form row and email confirmed 28 Nov)
-- [ ] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
+- [x] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
       cancel it
-- [ ] Google Analytics: accept the cookie banner, click around, and check Reports → Realtime
+- [x] Google Analytics: accept the cookie banner, click around, and check Reports → Realtime (28 Nov: both work)
 - [ ] Ask Oasis (on hold until you're ready to pay):
   - [ ] Create the Anthropic account and set a monthly spend limit
   - [ ] Put the key in `ANTHROPIC_API_KEY` in `.env.local`
