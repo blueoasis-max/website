@@ -1,5 +1,5 @@
 export type SheetResult = "ok" | "not_configured" | "failed";
-export type LeadType = "enquiry" | "booking";
+export type LeadType = "enquiry" | "booking" | "question";
 
 /**
  * Appends one row to the Google Sheet lead log, through the Apps Script web app

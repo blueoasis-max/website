@@ -25,7 +25,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - Legal: `/privacy` and `/terms` render the drafts in `legal/` with every `[[TBD]]` visible (kept `noindex`
   and out of the sitemap while any `[[TBD]]` remains; they index automatically once the drafts are complete).
 - Wording kept: "Quoted after your free strategy call" and the Nigerian contracts FAQ answer.
-- GSAP/Lenis stay out for now. Ask Oasis will use the Claude API (Phase 11, not started).
+- GSAP/Lenis stay out for now. Ask Oasis uses the Claude API (Phase 11, built; see below).
 - Phase 10 built without keys: everything reads `.env.local` (see `.env.example` and `SETUP-INTEGRATIONS.md`).
 - Ripple corridor hero text restored in the build document (sections 6, 7, 8.4, 12). Dusk timing decided: hero water
   warm tint from 17:00, site dark at 18:30, full night by 20:00. The free strategy call is **30 minutes** (shown on
@@ -34,6 +34,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   `business_name`, `industry`, `team_size`, `country`, `main_goal`, `budget`, `package`, `whatsapp`, plus
   `notes`. The website pre-fills `package`; the Bookings tab has one column per identifier
   (`src/lib/cal-questions.ts`).
+- Phase 11 (Ask Oasis) built on the Claude API: Claude Opus 5.5 at low effort by default, behind `ANTHROPIC_API_KEY`
+  (server-side only). Without the key the site keeps "Coming soon" and the written answers.
 - `Blue_Oasis_Website_Build.md` in this repository is now the master copy, maintained by Claude from the founders'
   notes.
 
@@ -52,7 +54,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 | Where | Placeholder | Waiting for |
 | --- | --- | --- |
-| Hero Ask Oasis bar | Disabled, labelled "Coming soon" | AI provider and hosting for Ask Oasis |
+| Hero Ask Oasis bar, chips, chat bubble | Without a key: disabled bar labelled "Coming soon", no chips, no bubble | `ANTHROPIC_API_KEY` (`SETUP-INTEGRATIONS.md` step 5) |
+| Ask Oasis WhatsApp/SMS handoff | Offers a pre-filled email and a free strategy call | WhatsApp (Nigeria) and SMS (US) numbers in `MESSAGING` (`src/content/site.ts`) |
+| Ask Oasis question log | Skipped until the sheet is set and the Apps Script is updated (Questions tab) | Google Sheet + latest `integrations/google-sheet-apps-script.gs` |
 | Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | `NEXT_PUBLIC_CAL_LINK` (Cal.com) |
 | Footer status line | "We're in the studio…" Mon–Fri 9:00–17:00 Lagos; otherwise the Lagos time | Ask Oasis live (`STATUS.askOasisLive`) for the out-of-hours message. That message says "It's night in Lagos", which is wrong on weekend days: reword it or limit it to night hours when Ask Oasis goes live |
 | Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
@@ -62,8 +66,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
 | `/case-studies` | Hidden (not in nav, sitemap or search); empty state | Client-approved case studies (`src/content/case-studies.ts`) |
 | Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
-| Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Ask Oasis live (then they open answers in the assistant) |
-| Hero question chips | Not shown yet | Added with Ask Oasis (Phase 11) |
+| Pricing "?" prompts and question chips | Without a key: jump to the written answers lower on the page | With `ANTHROPIC_API_KEY` they open the answer in Ask Oasis (built) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
 | `/privacy`, `/terms` | Drafts shown with every `[[TBD]]` visible; not indexed | Lawyer review; business registration details |
 | Analytics + cookie banner | Off: no banner, `track()` drops events; "Cookie settings" says no analytics cookies are used | `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
@@ -73,7 +76,30 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - **Phase 10 — Integrations:** built; waiting for account keys (`SETUP-INTEGRATIONS.md`). Still to do once keys
   exist: a real end-to-end test of each service, the Resend domain DNS records (needs approval), and the Cal.com
   webhook on the deployed site.
-- **Phase 11 — Ask Oasis:** provider decided (Claude API); not started.
+- **Phase 11 — Ask Oasis:** built and tested against a mock of the Claude API (`tests/ask-oasis.spec.ts`). Still to
+  do once a key exists: try it with the real model (answer quality, tone, Growth check recommendations, refusal
+  handling), then set `STATUS.askOasisLive` to true. Not yet built: a cross-instance rate limit (the limit is per
+  server instance; the Anthropic spend limit is the real cap).
+
+## Ask Oasis notes
+
+- **Model:** Claude Opus 5.5 (`claude-opus-5-5`), effort `low`, replies capped at 3,000 tokens. Server-side
+  fallback (`fallbacks: "default"`) re-runs a reply on Anthropic's recommended model if a safety check declines it.
+  `ASK_OASIS_MODEL` can switch to `claude-sonnet-5-5` or `claude-haiku-5-5`; `ASK_OASIS_EFFORT` to medium/high.
+- **Cost estimate (Opus 5.5: $4 per million input tokens, $20 per million output, cached input $0.20):** the
+  instructions, approved content and button definitions (about 19,000 characters, roughly 5,000 tokens) are cached, so each message costs roughly $0.001 for them,
+  plus about $0.003 for the conversation so far and $0.006–0.012 for the reply: about **1–2 cents per message**. A
+  typical 4–6 message conversation is **about 5–10 cents**; add about 2–3 cents when the cache has gone cold (no
+  conversation in the last 5 minutes). Sonnet 5.5 would be about half that; Haiku 5.5 about a fortieth, with
+  weaker answers. Estimates, to confirm from the token lines the server prints and the Anthropic Console.
+- **What it knows:** generated from `src/content/*` and `pricing.json` (`src/lib/ask-oasis/knowledge.ts`); no
+  separate copy to keep in sync. Instructions and guardrails: `src/lib/ask-oasis/prompt.ts`.
+- **Buttons it can show:** a package card (price drawn from `pricing.json` in the visitor's currency, never typed by
+  the model), the booking calendar (inline in the chat panel once Cal.com is set), and a handoff to a person.
+- **Privacy:** the chat shows a notice before the first message (AI assistant; messages go to Anthropic; no
+  sensitive details) with a link to the privacy policy, which already names Anthropic. The conversation is kept in
+  the visitor's tab (sessionStorage) only. The question log stores questions with emails and phone numbers removed;
+  no IP or conversation ID.
 
 ## Launch checklist
 
@@ -81,7 +107,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
 - [ ] Integrations configured and tested end to end with real keys (Cal.com booking + webhook, Resend email +
-      confirmation, Google Sheet rows, GA4 events after consent).
+      confirmation, Google Sheet rows, GA4 events after consent, Ask Oasis with the real model).
+- [ ] Anthropic Console spend limit set before Ask Oasis goes live.
 - [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
 - [ ] With approval: private GitHub repository under the Blue Oasis organisation; Vercel project (Pro plan before
@@ -103,6 +130,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   (`bo:currency`). Nothing is sent to a server.
 - `bo:consent` in localStorage: the visitor's cookie choice (strictly necessary). GA4 cookies (`_ga`, `_ga_*`) only
   after "Accept analytics"; declining later deletes them. Cal.com loads only when the booking calendar is opened.
+- Ask Oasis: messages are sent to Anthropic to generate replies. The conversation stays in the visitor's browser tab
+  (sessionStorage, cleared when the tab closes). Questions are logged to the Google Sheet with email addresses and
+  phone numbers removed; names may remain. The rate limiter keeps IP addresses in server memory for 10 minutes.
 - Contact form: validated on the server, emailed via Resend and added to the Google Sheet; not stored on the website
   itself. The rate limiter keeps IP addresses in server memory for 10 minutes (security).
 

@@ -1,10 +1,11 @@
 /**
  * Blue Oasis lead log — Google Apps Script web app.
  *
- * Receives contact-form enquiries and Cal.com bookings from blueoasis.me and
- * adds each one as a row in this spreadsheet: enquiries in the "Enquiries" tab,
- * bookings in the "Bookings" tab. Tabs and column headings are created
- * automatically from the first row the website sends. The Bookings columns
+ * Receives contact-form enquiries, Cal.com bookings and anonymised Ask Oasis
+ * questions from blueoasis.me and adds each one as a row in this spreadsheet:
+ * enquiries in the "Enquiries" tab, bookings in the "Bookings" tab, questions
+ * in the "Questions" tab. Tabs and column headings are created automatically
+ * from the first row the website sends. The Bookings columns
  * (including one per Cal.com booking question, headed with its identifier) are
  * set in src/lib/integrations/cal-booking.ts on the website, not here.
  *
@@ -25,7 +26,7 @@
 
 const SECRET = 'PASTE-A-LONG-RANDOM-SECRET-HERE';
 
-const TABS = { enquiry: 'Enquiries', booking: 'Bookings' };
+const TABS = { enquiry: 'Enquiries', booking: 'Bookings', question: 'Questions' };
 
 function doPost(e) {
   try {

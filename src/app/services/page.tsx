@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
 import { CalculatorSection } from "@/components/calculator/calculator-section";
 import { FinalCta } from "@/components/home/proof-and-cta";
 import { AI_SUMMARY, PackageSummary, RETAINER_SUMMARY } from "@/components/services/package-summary";
@@ -156,7 +157,7 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
-        <p className="mt-10 max-w-2xl text-lg">{copy.growthCheck}</p>
+        <GrowthCheckPrompt className="mt-10" />
       </Section>
 
       <FinalCta source="services-final" />

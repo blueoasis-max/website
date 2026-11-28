@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // The second test build (Ask Oasis on), see playwright.config.ts.
+    ".next-*/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

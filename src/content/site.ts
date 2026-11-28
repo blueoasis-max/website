@@ -21,6 +21,16 @@ export const CONTACT = {
 } as const;
 
 /**
+ * Messaging numbers for Ask Oasis handoffs, in international format without
+ * spaces (e.g. "2348000000000"). Until a number is set, the handoff offers
+ * email and a free strategy call instead.
+ */
+export const MESSAGING: { whatsapp: string | null; sms: string | null } = {
+  whatsapp: null, // [[TBD: WhatsApp number (Nigeria)]]
+  sms: null, // [[TBD: SMS number (US)]]
+};
+
+/**
  * Social profiles. Each entry appears in the footer only once it has a URL.
  * Handles are open items in the build document (section 9).
  */

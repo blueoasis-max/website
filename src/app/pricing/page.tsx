@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AskBar } from "@/components/ask-oasis/ask-bar";
 import { FinalCta } from "@/components/home/proof-and-cta";
 import { AiPackages } from "@/components/pricing/ai-packages";
 import { CurrencyToggle } from "@/components/pricing/currency-toggle";
@@ -7,6 +8,8 @@ import { QuestionChips } from "@/components/pricing/question-link";
 import { RateCard } from "@/components/pricing/rate-card";
 import { RetainerTiers } from "@/components/pricing/retainer-tiers";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
+import { GROWTH_CHECK_CHIP } from "@/content/ask-oasis";
+import { PRICING_FAQS } from "@/content/faqs";
 import { PRICING_PAGE as copy } from "@/content/pages";
 import { PRICING } from "@/content/pricing";
 
@@ -15,6 +18,11 @@ export const metadata: Metadata = {
   description: copy.metaDescription,
   alternates: { canonical: "/pricing" },
 };
+
+const ASK_CHIPS = copy.questionChips.flatMap((id) => {
+  const faq = PRICING_FAQS.find((f) => f.id === id);
+  return faq ? [{ label: faq.question, question: faq.question }] : [];
+});
 
 export default function PricingPage() {
   return (
@@ -33,10 +41,18 @@ export default function PricingPage() {
             <CurrencyToggle />
             <p className="text-sm text-muted">{PRICING.disclaimer}</p>
           </div>
-          <div className="mt-8">
-            <p className="text-sm font-semibold text-muted">Common questions</p>
-            <QuestionChips ids={[...copy.questionChips]} className="mt-3" />
-          </div>
+          <AskBar
+            tone="page"
+            source="pricing"
+            chips={[...ASK_CHIPS, GROWTH_CHECK_CHIP]}
+            className="mt-8 max-w-3xl"
+            fallback={
+              <div className="mt-8">
+                <p className="text-sm font-semibold text-muted">Common questions</p>
+                <QuestionChips ids={[...copy.questionChips]} className="mt-3" />
+              </div>
+            }
+          />
         </Container>
       </section>
 

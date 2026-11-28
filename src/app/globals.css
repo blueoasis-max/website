@@ -83,8 +83,18 @@ html[data-currency] [data-cur-sep] {
   display: none;
 }
 
+/* While an Ask Oasis answer is open under the hero bar, the hero grows to fit it. On large
+   screens the corridor would then grow too and pass behind the buttons, so it steps aside
+   and the water stays. */
+@media (min-width: 1024px) {
+  .bo-hero:has([data-ask-answer]) .bo-hero-corridor {
+    visibility: hidden;
+  }
+}
+
 /* The cookie banner sits where the mobile "Book a call" bar would; hide the bar meanwhile. */
-html[data-consent-open] .bo-book-bar {
+html[data-consent-open] .bo-book-bar,
+html[data-consent-open] .bo-ask-launcher {
   display: none;
 }
 

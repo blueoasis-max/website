@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { AskBar } from "@/components/ask-oasis/ask-bar";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { RingIcon } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
+import { HERO_CHIPS } from "@/content/ask-oasis";
 import { HOME_HERO } from "@/content/home";
 import type { HeroImageSets } from "@/content/hero-images";
 import { STAGE_PALETTES, type Stage } from "@/lib/lagos-time";
@@ -85,7 +87,7 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[rgb(var(--hero-base))] text-white [--focus-ring:#fff] lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[680px] lg:[--axis:72%]"
+      className="bo-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[rgb(var(--hero-base))] text-white [--focus-ring:#fff] lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[680px] lg:[--axis:72%] lg:has-[[data-ask-answer]]:h-auto lg:has-[[data-ask-answer]]:max-h-none"
     >
       <div
         aria-hidden="true"
@@ -139,7 +141,7 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
           sets={images}
           cards={CARDS}
           speed={SPEED}
-          className="-mx-[25%] mt-4 h-[78vw] max-h-[420px] min-h-[260px] w-[150%] max-lg:[--axis:50%] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:w-full"
+          className="bo-hero-corridor -mx-[25%] mt-4 h-[78vw] max-h-[420px] min-h-[260px] w-[150%] max-lg:[--axis:50%] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:w-full"
           source={
             <div ref={sourceRef} className="relative grid place-items-center">
               <RingIcon title={null} className="w-[clamp(20px,3.2cqw,46px)] text-white drop-shadow-[0_0_18px_rgb(var(--hero-light)/0.55)]" />
@@ -148,25 +150,33 @@ export function HomeHero({ images, variant = "combined", stage }: Props) {
         />
       ) : null}
 
-      <div ref={askRef} className="relative z-10 mx-auto mt-auto w-full max-w-2xl px-4 pt-6 pb-6 sm:px-8 lg:pb-8">
-        <div className="flex items-center gap-3 rounded-brand border border-white/20 bg-[rgb(var(--hero-deep)/0.82)] p-2 pl-4">
-          <RingIcon title={null} className="size-5 shrink-0 text-white" />
-          <label htmlFor="ask-oasis-hero" className="sr-only">
-            {copy.askOasis.label}
-          </label>
-          <input
-            id="ask-oasis-hero"
-            type="text"
-            disabled
-            placeholder={copy.askOasis.placeholder}
-            className="min-w-0 flex-1 bg-transparent py-2 text-base text-white placeholder:text-mist disabled:cursor-not-allowed"
-          />
-          <span className="shrink-0 rounded-[6px] bg-white/12 px-3 py-2 text-sm font-semibold text-white">
-            <span className="sr-only">{copy.askOasis.label}: </span>
-            {copy.askOasis.status}
-          </span>
-        </div>
+      <div ref={askRef} className="relative z-10 mx-auto mt-auto w-full max-w-3xl px-4 pt-6 pb-6 sm:px-8 lg:pb-8">
+        <AskBar tone="hero" source="hero" chips={HERO_CHIPS} fallback={<AskOasisComingSoon />} />
       </div>
     </section>
+  );
+}
+
+/** The ask bar until Ask Oasis is configured: visibly not live yet. */
+function AskOasisComingSoon() {
+  const copy = HOME_HERO;
+  return (
+    <div className="flex items-center gap-3 rounded-brand border border-white/20 bg-[rgb(var(--hero-deep)/0.82)] p-2 pl-4">
+      <RingIcon title={null} className="size-5 shrink-0 text-white" />
+      <label htmlFor="ask-oasis-hero" className="sr-only">
+        {copy.askOasis.label}
+      </label>
+      <input
+        id="ask-oasis-hero"
+        type="text"
+        disabled
+        placeholder={copy.askOasis.placeholder}
+        className="min-w-0 flex-1 bg-transparent py-2 text-base text-white placeholder:text-mist disabled:cursor-not-allowed"
+      />
+      <span className="shrink-0 rounded-[6px] bg-white/12 px-3 py-2 text-sm font-semibold text-white">
+        <span className="sr-only">{copy.askOasis.label}: </span>
+        {copy.askOasis.status}
+      </span>
+    </div>
   );
 }

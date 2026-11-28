@@ -1,8 +1,8 @@
 # Setting up the integrations
 
-This guide connects the four services the founders chose: **Resend** (form emails), a **Google Sheet** (lead log),
-**Cal.com** (booking) and **Google Analytics 4** (analytics with cookie consent). The website code is already wired
-for all four. It reads its keys from a private file called `.env.local`, and anything you haven't set yet shows a
+This guide connects the five services the founders chose: **Resend** (form emails), a **Google Sheet** (lead log),
+**Cal.com** (booking), **Google Analytics 4** (analytics with cookie consent) and the **Claude API** from Anthropic
+(the Ask Oasis assistant). The website code is already wired for all five. It reads its keys from a private file called `.env.local`, and anything you haven't set yet shows a
 safe fallback.
 
 Allow about an hour, plus waiting time for the domain check in step 1.4.
@@ -67,9 +67,13 @@ Suggested order: Resend first (its domain check can take a while), then the Goog
    verified this app". That's expected for your own script: click **Advanced** → **Go to … (unsafe)** → **Allow**.
 6. Copy the **Web app URL** (it ends in `/exec`) into `GOOGLE_SHEET_WEBHOOK_URL`, then restart `npm run dev`.
 7. **Test it.** Send the contact form. A row should appear in a new **Enquiries** tab, with the headings created
-   automatically. Bookings go to a **Bookings** tab once step 3.7 is done.
+   automatically. Bookings go to a **Bookings** tab once step 3.7 is done, and anonymised Ask Oasis questions go to a
+   **Questions** tab once step 5 is done.
 
 Good to know:
+- **Already set up the sheet before Ask Oasis was added?** The script now also has a **Questions** tab. Paste the
+  latest `integrations/google-sheet-apps-script.gs` over the old code, put your secret back in, save, and publish
+  it as a new version (next point). Until you do, everything else keeps working; only the question log is skipped.
 - If you edit the script later, go to **Deploy** → **Manage deployments** → ✏️ → Version: **New version**, so the
   same URL keeps working.
 - The sheet holds personal data. Share it only with the founders, and delete old rows in line with the privacy
@@ -184,12 +188,53 @@ Events the site sends (only after consent):
 | `currency_toggle` | NGN/USD switched |
 | `theme_switch` | Auto/Light/Dark chosen |
 
+## 5. Ask Oasis: the AI assistant (Claude API)
+
+| Put in `.env.local` | Where you get it |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | platform.claude.com → **API keys** → **Create key** (starts with `sk-ant-`) |
+| `ASK_OASIS_MODEL` | Optional. Leave empty for Claude Opus 5.5 |
+| `ASK_OASIS_EFFORT` | Optional. Leave empty for `low` (fast, short replies) |
+
+1. Sign up at https://platform.claude.com with blueoasis@blueoasis.me and create an organisation called
+   `Blue Oasis`.
+2. Go to **Billing**, add a card and buy a small amount of prepaid credit to start (for example $20). The API is billed
+   per use; see the cost note below.
+3. **Set a spend limit** under **Limits** (for example $50 a month). This is the real safety net: the website also
+   limits each visitor to 30 messages per 10 minutes and 20 questions per conversation, but only Anthropic's limit is
+   guaranteed.
+4. Go to **API keys** → **Create key**. Name it `blueoasis.me website`, copy it (it's shown only once) into
+   `ANTHROPIC_API_KEY`, and restart `npm run dev`.
+   - The key is read only on the server. Never put it in a variable starting with `NEXT_PUBLIC_`, and never share it.
+5. **Test it.**
+   - The Home hero now has a working ask bar with tap-to-ask chips, and every page has an **Ask Oasis** button at the
+     bottom right.
+   - Ask "What does the Care plan include?": the answer appears under the bar with a package card in your currency.
+   - Try the Growth check chip, ask to book a call, and ask to talk on WhatsApp. Without WhatsApp and SMS numbers it
+     offers email and a call instead.
+   - The terminal running `npm run dev` prints one line per reply with the tokens used, which is how you can check
+     cost.
+6. **Question log.** Once the Google Sheet is set up (step 2, including the script update), each question is added
+   to the **Questions** tab, with email addresses and phone numbers removed. Names can still slip through, so treat
+   the tab as personal data and delete old rows in line with the privacy policy.
+7. When it all works, tell us so we can switch on the night message in the Lagos status line ("our AI is still
+   answering").
+
+Good to know:
+- **What it knows.** Ask Oasis answers only from the site's own content files (`src/content/`, including the prices
+  in `pricing.json`). Change a price there and the assistant uses the new one after the next restart or deploy.
+- **WhatsApp and SMS numbers.** When you have them, add them to `MESSAGING` in `src/content/site.ts` (international
+  format, digits only). The handoff then opens WhatsApp or a text message with the visitor's request filled in.
+- **Cost.** About 1–2 US cents per message, so a typical conversation costs roughly 5–10 US cents. See the
+  "Ask Oasis" notes in `TODO.md` for the breakdown and cheaper options.
+
 ---
 
 ## When the site is deployed (later, with the founders' approval)
 
 Add the same variables in Vercel under **Project** → **Settings** → **Environment Variables**, for both Production and
-Preview. After changing any `NEXT_PUBLIC_` value, redeploy. Then point the Cal.com webhook at the live address.
+Preview. After changing any `NEXT_PUBLIC_` value or `ANTHROPIC_API_KEY`, redeploy (pages are built with Ask Oasis on
+or off). Then point the Cal.com webhook at the live address.
 
 ## Quick reference
 
@@ -204,6 +249,9 @@ Preview. After changing any `NEXT_PUBLIC_` value, redeploy. Then point the Cal.c
 | `GOOGLE_SHEET_WEBHOOK_URL` | Google Sheet | No sheet row. The form still works if Resend is set |
 | `GOOGLE_SHEET_WEBHOOK_SECRET` | Google Sheet | Same as above |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 | No analytics and no cookie banner |
+| `ANTHROPIC_API_KEY` | Claude API | No assistant: "Coming soon" in the hero, written answers on the pricing page |
+| `ASK_OASIS_MODEL` | Claude API | Claude Opus 5.5 |
+| `ASK_OASIS_EFFORT` | Claude API | `low` |
 
 With neither Resend nor the sheet set, the contact form never pretends to send. It says so and offers a pre-filled
 email instead.

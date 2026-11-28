@@ -2,7 +2,7 @@
 
 > **For Claude (or any AI/developer) building blueoasis.me.** Read this whole file before writing code or copy. It is the single source of truth for the business, the offers, the brand and the site requirements. If something you need is not here, ask — do not invent it.
 >
-> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided).
+> Source: *Blue Oasis — Business & Brand Master Document* (November 2026). Last updated: 28 November 2026 (ripple corridor hero restored; dusk timing, the length of the free strategy call and the Cal.com booking questions decided; Ask Oasis built on the Claude API).
 >
 > **Maintenance:** this copy in the repository is the master. The founders send changes as notes, and Claude applies them here. Don't replace this file with a whole new copy.
 
@@ -386,6 +386,14 @@ It appears in three places, as one assistant with one memory per visit:
 - Works on mobile; keyboard accessible; does not slow the page (load the chat script after the main content).
 
 **Tech note:** an LLM API (**Claude API from Anthropic** — decided) with a system prompt built from this file, a small retrieval knowledge base of approved answers, and tool calls for "open booking", "show package", "hand off to WhatsApp/SMS". The API key stays on the server (a Next.js API route), never in the browser.
+
+**As built (28 November 2026):**
+- Model: **Claude Opus 5.5**, at low effort for quick, short replies (switchable to Sonnet 5.5 or Haiku 5.5 in settings). If Anthropic's safety checks decline a reply, it is re-run on Anthropic's recommended fallback model.
+- Knowledge: generated from the site's own content files (company facts, offers, `pricing.json`, approved FAQ answers and statistics), so the assistant and the pages never disagree. It is small enough to send in full with every message, cached, so no separate retrieval step is needed.
+- Package cards show the price from `pricing.json` in the visitor's currency; the model never types the card's price.
+- Until WhatsApp and SMS numbers exist (Section 9), the handoff offers a pre-filled email and the free strategy call.
+- Without an API key the site shows the ask bar as "Coming soon" and keeps the written answers.
+- Estimated cost: about 1–2 US cents per message, roughly 5–10 cents per conversation (to confirm with real traffic). Set a monthly spend limit in the Anthropic Console.
 
 ### 8.3 Missed-enquiry calculator (Home and Services)
 - Inputs: enquiries missed per week, average value of a customer, currency (defaults by location).

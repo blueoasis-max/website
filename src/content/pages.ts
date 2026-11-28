@@ -24,6 +24,8 @@ export const SERVICES_PAGE = {
   onboardingHeading: "How onboarding works",
   growthCheck:
     "Not sure which fits? Our 60-second Growth check is coming soon — for now, book a free strategy call and we'll recommend one.",
+  growthCheckLive: "Not sure which fits? Answer five quick questions and Ask Oasis will recommend one package.",
+  growthCheckButton: "Take the 60-second Growth check",
   comparePricing: "Compare every detail on the pricing page",
 } as const;
 
