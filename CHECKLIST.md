@@ -16,7 +16,7 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 - [x] Look at the new hero, pricing switcher, contact form and footer in your own browser (28 Nov, on a phone too)
 - [ ] Send Claude the video for the "Watch it work" animation
-- [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
+- [x] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified" (verified 28 Nov, EU region; Zoho MX untouched)
 - [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
 - [x] Google Sheet: finish the small tests you mentioned (contact form row and email confirmed 28 Nov)
 - [ ] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
