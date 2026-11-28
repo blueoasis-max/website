@@ -1,0 +1,54 @@
+# Blue Oasis website: what's left
+
+Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` and `SETUP-INTEGRATIONS.md`.
+
+## 1. Claude can do these now (nothing needed from you)
+
+- [ ] Mobile speed: raise the mobile Lighthouse score from about 65–70 to the 90 target, starting with the hero
+- [ ] Accessibility and QA pass: keyboard and screen reader on every page; check in Safari and Firefox
+- [ ] Remove the internal `/lab` pages (once the hero is final)
+
+## 2. Accounts and settings (you)
+
+- [ ] Resend: add the DNS records for blueoasis.me (needs your approval) and wait for "Verified"
+- [ ] Resend: set `CONTACT_FROM_EMAIL`, then check that visitors get the confirmation email
+- [ ] Google Sheet: finish the small tests you mentioned
+- [ ] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
+      cancel it
+- [ ] Google Analytics: accept the cookie banner, click around, and check Reports → Realtime
+- [ ] Ask Oasis (on hold until you're ready to pay):
+  - [ ] Create the Anthropic account and set a monthly spend limit
+  - [ ] Put the key in `ANTHROPIC_API_KEY` in `.env.local`
+  - [ ] Re-paste the Google Sheet script and publish a new version (adds the Questions tab)
+  - [ ] Try it with the real model and tell Claude how the answers read
+  - [ ] Claude: switch on the "our AI is still answering" evening message
+
+## 3. Content still marked TBD (you)
+
+- [ ] WhatsApp number (Nigeria) and SMS number (US)
+- [ ] LinkedIn URL, Instagram and TikTok handles
+- [ ] Naira prices for the growth retainers
+- [ ] Contract terms for Nigerian clients
+- [ ] Number of founding-client places left (only if you want a counter shown)
+- [ ] Case studies and testimonials (once founding clients agree)
+- [ ] First Insights article (whenever you have one)
+- [ ] Designer's original vector logo, if one exists
+- [ ] Hero photo licences cleared, or photos replaced
+
+## 4. Legal (you)
+
+- [ ] Lawyer's review of the privacy policy and terms
+- [ ] Business registration details for the legal pages
+- [ ] Claude: take the pages out of `noindex` once no `[[TBD]]` is left
+
+## 5. Launch (each step needs your approval)
+
+- [ ] Choose the GitHub organisation name and who owns it
+- [ ] Create the private GitHub repository under that organisation
+- [ ] Create the Vercel project and add the keys from `.env.local`
+- [ ] Move Vercel to the Pro plan before going live
+- [ ] Find the domain registrar and DNS access for blueoasis.me
+- [ ] Connect blueoasis.me, keeping the existing email (MX) records
+- [ ] Point the Cal.com webhook at the live site, then check a booking reaches the sheet
+- [ ] Test on a real Android phone and an iPhone
+- [ ] Re-measure speed on the live preview
