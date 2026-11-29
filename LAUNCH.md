@@ -28,12 +28,21 @@ or your email. Steps 4–5 are the real launch.
 4. Click **Deploy**. You get a link like `website-xxxx.vercel.app`.
 
 Vercel needs the **Pro** plan to deploy a private repository owned by a GitHub organisation (and its terms
-require Pro for a business site anyway). The founders started the 14-day **Pro Trial** on 29 Nov 2026: add a card
-before it ends, or the project pauses.
+require Pro for a business site anyway). Add a card before the Pro trial ends, or the project pauses.
 
-**Done 29 Nov 2026:** organisation `blueoasis-me`, private repository `blueoasis-me/website`, Vercel team
-"BlueOasis", project `website` (its vercel.app address is under Project → Settings → Domains). Six keys added for
-Production. Every push to `main` redeploys. Keys added later only take effect after a redeploy.
+**Set up 29 Nov 2026, all on blueoasis@blueoasis.me** (the same email Cal.com uses and git commits are made
+with, so Vercel never blocks a push): GitHub organisation `blueoasis-max`, private repository
+`blueoasis-max/website`; a Vercel account on the same email with project `website` (its vercel.app address is under
+Project → Settings → Domains). Seven keys added for Production. Every push to `main` redeploys; keys added later
+only take effect after the next deploy (Vercel can't "redeploy" an old deployment; push a fresh commit).
+
+Superseded the same day: the first attempt used organisation `blueoasis-me` and a Vercel account on another
+email, whose pushes Vercel blocked because the commit email wasn't on that account. Delete the old Vercel project
+and account, and archive `blueoasis-me/website`, once the new set-up is confirmed.
+
+**Cal.com webhook:** Subscriber URL `<site address>/api/cal-webhook`, secret = `CAL_WEBHOOK_SECRET`; use **Ping
+test** (expect 200). A 401 means the secrets differ (or Cal.com's secret box is empty); 503 means the site doesn't
+have `CAL_WEBHOOK_SECRET` yet.
 
 ## 3. Test the preview
 

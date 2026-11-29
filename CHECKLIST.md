@@ -60,10 +60,11 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 
 ## 5. Launch (each step needs your approval; how-to in `LAUNCH.md`)
 
-- [x] Choose the GitHub organisation name and who owns it (`blueoasis-me`, 29 Nov)
-- [x] Create the private GitHub repository under that organisation (`blueoasis-me/website`; code pushed 29 Nov)
+- [x] Choose the GitHub organisation name and who owns it (`blueoasis-max`, on blueoasis@blueoasis.me, 29 Nov)
+- [x] Create the private GitHub repository under that organisation (`blueoasis-max/website`; code pushed 29 Nov)
 - [x] Create the Vercel project and add the keys from `.env.local` (29 Nov; preview live, booking, cookie banner and every page checked)
-- [ ] Move Vercel to the Pro plan before going live (14-day Pro Trial started 29 Nov: add a card before it ends)
+- [ ] Move Vercel to the Pro plan before going live (add a card before the trial ends)
+- [ ] Delete the old Vercel project and account (other email) and archive the old `blueoasis-me` repository, once the new set-up is confirmed
 - [x] Find the domain registrar and DNS access for blueoasis.me (Namecheap; email on Zoho)
 - [ ] Connect blueoasis.me, keeping the existing email (MX) records
 - [ ] Point the Cal.com webhook at the live site, then check a booking reaches the sheet
