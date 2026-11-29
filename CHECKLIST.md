@@ -8,8 +8,10 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
       100 everywhere. Re-measure on the deployed preview (this machine's numbers vary too much to confirm 90)
 - [x] Accessibility and QA pass (28 Nov): axe and keyboard on every page, day and night, desktop and phone; Safari's
       engine (WebKit) checked
-- [ ] Still to check: Firefox (needs the Microsoft Visual C++ runtime on this machine) and a real screen reader
-      (NVDA on Windows or VoiceOver on a Mac/iPhone)
+- [x] Firefox (29 Nov): automated tests, keyboard and visual checks pass; Firefox is installed on this computer
+- [ ] Still to check: a real screen reader (NVDA on Windows or VoiceOver on a Mac/iPhone)
+- [x] Launch prep (29 Nov): preview links kept out of Google, security headers added, no secrets in git history,
+      step-by-step guide in `LAUNCH.md`
 - [x] Remove the internal `/lab/styleguide` page
 
 ## 2. Accounts and settings (you)
@@ -49,13 +51,13 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] Business registration details for the legal pages
 - [ ] Claude: take the pages out of `noindex` once no `[[TBD]]` is left
 
-## 5. Launch (each step needs your approval)
+## 5. Launch (each step needs your approval; how-to in `LAUNCH.md`)
 
 - [ ] Choose the GitHub organisation name and who owns it
 - [ ] Create the private GitHub repository under that organisation
 - [ ] Create the Vercel project and add the keys from `.env.local`
 - [ ] Move Vercel to the Pro plan before going live
-- [ ] Find the domain registrar and DNS access for blueoasis.me
+- [x] Find the domain registrar and DNS access for blueoasis.me (Namecheap; email on Zoho)
 - [ ] Connect blueoasis.me, keeping the existing email (MX) records
 - [ ] Point the Cal.com webhook at the live site, then check a booking reaches the sheet
 - [ ] Test on a real Android phone and an iPhone

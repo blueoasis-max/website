@@ -33,7 +33,10 @@ export function labelOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(labelOf).join("");
   if (isValidElement<{ children?: ReactNode; className?: string }>(node)) {
-    if (node.props.className?.includes("sr-only")) return "";
+    // Skip screen-reader-only text, and the alternative label of a responsive pair
+    // (e.g. <span class="xl:hidden">short</span><span class="hidden xl:inline">long</span>).
+    const classes = node.props.className?.split(/\s+/) ?? [];
+    if (classes.includes("sr-only") || classes.includes("hidden")) return "";
     return labelOf(node.props.children);
   }
   return "";

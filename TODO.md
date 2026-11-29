@@ -159,8 +159,16 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   issues. Keyboard walk on every page: every focus stop on screen with a visible focus indicator (fixed: footer links
   hidden behind the entrance animation, hero buttons still fading in, the contact form's dropdown in Safari, and the
   form's focus ring strengthened to 3:1). One heading 1 per page, no skipped levels, every image and control named.
-  Duplicate section name on Services fixed. WebKit (Safari's engine) checked; Firefox could not run on this machine
-  (missing Microsoft Visual C++ runtime) and a real screen reader (NVDA/VoiceOver) was not available — both still to do.
+  Duplicate section name on Services fixed. WebKit (Safari's engine) checked. A real screen reader (NVDA/VoiceOver)
+  was not available — still to do.
+- Firefox (29 Nov): the Visual C++ runtime and Firefox 160 installed with the founders' approval. The test suite now
+  has `firefox` and `motion-firefox` projects (desktop; Playwright can't emulate phones in Firefox). Keyboard,
+  overflow and console sweep on every page, day and night, desktop and phone width: no problems. Screenshots of the
+  hero, pricing gradients, values, footer and button hover match Chrome. Playwright's Firefox build crashes the page
+  when five axe rules run after a `getByRole` lookup by name (reproduced on a bare two-section page, so a tool bug);
+  those rules are skipped in Firefox only (`tests/helpers.ts`) and still run in Chrome and on the phone.
+- Fixed (29 Nov, every browser): the header "Book a free strategy call" button lit up green instead of the blue the
+  design maps to it, because both its responsive labels were read together.
 
 ## Measured results (27 Nov 2026, local production build)
 

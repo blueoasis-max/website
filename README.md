@@ -28,7 +28,7 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then TypeScript check |
 | `npm run check:contrast` | WCAG contrast checks for every colour pair, at every 5 minutes of the Lagos day and for the Light and Dark choices |
-| `npm test` | Playwright end-to-end and axe accessibility tests (builds and serves the site on port 3200, one browser at a time). First run: `npx playwright install chromium` |
+| `npm test` | Playwright end-to-end and axe accessibility tests (builds and serves the site on port 3200, one browser at a time) in Chrome, a Pixel 7 and desktop Firefox. First run: `npx playwright install chromium firefox` (Firefox on Windows needs the Microsoft Visual C++ runtime) |
 
 ## Editing content (no layout code needed)
 

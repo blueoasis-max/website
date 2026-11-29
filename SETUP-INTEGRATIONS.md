@@ -232,7 +232,7 @@ Good to know:
 
 Add the same variables in Vercel under **Project** → **Settings** → **Environment Variables**, for both Production and
 Preview. After changing any `NEXT_PUBLIC_` value or `ANTHROPIC_API_KEY`, redeploy (pages are built with Ask Oasis on
-or off). Then point the Cal.com webhook at the live address.
+or off). Then point the Cal.com webhook at the live address. The full launch steps are in `LAUNCH.md`.
 
 ## Quick reference
 

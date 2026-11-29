@@ -40,6 +40,12 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
     },
     { name: "mobile", testIgnore: /motion\.spec/, use: { ...devices["Pixel 7"] } },
+    // Firefox's own engine (Gecko), desktop only: Playwright can't emulate phones in Firefox.
+    {
+      name: "firefox",
+      testIgnore: /motion\.spec/,
+      use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 800 } },
+    },
     // Animation-on tests run last and one browser at a time (see tests/motion.spec.ts).
     {
       name: "motion-desktop",
@@ -54,6 +60,13 @@ export default defineConfig({
       dependencies: ["motion-desktop"],
       fullyParallel: false,
       use: { ...devices["Pixel 7"] },
+    },
+    {
+      name: "motion-firefox",
+      testMatch: /motion\.spec/,
+      dependencies: ["firefox"],
+      fullyParallel: false,
+      use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 800 } },
     },
   ],
   webServer: [
