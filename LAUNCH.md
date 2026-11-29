@@ -27,8 +27,13 @@ or your email. Steps 4–5 are the real launch.
    ticked for **Production** and **Preview**. Claude can list the names; never paste the values into a chat.
 4. Click **Deploy**. You get a link like `website-xxxx.vercel.app`.
 
-The free (Hobby) plan is fine for a private preview. Vercel's terms require the **Pro** plan for a business site,
-so upgrade before step 5.
+Vercel needs the **Pro** plan to deploy a private repository owned by a GitHub organisation (and its terms
+require Pro for a business site anyway). The founders started the 14-day **Pro Trial** on 29 Nov 2026: add a card
+before it ends, or the project pauses.
+
+**Done 29 Nov 2026:** organisation `blueoasis-me`, private repository `blueoasis-me/website`, Vercel team
+"BlueOasis", project `website` (its vercel.app address is under Project → Settings → Domains). Six keys added for
+Production. Every push to `main` redeploys. Keys added later only take effect after a redeploy.
 
 ## 3. Test the preview
 
