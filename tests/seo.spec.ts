@@ -8,7 +8,7 @@ test.describe("SEO", () => {
     for (const path of ["", "/services", "/pricing", "/about", "/contact"]) {
       expect(xml).toContain(`<loc>https://blueoasis.me${path}</loc>`);
     }
-    for (const hidden of ["/case-studies", "/privacy", "/terms", "/lab", "/insights"]) {
+    for (const hidden of ["/work", "/case-studies", "/privacy", "/terms", "/lab", "/insights"]) {
       expect(xml).not.toContain(`blueoasis.me${hidden}`);
     }
   });

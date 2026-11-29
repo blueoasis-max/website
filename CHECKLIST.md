@@ -38,7 +38,14 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] LinkedIn URL, Instagram and TikTok handles
 - [ ] Contract terms for Nigerian clients
 - [ ] Number of founding-client places left (only if you want a counter shown)
-- [ ] Case studies and testimonials (once founding clients agree)
+- [ ] Past clients (Work page and logo loop, all hidden for now; preview them at `/lab/clients`). For each client:
+      was the work delivered, may we show their name and logo, any real results, a testimonial, the official logo
+      file and pictures of the finished work, and was it done as Blue Oasis. Then tell Claude which to switch on
+      (the Work page joins the menu once three are on)
+- [ ] Decide whether Eddyliz Printz Xpress is a client, partner or past employer
+- [ ] Better slider pictures for the Work page: photos of the finished work (the current covers are PDF pages
+      with their own big titles, which compete with the slider's title)
+- [ ] Testimonials (shown once three clients have approved their quotes)
 - [ ] First Insights article (whenever you have one)
 - [ ] Designer's original vector logo, if one exists
 - [ ] Hero photo licences cleared, or photos replaced

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   // Lets the test suite build a second copy (with Ask Oasis switched on) next to the normal one.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // The hidden case studies page became /work (client pack, 29 Nov).
+  async redirects() {
+    return [{ source: "/case-studies", destination: "/work", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

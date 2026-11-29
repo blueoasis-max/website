@@ -92,7 +92,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Contact page booking panel | "Online booking is coming soon" + email | `NEXT_PUBLIC_CAL_LINK` → "Show available times" loads the calendar inline |
 | Bookings in the Google Sheet | Webhook route built (`/api/cal-webhook`); answers 503 without a secret | `CAL_WEBHOOK_SECRET` + the webhook in Cal.com, on the deployed site |
 | `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
-| `/case-studies` | Hidden (not in nav, sitemap or search); empty state | Client-approved case studies (`src/content/case-studies.ts`) |
+| `/work` (was `/case-studies`, which redirects) and the home logo loop | All 11 clients from the founders' client pack hidden: `/work` empty and out of search, `/work/<client>` 404, no logo loop on Home. Private preview of every client at `/lab/clients` | Per client, in `src/content/clients.json`: `delivered_confirmed`, `permission: "confirmed"`, `show: true` (Work joins the menu and sitemap at three) |
 | Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
 | Pricing "?" prompts and question chips | Without a key: jump to the written answers lower on the page | With `ANTHROPIC_API_KEY` they open the answer in Ask Oasis (built) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
@@ -195,7 +195,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 - [ ] WhatsApp, Telegram, Instagram and TikTok handles/numbers
 - [ ] Designer's original vector logo, if one exists (traced SVGs in `logo/` are in use)
-- [ ] Case studies and testimonials (from founding clients)
+- [ ] Client confirmations for the Work page (`Blue_Oasis_Clients.md`, section 7): delivered, permission, results,
+      testimonial, official logo, images, framing. All 11 clients are hidden (`show: false`) until then.
 - [ ] Contract terms for Nigerian clients
 - [ ] Lawyer review of the privacy policy and terms (and business registration details)
 - [ ] GitHub organisation/account for the repository

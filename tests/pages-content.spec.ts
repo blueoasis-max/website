@@ -83,11 +83,13 @@ test.describe("about, insights and case studies", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
-  test("case studies are hidden from navigation and search", async ({ page }) => {
+  test("work is hidden from navigation and search until clients are shown; /case-studies moved to /work", async ({ page }) => {
     const res = await page.goto("/case-studies");
     expect(res?.status()).toBe(200);
+    await expect(page).toHaveURL(/\/work$/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.getByText("once our founding clients have approved them")).toBeVisible();
-    await expect(page.locator('a[href="/case-studies"]')).toHaveCount(0);
+    await expect(page.getByText("once our clients have agreed to be shown")).toBeVisible();
+    await expect(page.locator('a[href="/work"]')).toHaveCount(0);
+    await expect(page.locator(".slider-wrapper")).toHaveCount(0);
   });
 });

@@ -227,7 +227,7 @@ Added by Claude for the founders to keep or remove:
 - Home "What we offer": gradient bars along the top of the AI follow-up and growth services cards.
 
 ### Founders' components used as is (decided 28 November 2026)
-The founders asked for supplied components to be used as designed, without recolouring them to the brand palette for now. Since 28 November 2026 the **hero** (`hero - 1.md`, scroll-morph hero) uses the brand colours (the page ground with a faint glow in the heading colour) and the **footer**'s hills are brand blues instead of green; these keep their own colours: the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks). The footer (`cta.md`, "Meadow Rise Footer") keeps its layout, motion and serif italic accent. They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
+The founders asked for supplied components to be used as designed, without recolouring them to the brand palette for now. Since 28 November 2026 the **hero** (`hero - 1.md`, scroll-morph hero) uses the brand colours (the page ground with a faint glow in the heading colour) and the **footer**'s hills are brand blues instead of green; these keep their own colours: the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks). The footer (`cta.md`, "Meadow Rise Footer") keeps its layout, motion and serif italic accent. The **Work slider** (`client component.md`, "Lumina interactive list", 29 November 2026) keeps its own dark look, Cormorant Garamond display type and glass transition; its commercial fonts (PP Neue Montreal, PPSupplyMono) aren't in the project, so Inter and the system monospace stand in. They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
 
 ### Voice and tone
 A confident senior adviser who explains things simply.
@@ -272,6 +272,8 @@ The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis
 5. **Footer hills (every page; added 28 November 2026, founders' decision).** The closing call to action and the site footer are the founders' "Meadow Rise Footer" (`cta.md`), used as is: a serif-italic accent in a pale sky over six ridges of hills that roll into haze, the nearest darkening into the footer ground. The hills are brand blues (founders, 28 November 2026, instead of the component's green): white-to-Mist sky, hills from pale Mist through Oasis Blue to a Deep Navy ground, Oasis Blue headline and button (`src/lib/footer-palettes.ts`). When the footer comes into view, a horizon line draws out, the hills rise back to front while the fog lifts, the headline rises word by word, and faint wildflower drawings sketch themselves into the ground; afterwards mist drifts between the ridges, the light follows the pointer, and the hills shift in parallax. In the dark theme the range is moonlit blue under a Deep Navy sky, with stars. The hills are painted once per size and composited each frame, and the canvas sleeps when the footer is off-screen.
 6. **OASIS values (Home and About; added 28 November 2026).** When the values strip scrolls into view, the five tiles rise in one after another, each letter lifts out of a mask and a short rule draws under it, so O-A-S-I-S spells itself out. Plays once.
 7. **"How it works" (Services; added 28 November 2026).** The three AI follow-up steps (instant reply → follow-up → human handoff): a line draws across each step in turn, then its text rises in. Plays once.
+8. **Client logo loop (Home under the hero, and the Work page; added 29 November 2026, founders' client pack `Blue_Oasis_Clients.md`).** "Brands our team has worked with": an endless, slow row of client logos (about 40 px/s) that pauses on hover and keyboard focus; each logo opens that client's project snapshot. A still, wrapping row for reduced motion and Pause. Appears only once a client is shown.
+9. **Work slider (top of the Work page; added 29 November 2026, founders' `client component.md`, used as is).** The "Lumina interactive list": one slide per shown client (cover image, name, short description, link to the project), with a WebGL glass transition, split-letter title animations, a numbered counter and progress-line navigation that auto-advances every 5 seconds. Its own dark look and Cormorant Garamond display type, as supplied. No auto-advance and instant changes for reduced motion and Pause; auto-advance also pauses on hover and focus.
 
 Everything else stays **still and clean**: no fade-up on every section, no hover animation on every card, no scattered effects. Two small feedback effects are not motion moments: the button hover (Section 5, Buttons) and the card rising in when a tab is chosen in the AI follow-up package switcher (Section 7, Pricing).
 
@@ -307,7 +309,8 @@ If the founders choose Framer instead of custom code: **Conversion** (free — h
 /about            About
 /services         Services (AI follow-up + growth retainers + add-ons)
 /pricing          Pricing (US dollars)
-/case-studies     Case studies  ← build the template, keep it HIDDEN from nav until real content exists
+/work             Work ("Brands our team has worked with"; replaced /case-studies 29 Nov 2026) ← in the nav only once 3+ clients are shown
+/work/<client>    One page per shown client
 /insights         Insights (blog)
 /contact          Contact / book a call
 /privacy          Privacy policy   [[TBD: legal text]]
@@ -319,7 +322,8 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 ### Home `/`
 - **Hero:** H1 "From online presence to market authority." Sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative." CTA: Book a free strategy call · secondary: See pricing.
 - **Scroll-morph hero** (Section 6, moment 1): photo cards circle the opening line, then open into an arc as the visitor scrolls while the headline, subheading and buttons fade in.
-- **Ask Oasis bar** directly under the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
+- **Client logo loop** directly under the hero, "Brands our team has worked with" (Section 6, moment 8), once clients are shown (Section 7, Work).
+- **Ask Oasis bar** under the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
 - **Problem strip:** missed enquiries and slow replies cost customers (use a sourced stat from Section 11).
 - **"Watch it work" scroll story** (Section 6, moment 2) for the AI follow-up offer.
 - **What we offer — every service** (restructured 28 November 2026): AI follow-up ("Never lose an enquiry again") as the lead card; beside it the five growth services (Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory), noting they combine into the Foundation, Growth and Scale & Authority plans; underneath, the one-off add-ons.
@@ -353,8 +357,14 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - Label prices as "Prices may change" in small print.
 - **No traditional FAQ accordion.** Questions are answered by Ask Oasis (Section 8): an ask bar at the top of the pricing page with tap-to-ask chips, and small "?" prompts beside the relevant price. For SEO and no-JavaScript visitors, also render the same questions and answers as plain crawlable text (with `FAQPage` schema) lower on the page, visually quiet. Starter questions (answers only from this file): Do you work with businesses outside Nigeria? (Yes — US, UK, Canada, Australia and more.) What does the Care plan include? Who pays WhatsApp/SMS fees? (The client, at cost.) Can I add extras? (Yes, from the rate card.) Are there long contracts? (US/international: billed monthly by card, no long contracts.) [[TBD: confirm contract terms for Nigerian clients]]
 
-### Case studies `/case-studies` (hidden for now)
-- Message: "Results, not likes." Template: client, challenge, what we did, before/after numbers, quote. No content until real clients approve.
+### Work `/work` (replaced the hidden case studies page, 29 November 2026)
+From the founders' client pack (`Blue_Oasis_Clients.md`; data in `src/content/clients.json`, case files in `docs/clients/case-files/`). Wording: **"Brands our team has worked with"**, because some work was done before Blue Oasis (under Eddyliz Printz or TheBrownSage). Never show Eddyliz Printz's own client list, prices or budgets from the documents, or "TBS / The Brown Sage" as a client.
+- **Who appears:** only clients with `show: true`; a logo only with `permission: "confirmed"` (otherwise a text wordmark). Results only when confirmed (metric, before/after, period, source); a quote only with `approved: true`. All 11 clients start hidden; the founders switch them on.
+- **Page:** the Work slider (Section 6, moment 9), the heading and intro "A selection of brands our team has worked with.", the logo loop (moment 8), project cards with service filters, and "Book a free strategy call". Joins the navigation and sitemap once at least three clients are shown; until then it is out of search.
+- **Project snapshot:** clicking a logo opens a drawer (from the right on desktop, a bottom sheet on phones): logo, name, industry and location (city only), service chips, About, The problem, What we did, What we delivered, What we achieved, Results (only if confirmed), Testimonial (only if approved), Gallery (opens larger), "Book a free strategy call" and a link to the client's own page `/work/<client>`. Founders' working notes ("[[TBD]]", "(Confirm …)") never show.
+- **Testimonials ("What clients say"):** built, hidden until at least three approved quotes exist.
+- **Ask Oasis** knows only the shown clients, and never quotes results or testimonials that aren't confirmed.
+- **Private preview:** `/lab/clients` shows every client, including hidden ones, for the founders to review. Not linked, not indexed.
 
 ### Insights `/insights`
 - Message: "Making AI and data practical for small businesses." Blog index + article template. Seed with 0 posts (do not generate fake articles); optionally list planned topics as drafts in the CMS.
@@ -505,7 +515,7 @@ Use only these, always with the source link.
 
 - WhatsApp, Telegram, Instagram and TikTok handles/numbers
 - Designer's original vector logo, if one exists (traced SVGs are provided and usable)
-- Case studies and testimonials (from founding clients)
+- For each client in the client pack: was the work delivered, may we show their name and logo, any real results, a testimonial, official logo files and images of the finished work, and whether it was done as Blue Oasis (`Blue_Oasis_Clients.md`, section 7)
 - Contract terms for Nigerian clients
 - Lawyer review of the privacy policy and terms (business registration details to be added once registered)
 - GitHub organisation/account for the repository

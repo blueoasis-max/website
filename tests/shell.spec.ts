@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, watchErrors } from "./helpers";
 
-const ROUTES = ["/", "/about", "/services", "/pricing", "/insights", "/contact", "/privacy", "/terms", "/case-studies"];
+const ROUTES = ["/", "/about", "/services", "/pricing", "/insights", "/contact", "/privacy", "/terms", "/work"];
 
 for (const path of ROUTES) {
   test(`${path} has header, footer, one h1 and no accessibility or console errors`, async ({ page }) => {
