@@ -327,7 +327,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - **OASIS values** strip (animated, Section 6, moment 6).
 - **Who we help:** owner-led businesses with 2–10 people, in Nigeria and worldwide; also established companies.
 - **Proof:** 6+ years combined expertise; monthly transparent reporting. Testimonials section hidden until real ones exist.
-- **Final CTA:** in the site footer on every page (Section 6, moment 5): "Strategy first. Results always.", the measure-leads line, "Book a free strategy call" and "See pricing".
+- **Final CTA:** in the site footer on every page (Section 6, moment 5): "Strategy first. Results always.", "Likes don't pay the bills. We focus on the leads and sales that do, and show you the numbers every month." (founders, 29 Nov; the About page keeps the value proposition wording), "Book a free strategy call" and "See pricing".
 
 ### About `/about`
 - Message: "Growth architects, not content managers."
@@ -369,7 +369,7 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 
 ### Global elements
 - **Header:** logo, nav (Home, About, Services, Pricing, Insights, Contact), CTA button.
-- **Footer:** the closing call to action over the hills (Section 6, moment 5): "Strategy first. *Results always.*", the measure-leads line and "Book a free strategy call"; then the logo, positioning line, Lagos status line, "Explore" and "Contact" link columns, socials (once handles exist), © Blue Oasis, privacy/terms, Pause animations and Cookie settings. The component's newsletter signup is off until there is a newsletter and a list to store sign-ups.
+- **Footer:** the closing call to action over the hills (Section 6, moment 5): "Strategy first. *Results always.*", the "Likes don't pay the bills" line and "Book a free strategy call"; then the logo, positioning line, Lagos status line, "Explore" and "Contact" link columns, socials (once handles exist), © Blue Oasis, privacy/terms, Pause animations and Cookie settings. The component's newsletter signup is off until there is a newsletter and a list to store sign-ups.
 - **Ask Oasis chat bubble** on every page (Section 8), with a handoff option to WhatsApp (Nigeria) or SMS (US). [[TBD: numbers]]
 - **Sticky "Book a call" button** on mobile.
 - **Lagos status line** in the header or footer (Section 8).

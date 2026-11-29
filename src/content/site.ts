@@ -47,7 +47,7 @@ export const SOCIALS: { label: string; href: string | null }[] = [
 export const FOOTER_CTA = {
   headingLines: ["Strategy first.", "Results always."],
   accentLine: 1,
-  body: "Unlike content agencies that measure likes, we measure leads and sales — and show the numbers every month.",
+  body: "Likes don't pay the bills. We focus on the leads and sales that do, and show you the numbers every month.",
   secondary: "See pricing",
 } as const;
 
