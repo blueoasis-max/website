@@ -4,6 +4,8 @@ import { expect, test } from "./fixtures";
 
 // Every client starts hidden (show: false). These tests check that nothing leaks to public pages, and that
 // the private preview (/lab/clients) works: slider, logo loop, project drawer, filters and client pages.
+// The preview exists locally and on Vercel preview deployments only: on production (VERCEL_ENV=production)
+// src/proxy.ts returns 404 for /lab/*. Checked against the deployed site, not here.
 
 test.describe("client work stays hidden until the founders switch clients on", () => {
   test("home has no logo loop and nothing names a client", async ({ page }) => {
