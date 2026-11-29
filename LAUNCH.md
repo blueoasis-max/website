@@ -66,6 +66,11 @@ have `CAL_WEBHOOK_SECRET` yet.
    `rsend` and `_dmarc` records. They carry your email.
 5. Wait for Vercel to show both domains as valid (minutes to a few hours).
 
+**Connected 29 Nov 2026:** A record `@` and CNAME `www` (values from Vercel) added at Namecheap; blueoasis.me is the
+main domain and www redirects to it. Checked: https certificate, every page, 404s for /lab and hidden clients,
+search engines allowed on blueoasis.me only (vercel.app keeps `noindex`), robots.txt and sitemap, Zoho MX and SPF
+unchanged, browser smoke test on desktop and phone.
+
 ## 5. After launch
 
 - Change the Cal.com webhook's Subscriber URL to `https://blueoasis.me/api/cal-webhook`.

@@ -66,7 +66,9 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] Move Vercel to the Pro plan before going live (add a card before the trial ends)
 - [ ] Delete the old Vercel project and account (other email) and archive the old `blueoasis-me` repository, once the new set-up is confirmed
 - [x] Find the domain registrar and DNS access for blueoasis.me (Namecheap; email on Zoho)
-- [ ] Connect blueoasis.me, keeping the existing email (MX) records
-- [ ] Point the Cal.com webhook at the live site, then check a booking reaches the sheet
+- [x] Connect blueoasis.me, keeping the existing email (MX) records (29 Nov: live on https, www redirects, Zoho MX/SPF unchanged)
+- [ ] Set the www redirect to 308 Permanent in Vercel (it is 307 Temporary now)
+- [ ] Add blueoasis.me to Google Search Console and submit the sitemap
+- [ ] Point the Cal.com webhook at https://blueoasis.me/api/cal-webhook (Ping test), then check a booking reaches the sheet
 - [ ] Test on a real Android phone and an iPhone
 - [x] Re-measure speed on the live preview (29 Nov, phone settings: home 59, pricing 72, services 71, contact 85; accessibility and best practices 100; SEO 66 only because the preview is noindex; home page 809 KB)
