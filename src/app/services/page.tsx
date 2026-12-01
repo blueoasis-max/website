@@ -117,10 +117,9 @@ export default function ServicesPage() {
       <Section tone="alt" id="custom-projects" labelledBy="custom-title" className="scroll-mt-20">
         <Heading id="custom-title">{copy.customHeading}</Heading>
         <Lead className="mt-5 max-w-2xl">{CUSTOM.outcome}</Lead>
-        {/* Colour-coded in button.md's five gradients, with a deep navy label (4.8:1 or more on each). */}
         <ul className="mt-8 flex flex-wrap gap-2">
-          {CUSTOM.examples.map((e, i) => (
-            <li key={e} className={`${toneClass(toneFor(undefined, i))} bo-grad-fill rounded-full px-3.5 py-1.5 text-sm font-semibold text-[#071226]`}>
+          {CUSTOM.examples.map((e) => (
+            <li key={e} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">
               {e}
             </li>
           ))}
