@@ -112,6 +112,16 @@ test("the AI lead follow-up sequence plays through its four steps, and can be re
   await expect(section.getByText("Lead re-engaged · handed to your team")).toHaveCount(0);
 });
 
+test("Getting started rises in once, with flowing gradient numbers and titles", async ({ page }) => {
+  await page.goto("/services");
+  const list = page.locator("#getting-started [data-reveal]");
+  await expect(list).toHaveAttribute("data-reveal", "armed");
+  await list.scrollIntoViewIfNeeded();
+  await expect(list).toHaveAttribute("data-reveal", "shown");
+  const title = list.locator(".bo-grad-anim").nth(1);
+  await expect(title).toHaveCSS("animation-name", "bo-grad-flow");
+});
+
 test("the footer hills and headline rise in when the footer comes into view", async ({ page }) => {
   await page.goto("/about");
   const footer = page.getByRole("contentinfo");
@@ -155,6 +165,13 @@ test.describe("reduced motion", () => {
     await expect(section.getByText("New enquiry · WhatsApp")).toBeVisible();
     await expect(section.getByText("Lead re-engaged · handed to your team")).toBeVisible();
     await expect(section.getByRole("button", { name: "Play again" })).toHaveCount(0);
+  });
+
+  test("Getting started shows at once, with still gradients", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page.locator("#getting-started [data-reveal]")).toHaveCount(0);
+    await expect(page.locator("#getting-started .bo-grad-anim").first()).toHaveCSS("animation-name", "none");
+    await expect(page.locator("#getting-started").getByRole("heading", { name: "Handover and support" })).toBeVisible();
   });
 
   test("Watch it work shows the whole conversation as a static sequence", async ({ page }) => {

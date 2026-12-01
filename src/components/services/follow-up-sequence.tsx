@@ -5,6 +5,7 @@ import { RingIcon } from "@/components/brand/logo";
 import { FOLLOW_UP as copy } from "@/content/follow-up";
 import { findService } from "@/content/pricing";
 import { useMotionPreference } from "@/lib/motion";
+import { toneClass, toneFor } from "@/lib/tones";
 
 const STEPS = findService("automation")?.howItWorks ?? [];
 const LAST = STEPS.length - 1;
@@ -14,6 +15,8 @@ const TYPING_MS = 1100;
 /** Gap between items appearing within one step. */
 const STAGGER_MS = 450;
 const SLATE = "text-[#3d4f6b]";
+/** Each step keeps one of button.md's gradients: 1 blue, 2 orange, 3 green-aqua, 4 pink. */
+const stepTone = (step: number) => toneClass(toneFor(undefined, step + 1));
 
 const noop = () => () => {};
 /** False during server rendering and hydration, true once the page runs in the browser. */
@@ -124,14 +127,14 @@ export function FollowUpSequence() {
               if (item.kind === "event") {
                 return (
                   <li key={i} {...props} className={`${props.className} items-center`}>
-                    <span className="rounded-full bg-mist px-3 py-1.5 text-xs font-semibold text-primary">{item.text}</span>
+                    <span className={`${stepTone(item.step)} bo-grad-fill rounded-full px-3 py-1.5 text-xs font-semibold text-[#071226]`}>{item.text}</span>
                   </li>
                 );
               }
               if (item.kind === "notes") {
                 return (
                   <li key={i} {...props} className={`${props.className} items-stretch`}>
-                    <div className="rounded-xl border border-mist bg-white p-3 text-sm">
+                    <div className={`${stepTone(item.step)} bo-grad-top rounded-xl border border-mist bg-white p-3 pt-4 text-sm`}>
                       <p className="font-semibold">{copy.notesTitle}</p>
                       <dl className="mt-2 space-y-1">
                         {item.notes.map(([k, v], n) => (
@@ -195,12 +198,15 @@ export function FollowUpSequence() {
         {STEPS.map((s, i) => {
           const current = animate && i === shown;
           return (
-            <li
-              key={s.step}
-              aria-current={current ? "step" : undefined}
-              className={`border-l-2 py-5 pl-6 transition-colors duration-500 sm:pl-8 ${!animate || i <= shown ? "border-btn" : "border-line"}`}
-            >
-              <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
+            <li key={s.step} aria-current={current ? "step" : undefined} className={`${stepTone(i)} relative py-5 pl-7 sm:pl-9`}>
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 rounded-full bg-line" />
+              <span
+                aria-hidden="true"
+                className={`bo-grad-fill absolute inset-y-0 left-0 w-1 rounded-full transition-opacity duration-700 ${!animate || i <= shown ? "opacity-100" : "opacity-0"}`}
+              />
+              <p aria-hidden="true" className="font-heading text-2xl leading-none font-bold">
+                <span className="bo-grad-text">{String(i + 1).padStart(2, "0")}</span>
+              </p>
               <h3 className="mt-1 font-heading text-xl font-semibold text-heading">{s.step}</h3>
               <p className="mt-2 max-w-md text-lg leading-relaxed">{s.body}</p>
             </li>

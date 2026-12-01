@@ -9,7 +9,9 @@ test.describe("services page", () => {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.locator("#getting-started ol > li")).toHaveCount(6);
-    await expect(page.locator("#custom-projects ol > li")).toHaveCount(6);
+    // The custom six steps were removed (founders, 1 Dec 2026): "Getting started" covers the same process.
+    await expect(page.locator("#custom-projects ol")).toHaveCount(0);
+    await expect(page.locator("#custom-projects .bo-grad-fill")).toHaveCount(16);
     // Removed on 28 Nov 2026 (founders' decision): the calculator and the second "Watch it work".
     await expect(page.locator("#calculator")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "See an enquiry turn into a booking." })).toHaveCount(0);

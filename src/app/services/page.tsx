@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
 import { BookCallButton } from "@/components/booking/book-call-button";
+import { RevealList } from "@/components/motion/reveal-list";
 import { FollowUpSequence } from "@/components/services/follow-up-sequence";
 import { ServicesSwitcher } from "@/components/services/services-switcher";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
@@ -9,6 +11,7 @@ import { FOLLOW_UP } from "@/content/follow-up";
 import { AUTOMATION_CHANNELS, AUTOMATION_FIT } from "@/content/offers";
 import { SERVICES_PAGE as copy } from "@/content/pages";
 import { CUSTOM, GETTING_STARTED, PRICING } from "@/content/pricing";
+import { toneClass, toneFor } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -78,7 +81,9 @@ export default function ServicesPage() {
 
         <div className="mt-12 max-w-3xl space-y-4 text-lg leading-relaxed">
           <p>{FOLLOW_UP.closing}</p>
-          <p className="font-heading text-xl font-semibold text-heading sm:text-2xl">{FOLLOW_UP.goal}</p>
+          <p className="bo-tone-4 font-heading text-xl font-bold sm:text-2xl">
+            <span className="bo-grad-text">{FOLLOW_UP.goal}</span>
+          </p>
           <p>{FOLLOW_UP.system}</p>
         </div>
 
@@ -112,22 +117,14 @@ export default function ServicesPage() {
       <Section tone="alt" id="custom-projects" labelledBy="custom-title" className="scroll-mt-20">
         <Heading id="custom-title">{copy.customHeading}</Heading>
         <Lead className="mt-5 max-w-2xl">{CUSTOM.outcome}</Lead>
+        {/* Colour-coded in button.md's five gradients, with a deep navy label (4.8:1 or more on each). */}
         <ul className="mt-8 flex flex-wrap gap-2">
-          {CUSTOM.examples.map((e) => (
-            <li key={e} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
+          {CUSTOM.examples.map((e, i) => (
+            <li key={e} className={`${toneClass(toneFor(undefined, i))} bo-grad-fill rounded-full px-3.5 py-1.5 text-sm font-semibold text-[#071226]`}>
               {e}
             </li>
           ))}
         </ul>
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CUSTOM.steps.map((s, i) => (
-            <li key={s.title} className="rounded-brand border border-line bg-surface p-5">
-              <span className="grid size-9 place-items-center rounded-full border-2 border-btn font-heading font-bold text-heading">{i + 1}</span>
-              <h3 className="mt-4 font-heading text-lg font-semibold text-heading">{s.title}</h3>
-              <p className="mt-2">{s.body}</p>
-            </li>
-          ))}
-        </ol>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <BookCallButton source="services-custom" packageName={CUSTOM.name}>
             Book a call to get started
@@ -139,15 +136,23 @@ export default function ServicesPage() {
       {/* Getting started */}
       <Section id="getting-started" labelledBy="getting-started-title" className="scroll-mt-20">
         <Heading id="getting-started-title">{copy.gettingStartedHeading}</Heading>
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealList className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" threshold={0.2}>
           {GETTING_STARTED.map((s, i) => (
-            <li key={s.title} className="rounded-brand border border-line bg-surface p-5">
-              <span className="grid size-9 place-items-center rounded-full border-2 border-btn font-heading font-bold text-heading">{i + 1}</span>
-              <h3 className="mt-4 font-heading text-lg font-semibold text-heading">{s.title}</h3>
-              <p className="mt-2">{s.body}</p>
+            <li
+              key={s.title}
+              className={`bo-rv bo-grad-top ${toneClass(toneFor(undefined, i))} rounded-brand border border-line bg-surface p-6`}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <span aria-hidden="true" className="bo-grad-anim font-heading text-4xl leading-none font-bold">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 font-heading text-xl font-bold">
+                <span className="bo-grad-anim">{s.title}</span>
+              </h3>
+              <p className="mt-2 leading-relaxed">{s.body}</p>
             </li>
           ))}
-        </ol>
+        </RevealList>
         <GrowthCheckPrompt className="mt-10" />
       </Section>
     </main>

@@ -312,8 +312,8 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - Message: "Automation, content, video, YouTube and web — working as one." Intro from the founders' catalogue, and the industries.
 - Section 1: **Our services** — the Services switcher (Section 6, moment 4): one tab per service with its outcome, the three packages in one line each (tier, price, best for), "Book a call to get started" and "See packages and what's included" (to the same tab on Pricing).
 - Section 2: **AI-powered lead follow-up automation** — the founders' copy (evergreen version of their December 2026 post: no seasonal lines or hashtags): the forgotten-customer story, the four steps with the animated sequence (Section 6, moment 7), "Every enquiry deserves a follow-up" and "The goal is simple: Stop losing potential customers because nobody remembered to follow up."; then channels.
-- Section 3: **Custom solutions and strategic projects** — example projects and the six steps.
-- Section 4: **Getting started** — six steps, then "Not sure which fits? Take the 60-second Growth check" (opens Ask Oasis).
+- Section 3: **Custom solutions and strategic projects** — example projects as colour-coded gradient chips (founders, 1 December 2026: the six steps were removed here, since Getting started covers the same process; Pricing keeps them in the Custom tab).
+- Section 4: **Getting started** — six colour-coded steps that rise in once when scrolled into view, with their numbers and titles in slowly flowing gradients (founders, 1 December 2026; still for reduced motion and Pause), then "Not sure which fits? Take the 60-second Growth check" (opens Ask Oasis).
 
 ### Pricing `/pricing`
 - Message: "Start where you are. Scale as you grow."
