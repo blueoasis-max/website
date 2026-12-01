@@ -79,6 +79,7 @@ for (const [stage, tk] of Object.entries(SITE_TOKENS)) {
 
 // Buttons (globals.css, .bo-btn): button.md as is. A white pill with a gray-500 label at
 // rest; on hover and focus one of the file's five gradients with a deep navy label (#071226).
+// The same pairs cover the client logo strip's name tiles (a gradient fill with a #071226 name).
 const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
 console.log("\nButtons (button.md): label at rest and on each gradient's two ends");
 row("Label at rest (gray-500 on the white pill)", ratio(hex("#6b7280"), C.white), 4.5);
