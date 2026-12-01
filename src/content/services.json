@@ -19,9 +19,10 @@
       "shortName": "AI Automation",
       "outcome": "Reduce repetitive manual work, respond to enquiries faster, improve follow-up, and prevent potential opportunities from being missed.",
       "howItWorks": [
-        { "step": "Instant reply", "body": "Every enquiry gets a helpful answer in seconds, day or night." },
-        { "step": "Follow-up", "body": "Automated follow-up sequences check in with every lead, so no one slips through the cracks." },
-        { "step": "Human handoff", "body": "When it matters, the conversation is handed to you — on escalation rules you control." }
+        { "step": "Capture", "body": "Customer enquiries come in through your booking forms, website, or WhatsApp." },
+        { "step": "Understand", "body": "The AI keeps track of what customers want, their budget, questions, objections, and previous conversations." },
+        { "step": "Follow up", "body": "When a lead goes quiet or delays a decision, the system automatically reaches out with a relevant, context-aware message." },
+        { "step": "Re-engage", "body": "If there's a new offer, discount, or relevant update, the system can communicate it based on the business's approved information." }
       ],
       "packages": [
         {

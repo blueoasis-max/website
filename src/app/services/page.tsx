@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
 import { BookCallButton } from "@/components/booking/book-call-button";
-import { RevealList } from "@/components/motion/reveal-list";
+import { FollowUpSequence } from "@/components/services/follow-up-sequence";
 import { ServicesSwitcher } from "@/components/services/services-switcher";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { TextLink } from "@/components/ui/text-link";
+import { FOLLOW_UP } from "@/content/follow-up";
 import { AUTOMATION_CHANNELS, AUTOMATION_FIT } from "@/content/offers";
 import { SERVICES_PAGE as copy } from "@/content/pages";
-import { CUSTOM, findService, GETTING_STARTED, PRICING } from "@/content/pricing";
-import { toneClass, toneFor } from "@/lib/tones";
+import { CUSTOM, GETTING_STARTED, PRICING } from "@/content/pricing";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-const automation = findService("automation");
 
 export default function ServicesPage() {
   return (
@@ -59,30 +57,30 @@ export default function ServicesPage() {
         <p className="mt-10 text-sm text-muted">All prices are in US dollars. {PRICING.disclaimer}</p>
       </Section>
 
-      {/* AI automation: how it works (motion moment 7) */}
-      {automation?.howItWorks ? (
-        <Section id="how-automation-works" labelledBy="automation-title" className="scroll-mt-20">
-          <Eyebrow>{copy.automationEyebrow}</Eyebrow>
-          <Heading id="automation-title" className="mt-4">
-            {copy.automationHeading}
+      {/* AI-powered lead follow-up (motion moment 7) */}
+      <Section id="lead-follow-up" labelledBy="follow-up-title" className="scroll-mt-20">
+        <div className="max-w-3xl">
+          <Eyebrow>{FOLLOW_UP.eyebrow}</Eyebrow>
+          <Heading id="follow-up-title" className="mt-4">
+            {FOLLOW_UP.heading}
           </Heading>
-          <Lead className="mt-5 max-w-2xl">{automation.outcome}</Lead>
-
-          {/* Each step's bar draws in turn, then its text rises in. */}
-          <RevealList className="mt-10 grid gap-6 md:grid-cols-3 md:gap-0" threshold={0.4}>
-            {automation.howItWorks.map((s, i) => (
-              <li key={s.step} className={`${toneClass(toneFor(undefined, i + 1))} relative pt-5 md:pr-6`} style={{ "--i": i } as CSSProperties}>
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line" />
-                <span aria-hidden="true" className="bo-step-bar bo-grad-fill absolute inset-x-0 top-0 h-1 rounded-full" />
-                <span aria-hidden="true" className="bo-step-dot bo-grad-fill absolute top-[-4px] left-0 size-3 rounded-full" />
-                <div className="bo-step-body">
-                  <p className="font-heading text-sm font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-heading">{s.step}</h3>
-                  <p className="mt-2 text-lg leading-relaxed">{s.body}</p>
-                </div>
-              </li>
+          <div className="mt-6 space-y-3 text-lg leading-relaxed sm:text-xl">
+            {FOLLOW_UP.story.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-          </RevealList>
+          </div>
+          <p className="mt-6 text-lg leading-relaxed font-semibold text-heading">{FOLLOW_UP.bridge}</p>
+        </div>
+
+        <div className="mt-10">
+          <FollowUpSequence />
+        </div>
+
+        <div className="mt-12 max-w-3xl space-y-4 text-lg leading-relaxed">
+          <p>{FOLLOW_UP.closing}</p>
+          <p className="font-heading text-xl font-semibold text-heading sm:text-2xl">{FOLLOW_UP.goal}</p>
+          <p>{FOLLOW_UP.system}</p>
+        </div>
 
           <div className="mt-12">
             <Heading as="h3" size="md">
@@ -108,8 +106,7 @@ export default function ServicesPage() {
               <TextLink href="/pricing#automation">{copy.seePackages}</TextLink>
             </p>
           </div>
-        </Section>
-      ) : null}
+      </Section>
 
       {/* Custom projects */}
       <Section tone="alt" id="custom-projects" labelledBy="custom-title" className="scroll-mt-20">

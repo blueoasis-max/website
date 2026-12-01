@@ -5,7 +5,7 @@ test.describe("services page", () => {
     await page.goto("/services");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Automation, content, video, YouTube and web — working as one.");
     await expect(page.locator("main")).toContainText("healthcare, retail, real estate");
-    for (const id of ["services", "how-automation-works", "custom-projects", "getting-started"]) {
+    for (const id of ["services", "lead-follow-up", "custom-projects", "getting-started"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.locator("#getting-started ol > li")).toHaveCount(6);
@@ -13,10 +13,17 @@ test.describe("services page", () => {
     // Removed on 28 Nov 2026 (founders' decision): the calculator and the second "Watch it work".
     await expect(page.locator("#calculator")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "See an enquiry turn into a booking." })).toHaveCount(0);
-    // How AI automation works: three steps, all readable.
-    for (const step of ["Instant reply", "Follow-up", "Human handoff"]) {
-      await expect(page.locator("#how-automation-works").getByRole("heading", { name: step, exact: true })).toBeVisible();
+    // AI lead follow-up: the founders' copy, the four steps, the example and channels.
+    const followUp = page.locator("#lead-follow-up");
+    await expect(followUp.getByRole("heading", { level: 2 })).toHaveText("How many potential customers will your business forget to follow up with?");
+    for (const step of ["Capture", "Understand", "Follow up", "Re-engage"]) {
+      await expect(followUp.getByRole("heading", { name: step, exact: true })).toBeVisible();
     }
+    await expect(followUp).toContainText("The goal is simple: Stop losing potential customers because nobody remembered to follow up.");
+    await expect(followUp).toContainText("Illustrative example with a fictional business.");
+    await expect(followUp.getByRole("heading", { name: "Channels" })).toBeVisible();
+    await expect(followUp).not.toContainText(/DECEMBER|2027|#BlueOasis|Happy New Month/);
+    await expect(page.locator("main")).not.toContainText("Human handoff");
     // Retired on 1 Dec 2026.
     await expect(page.locator("main")).not.toContainText(/Care plan|Scale & Authority|Growth retainer|founding/i);
   });
@@ -55,6 +62,8 @@ test.describe("services page", () => {
 
   test("book buttons open booking with the service pre-selected", async ({ page }) => {
     await page.goto("/services#youtube");
+    // The hash opens the tab once the page is interactive; wait for that before clicking.
+    await expect(page.getByRole("tablist", { name: "Services" }).getByRole("tab", { name: "YouTube" })).toHaveAttribute("aria-selected", "true");
     await page.locator("#service-panel").getByRole("link", { name: "Book a call to get started" }).click();
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toContainText(
       "You're interested in: AI YouTube Channel Creation & Management",

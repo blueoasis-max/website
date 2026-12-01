@@ -86,18 +86,30 @@ test("the hero headline and buttons fade in as the visitor scrolls", async ({ pa
   await expect(hero.getByRole("link", { name: "See pricing" })).toBeVisible();
 });
 
-test("the OASIS values and 'How it works' play once when scrolled into view", async ({ page }) => {
+test("the OASIS values play once when scrolled into view", async ({ page }) => {
   await page.goto("/about");
   const values = page.locator("[data-reveal]").first();
   await expect(values).toHaveAttribute("data-reveal", "armed");
   await values.scrollIntoViewIfNeeded();
   await expect(values).toHaveAttribute("data-reveal", "shown");
+});
 
+test("the AI lead follow-up sequence plays through its four steps, and can be replayed", async ({ page }) => {
   await page.goto("/services");
-  const steps = page.locator("#how-automation-works [data-reveal]");
-  await steps.scrollIntoViewIfNeeded();
-  await expect(steps).toHaveAttribute("data-reveal", "shown");
-  await expect(steps.getByRole("heading", { name: "Human handoff" })).toBeVisible();
+  const section = page.locator("#lead-follow-up");
+  const steps = section.locator("ol").last().locator("> li");
+  // Before it's in view, nothing has played.
+  await expect(section.getByText("Lead re-engaged · handed to your team")).toHaveCount(0);
+  await section.locator("figure").scrollIntoViewIfNeeded();
+  await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
+  await expect(section.getByText("New enquiry · WhatsApp")).toBeVisible();
+  await expect(steps.nth(1)).toHaveAttribute("aria-current", "step", { timeout: 8_000 });
+  await expect(section.getByText("Lead notes")).toBeVisible();
+  await expect(steps.nth(3)).toHaveAttribute("aria-current", "step", { timeout: 15_000 });
+  await expect(section.getByText("Lead re-engaged · handed to your team")).toBeVisible({ timeout: 8_000 });
+  await section.getByRole("button", { name: "Play again" }).click();
+  await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
+  await expect(section.getByText("Lead re-engaged · handed to your team")).toHaveCount(0);
 });
 
 test("the footer hills and headline rise in when the footer comes into view", async ({ page }) => {
@@ -134,6 +146,15 @@ test.describe("reduced motion", () => {
     await page.getByRole("contentinfo").getByRole("link", { name: "Pricing", exact: true }).click();
     await expect(page).toHaveURL(/\/pricing$/);
     await expect(page.locator(".bo-ripple")).toHaveCount(0);
+  });
+
+  test("the AI lead follow-up shows the whole sequence at once, with no replay button", async ({ page }) => {
+    await page.goto("/services");
+    const section = page.locator("#lead-follow-up");
+    await expect(section.locator("li[aria-current]")).toHaveCount(0);
+    await expect(section.getByText("New enquiry · WhatsApp")).toBeVisible();
+    await expect(section.getByText("Lead re-engaged · handed to your team")).toBeVisible();
+    await expect(section.getByRole("button", { name: "Play again" })).toHaveCount(0);
   });
 
   test("Watch it work shows the whole conversation as a static sequence", async ({ page }) => {

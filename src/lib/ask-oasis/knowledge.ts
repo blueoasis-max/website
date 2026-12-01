@@ -90,7 +90,7 @@ There are six services. Five have Starter, Growth and Premium packages; the sixt
 
 ${services()}
 
-How AI automation works:
+How AI lead follow-up works (AI Automation & Business Systems):
 ${(SERVICES.find((x) => x.id === "automation")?.howItWorks ?? []).map((s) => `- ${s.step}: ${s.body}`).join("\n")}
 ${AUTOMATION_FIT}
 Channels in ${AUTOMATION_CHANNELS.NG.market}: ${AUTOMATION_CHANNELS.NG.list.join(", ")}. ${AUTOMATION_CHANNELS.NG.fees}
