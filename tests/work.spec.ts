@@ -25,6 +25,9 @@ test.describe("clients and projects", () => {
     await page.goto("/");
     const strip = page.locator(".bo-loop-set:not([aria-hidden])").first();
     await expect(strip.locator("li")).toHaveCount(CLIENTS.length);
+    // Logos in their own colours (no grey filter), and a gradient bar on every tile without hovering.
+    expect(await strip.locator("img").first().evaluate((img) => getComputedStyle(img).filter)).toBe("none");
+    await expect(strip.locator(".bo-grad-bottom")).toHaveCount(CLIENTS.length);
     await expect(page.getByRole("button", { name: /^View our work with/ })).toHaveCount(CLIENTS.filter(hasSnapshot).length);
     // Name tiles for clients without a logo file; never the project-only Blue Crimson.
     await expect(strip.getByRole("img", { name: "Eddyliz Printz Xpress Ltd" })).toBeAttached();

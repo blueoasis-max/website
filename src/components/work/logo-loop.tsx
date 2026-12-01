@@ -37,7 +37,7 @@ export function LogoLoop({
 
   const set = (hidden: boolean) => (
     <ul className="bo-loop-set" aria-hidden={hidden || undefined} inert={hidden || undefined}>
-      {shown.map((c) => (
+      {shown.map((c, i) => (
         <li key={c.id}>
           {hasSnapshot(c) ? (
             <button
@@ -47,11 +47,11 @@ export function LogoLoop({
               onClick={() => open(c)}
               tabIndex={hidden ? -1 : undefined}
             >
-              <ClientLogo client={c} />
+              <ClientLogo client={c} tone={i % 5} />
             </button>
           ) : (
             <span className="bo-logo-tile block rounded-brand" role="img" aria-label={c.name}>
-              <ClientLogo client={c} />
+              <ClientLogo client={c} tone={i % 5} />
             </span>
           )}
         </li>
