@@ -67,8 +67,8 @@ test("a blue ripple covers the page on navigation, then clears", async ({ page }
 
 test("booking buttons and same-page links never trigger the ripple", async ({ page }) => {
   await page.goto("/services");
-  await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Add-ons" }).click();
-  await expect(page).toHaveURL(/\/services#add-ons$/);
+  await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Custom projects" }).click();
+  await expect(page).toHaveURL(/\/services#custom-projects$/);
   await expect(page.locator(".bo-ripple")).toHaveCount(0);
   await page.getByRole("contentinfo").getByRole("link", { name: "Book a free strategy call" }).click();
   await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
@@ -94,7 +94,7 @@ test("the OASIS values and 'How it works' play once when scrolled into view", as
   await expect(values).toHaveAttribute("data-reveal", "shown");
 
   await page.goto("/services");
-  const steps = page.locator("#ai-follow-up [data-reveal]");
+  const steps = page.locator("#how-automation-works [data-reveal]");
   await steps.scrollIntoViewIfNeeded();
   await expect(steps).toHaveAttribute("data-reveal", "shown");
   await expect(steps.getByRole("heading", { name: "Human handoff" })).toBeVisible();

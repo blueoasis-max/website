@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { CalInline } from "@/components/booking/cal-inline";
-import { Price } from "@/components/pricing/price";
 import { buttonClasses } from "@/components/ui/button-link";
 import { ASK_OASIS } from "@/content/ask-oasis";
 import { PRICING } from "@/content/pricing";
@@ -79,9 +78,10 @@ function PackageCard({ packageId }: { packageId: string }) {
     <section aria-label={pkg.name} className={`bo-grad-top ${toneClass(toneFor(pkg.id))} rounded-brand border border-line bg-bg p-4 text-ink`}>
       <p className="font-heading text-lg font-semibold text-heading">{pkg.name}</p>
       <p className="text-sm text-muted">{pkg.note}</p>
-      <p className="mt-2 font-heading text-2xl font-bold text-heading">
-        <Price priced={pkg.price} fallback="Priced on request" className="bo-grad-text" />
+      <p className="mt-2 font-heading text-xl font-bold text-heading">
+        <span className="bo-grad-text">{pkg.priceLabel}</span>
       </p>
+      {pkg.setupFee ? <p className="text-xs text-muted">{PRICING.setupFeeNote}</p> : null}
       <ul className="mt-3 space-y-1 text-sm">
         {pkg.highlights.map((h) => (
           <li key={h} className="flex gap-2">

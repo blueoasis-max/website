@@ -14,7 +14,7 @@ export const COMPANY = {
     "6+ years of combined expertise in data marketing, business strategy, performance analytics and cross-market brand development",
   experienceShort: "6+ years of combined expertise",
   difference:
-    "Most small businesses either post without a plan or pay an agency for content that never turns into sales. Blue Oasis starts with strategy and data, then builds the content, ads, funnels and automation that turn attention into paying customers — and introduces tools most small businesses have never used (AI, analytics, CRM, WhatsApp/SMS automation) in a practical way.",
+    "Most small businesses either post without a plan or pay an agency for content that never turns into sales. Blue Oasis starts with strategy and data, then builds the automation, content, video and web experiences that turn attention into paying customers — and introduces tools most small businesses have never used (AI, analytics, CRM, WhatsApp/SMS automation) in a practical way.",
   valueProposition:
     "For small business owners who are online but not growing, Blue Oasis is the strategic growth partner that brings data, AI and premium creative together to turn attention into revenue. Unlike content agencies that measure likes, we measure leads and sales — and show the numbers every month.",
   mission:
@@ -70,11 +70,11 @@ export const AUDIENCE = {
     "Want more customers, steady leads and a credible, premium brand — with less time spent on marketing",
   ],
   secondary:
-    "Established companies that need sharper positioning, paid ads at scale, multi-platform expansion or senior advisory.",
+    "Established companies that need broader automation systems, higher-volume content and video, or custom projects.",
   /** US visitors' main worry is time zones; no response-time guarantee until the founders confirm one. */
   international: [
     "Calls scheduled in US mornings (Lagos is 6 hours ahead of the US East Coast)",
-    "Billed monthly by card",
-    "Month-to-month terms, no long contracts",
+    "Prices in US dollars; monthly packages billed in advance",
+    "Clear scope and terms in writing before any work starts",
   ],
 } as const;

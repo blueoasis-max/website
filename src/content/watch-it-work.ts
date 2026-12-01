@@ -6,7 +6,7 @@ export const WATCH_IT_WORK = {
   eyebrow: "Watch it work",
   heading: "See an enquiry turn into a booking.",
   intro:
-    "Here's how AI follow-up handles a typical enquiry, shown with a hotel booking. It works the same way for businesses in any industry.",
+    "Here's how AI automation handles a typical enquiry, shown with a hotel booking. It works the same way for businesses in any industry.",
   disclaimer: "Illustrative example with a fictional business. Reply times shown are examples, not a guarantee.",
   phoneTitle: "Your business",
   phoneSubtitle: "AI assistant",

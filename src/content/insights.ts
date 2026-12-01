@@ -18,7 +18,7 @@ export const INSIGHTS_PAGE = {
   title: "Making AI and data practical for small businesses.",
   emptyHeading: "Our first articles are on the way.",
   emptyBody:
-    "We'll publish practical guides here on AI follow-up, data-driven marketing and growth for small businesses. In the meantime, the quickest way to get advice for your business is a free strategy call.",
+    "We'll publish practical guides here on AI automation, data-driven marketing and growth for small businesses. In the meantime, the quickest way to get advice for your business is a free strategy call.",
 } as const;
 
 export const POSTS: InsightPost[] = [];

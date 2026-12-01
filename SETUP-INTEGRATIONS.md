@@ -117,11 +117,14 @@ Good to know:
    About `package`:
    - Make it a **Short text** question, not required, so visitors who don't come from a package card can leave it
      empty.
-   - The website fills it in with one of these exact values: `AI follow-up`, `Growth retainers` (the two offer
-     cards on the home page), `AI follow-up — Starter setup`, `AI follow-up — Care plan`, `AI follow-up — Premium`,
-     `Growth retainer — Foundation`, `Growth retainer — Growth` or `Growth retainer — Scale & Authority`.
-   - If you'd rather make it a dropdown (Select), its options must match those values character for character,
-     dashes included. Otherwise Cal.com leaves it empty.
+   - The website fills it in with the service, and the package when there is one (since 1 December 2026), for
+     example `AI Automation & Business Systems — Growth`, `Video Production & Editing — Starter`,
+     `AI Web Design & Digital Experiences` (from the Services page) or `Custom Solutions & Strategic Projects`.
+     The six services: AI Automation & Business Systems, Content Creation & Social Media, Video Production &
+     Editing, AI YouTube Channel Creation & Management, AI Web Design & Digital Experiences, Custom Solutions &
+     Strategic Projects; the packages are Starter, Growth and Premium.
+   - Keep it a Short text question: there are now 21 possible values, and a dropdown would have to match each one
+     character for character, dashes included.
 
    If you add, remove or rename a question's identifier later, tell us. The list lives in `src/lib/cal-questions.ts`.
    Until it's updated, an extra question still reaches the sheet, in a column at the end named after its identifier.
@@ -207,7 +210,7 @@ Events the site sends (only after consent):
 5. **Test it.**
    - The Home hero now has a working ask bar with tap-to-ask chips, and every page has an **Ask Oasis** button at the
      bottom right.
-   - Ask "What does the Care plan include?": the answer appears under the bar with a package card and its price.
+   - Ask "How much is a website?": the answer appears under the bar with a package card and its price.
    - Try the Growth check chip, ask to book a call, and ask to talk on WhatsApp. Without WhatsApp and SMS numbers it
      offers email and a call instead.
    - The terminal running `npm run dev` prints one line per reply with the tokens used, which is how you can check

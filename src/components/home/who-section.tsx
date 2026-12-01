@@ -1,6 +1,7 @@
 import { Eyebrow, Heading, Section } from "@/components/ui/layout";
 import { AUDIENCE } from "@/content/company";
 import { HOME_SECTIONS } from "@/content/home";
+import { PRICING } from "@/content/pricing";
 
 export function WhoSection() {
   const copy = HOME_SECTIONS.who;
@@ -22,6 +23,16 @@ export function WhoSection() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="font-semibold text-heading">{copy.industriesLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {PRICING.industries.map((i) => (
+                <li key={i} className="rounded-full border border-line px-3 py-1 text-sm">
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
           <p className="mt-8 border-t border-line pt-6 text-lg leading-relaxed text-muted">
             We also work with {AUDIENCE.secondary.charAt(0).toLowerCase() + AUDIENCE.secondary.slice(1)}
           </p>

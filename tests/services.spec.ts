@@ -1,59 +1,63 @@
 import { expect, test } from "./fixtures";
 
 test.describe("services page", () => {
-  test("has the approved message and all four sections", async ({ page }) => {
+  test("has the message, the industries, and all four sections", async ({ page }) => {
     await page.goto("/services");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Strategy, content, ads and systems — working as one.",
-    );
-    for (const id of ["ai-follow-up", "growth-retainers", "add-ons", "onboarding"]) {
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Automation, content, video, YouTube and web — working as one.");
+    await expect(page.locator("main")).toContainText("healthcare, retail, real estate");
+    for (const id of ["services", "how-automation-works", "custom-projects", "getting-started"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator("#onboarding li")).toHaveCount(5);
+    await expect(page.locator("#getting-started ol > li")).toHaveCount(6);
+    await expect(page.locator("#custom-projects ol > li")).toHaveCount(6);
     // Removed on 28 Nov 2026 (founders' decision): the calculator and the second "Watch it work".
     await expect(page.locator("#calculator")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "See an enquiry turn into a booking." })).toHaveCount(0);
-    // "How it works": three steps, all readable.
-    const steps = page.locator("#ai-follow-up ol").first().locator("li");
-    await expect(steps).toHaveCount(3);
+    // How AI automation works: three steps, all readable.
     for (const step of ["Instant reply", "Follow-up", "Human handoff"]) {
-      await expect(page.locator("#ai-follow-up").getByRole("heading", { name: step, exact: true })).toBeVisible();
+      await expect(page.locator("#how-automation-works").getByRole("heading", { name: step, exact: true })).toBeVisible();
     }
+    // Retired on 1 Dec 2026.
+    await expect(page.locator("main")).not.toContainText(/Care plan|Scale & Authority|Growth retainer|founding/i);
   });
 
   test("switcher tabs work by click and keyboard, and the illustration follows", async ({ page }) => {
     await page.goto("/services");
-    const tablist = page.getByRole("tablist", { name: "Growth retainer areas" });
-    // The page also has the AI follow-up package tabs, so find this switcher's own panel.
-    const panelId = await tablist.getByRole("tab").first().getAttribute("aria-controls");
-    const panel = page.locator(`[id="${panelId}"]`);
+    const tablist = page.getByRole("tablist", { name: "Services" });
+    const panel = page.locator("#service-panel");
+    await expect(tablist.getByRole("tab")).toHaveCount(6);
+    await expect(tablist.getByRole("tab", { name: "AI Automation" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator('.bo-ill[data-area="automation"]')).toHaveAttribute("data-active", "true");
 
-    await expect(tablist.getByRole("tab", { name: "Strategy" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator('.bo-ill[data-area="strategy"]')).toHaveAttribute("data-active", "true");
-
-    await tablist.getByRole("tab", { name: "Paid ads" }).click();
-    await expect(panel).toContainText("Growth");
-    await expect(panel).toContainText("Paid advertising: Setup and testing");
-    await expect(panel).toContainText("Paid advertising: Full management and scaling");
-    await expect(page.locator('.bo-ill[data-area="ads"]')).toHaveAttribute("data-active", "true");
-    await expect(page.locator('.bo-ill[data-area="strategy"]')).not.toHaveAttribute("data-active", "true");
+    await tablist.getByRole("tab", { name: "Video" }).click();
+    await expect(panel).toContainText("Video Production & Editing");
+    await expect(panel).toContainText("$250 one-time");
+    await expect(page.locator('.bo-ill[data-area="video"]')).toHaveAttribute("data-active", "true");
+    await expect(page.locator('.bo-ill[data-area="automation"]')).not.toHaveAttribute("data-active", "true");
 
     await page.keyboard.press("ArrowRight");
-    await expect(tablist.getByRole("tab", { name: "Funnels & lead gen" })).toHaveAttribute("aria-selected", "true");
-    await expect(tablist.getByRole("tab", { name: "Funnels & lead gen" })).toBeFocused();
+    await expect(tablist.getByRole("tab", { name: "YouTube" })).toHaveAttribute("aria-selected", "true");
+    await expect(tablist.getByRole("tab", { name: "YouTube" })).toBeFocused();
+    await expect(panel).toContainText("$2,500/month");
     await page.keyboard.press("End");
-    await expect(tablist.getByRole("tab", { name: "Executive advisory" })).toHaveAttribute("aria-selected", "true");
-    await expect(panel).toContainText("Executive advisory: Included");
+    await expect(tablist.getByRole("tab", { name: "Custom" })).toHaveAttribute("aria-selected", "true");
+    await expect(panel).toContainText("Custom quote");
+    await expect(page.locator('.bo-ill[data-area="custom"]')).toHaveAttribute("data-active", "true");
   });
 
-  test("package buttons open booking with the package pre-selected", async ({ page }) => {
-    await page.goto("/services");
-    await page
-      .locator("li", { has: page.getByRole("heading", { name: "Scale & Authority" }) })
-      .getByRole("link", { name: "Book a call to get started" })
-      .click();
+  test("'See packages' opens that service's tab on Pricing", async ({ page }) => {
+    await page.goto("/services#web");
+    await expect(page.getByRole("tablist", { name: "Services" }).getByRole("tab", { name: "Web Design" })).toHaveAttribute("aria-selected", "true");
+    await page.locator("#service-panel").getByRole("link", { name: "See packages and what's included" }).click();
+    await expect(page).toHaveURL(/\/pricing#web$/);
+    await expect(page.getByRole("tablist", { name: "Services" }).getByRole("tab", { name: "Web Design" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("book buttons open booking with the service pre-selected", async ({ page }) => {
+    await page.goto("/services#youtube");
+    await page.locator("#service-panel").getByRole("link", { name: "Book a call to get started" }).click();
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toContainText(
-      "You're interested in: Growth retainer — Scale & Authority",
+      "You're interested in: AI YouTube Channel Creation & Management",
     );
   });
 
@@ -63,12 +67,10 @@ test.describe("services page", () => {
     await expect(page.getByRole("link", { name: /Growth check/ })).toHaveCount(0);
   });
 
-  test("home offer links land on the matching services section", async ({ page }) => {
+  test("home service cards land on the matching service", async ({ page }) => {
     await page.goto("/");
-    await page
-      .getByRole("group", { name: "Growth services" })
-      .getByRole("link", { name: "See what's included" })
-      .click();
-    await expect(page).toHaveURL(/\/services#growth-retainers$/);
+    await page.getByRole("link", { name: "Content Creation & Social Media", exact: true }).click();
+    await expect(page).toHaveURL(/\/services#content$/);
+    await expect(page.getByRole("tablist", { name: "Services" }).getByRole("tab", { name: "Content & Social" })).toHaveAttribute("aria-selected", "true");
   });
 });

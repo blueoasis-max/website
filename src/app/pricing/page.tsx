@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { AskBar } from "@/components/ask-oasis/ask-bar";
-import { AiPackages } from "@/components/pricing/ai-packages";
 import { FaqList } from "@/components/pricing/faq-list";
+import { HowWeWork, PriceSummary } from "@/components/pricing/price-summary";
 import { QuestionChips } from "@/components/pricing/question-link";
-import { RateCard } from "@/components/pricing/rate-card";
-import { RetainerTiers } from "@/components/pricing/retainer-tiers";
+import { ServicePackages } from "@/components/pricing/service-packages";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
 import { GROWTH_CHECK_CHIP } from "@/content/ask-oasis";
 import { PRICING_FAQS } from "@/content/faqs";
@@ -52,48 +51,34 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <div className="border-y border-line bg-alt">
-        <Container className="flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:gap-6">
-          <p className="font-heading text-lg font-semibold text-heading">{PRICING.foundingOffer.headline}</p>
-          <p className="text-muted">{PRICING.foundingOffer.detail}</p>
-        </Container>
-      </div>
-
-      <Section labelledBy="ai-title" id="ai-follow-up">
-        <div>
-          <AiPackages header={{ id: "ai-title", badge: copy.aiBadge, title: copy.aiHeading, intro: copy.aiIntro }} />
-        </div>
+      <Section tone="alt" labelledBy="packages-title" id="packages" className="scroll-mt-20">
+        <Heading id="packages-title">{copy.packagesHeading}</Heading>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{copy.packagesIntro}</p>
         <div className="mt-10">
-          <RateCard />
+          <ServicePackages />
         </div>
       </Section>
 
-      <Section tone="alt" labelledBy="retainers-title" id="growth-retainers">
-        <Heading id="retainers-title">{copy.retainersHeading}</Heading>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{copy.retainersIntro}</p>
+      <Section labelledBy="summary-title" id="summary">
+        <Heading id="summary-title" size="md">
+          {copy.summaryHeading}
+        </Heading>
+        <div className="mt-8">
+          <PriceSummary captionId="summary-title" />
+        </div>
+      </Section>
+
+      <Section tone="alt" labelledBy="how-title" id="how-we-work">
+        <Heading id="how-title" size="md">
+          {copy.howWeWorkHeading}
+        </Heading>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{copy.howWeWorkIntro}</p>
         <div className="mt-10">
-          <RetainerTiers />
+          <HowWeWork />
         </div>
       </Section>
 
-      <Section labelledBy="addons-title">
-        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
-          <div>
-            <Heading id="addons-title">{copy.addOnsHeading}</Heading>
-            <p className="mt-3 text-lg leading-relaxed">{copy.addOnsIntro}</p>
-            <p className="mt-2 font-semibold text-heading">{PRICING.addOns.note}</p>
-          </div>
-          <ul className="flex flex-wrap gap-3">
-            {PRICING.addOns.items.map((a) => (
-              <li key={a} className="rounded-brand border border-line bg-surface px-4 py-3">
-                {a}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      <Section tone="alt" labelledBy="faq-title" id="faq">
+      <Section labelledBy="faq-title" id="faq">
         <Heading id="faq-title" size="md">
           {copy.faqHeading}
         </Heading>
@@ -102,7 +87,6 @@ export default function PricingPage() {
         </div>
         <p className="mt-6 text-sm text-muted">{PRICING.disclaimer}</p>
       </Section>
-
     </main>
   );
 }

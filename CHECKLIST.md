@@ -52,6 +52,17 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] Licences of the component sources you supplied (hero - 1, contact - component, button, cta "Meadow Rise Footer", price
       component "Pricing 7")
 
+## 3b. Services and prices (you; from `Blue_Oasis_Services_and_Packages.md`, live since 1 Dec)
+
+- [x] Six services and their packages on Home, Services, Pricing and in Ask Oasis; old offers retired
+- [ ] Confirm the AI Automation Growth and Premium setup fees (the site says "plus a one-time setup fee", no amount)
+- [ ] Define social community management: platforms, working days, response times, time- or message-based
+- [ ] Confirm the YouTube workload is sustainable at the listed prices
+- [ ] Website projects: platform, who supplies content, hosting, integration limits, maintenance after launch
+- [ ] Service-level terms for the agreement: turnaround times, support hours, response times, cancellation,
+      payment milestones
+- [ ] Approve the prices as final (they're shown as proposals with "Prices may change")
+
 ## 4. Legal (you)
 
 - [ ] Lawyer's review of the privacy policy and terms

@@ -382,32 +382,6 @@ html[data-motion="paused"] .bo-ill [pathLength] {
   transform: translateY(16px);
 }
 
-/* Pricing 7 switcher (src/components/pricing/ai-packages.tsx): the original's neutral
-   shadcn palette, light and dark (founders' decision to use the component as is,
-   28 November 2026). Muted text on the grey toggle is a touch darker than the
-   original's #737373 so it meets WCAG AA; so is the header and footnote text, which sits on the
-   page background (Mist Blue at dawn). */
-.bo-p7 {
-  --p7-muted: #f5f5f5;
-  --p7-card: #ffffff;
-  --p7-fg: #0a0a0a;
-  --p7-mfg: #737373;
-  --p7-mfg-page: #6b6b6b;
-  --p7-primary: #171717;
-  --p7-primary-fg: #fafafa;
-  --p7-border: #e5e5e5;
-}
-html[data-family="dark"] .bo-p7 {
-  --p7-muted: #262626;
-  --p7-card: #171717;
-  --p7-fg: #fafafa;
-  --p7-mfg: #a1a1a1;
-  --p7-mfg-page: #a1a1a1;
-  --p7-primary: #e5e5e5;
-  --p7-primary-fg: #171717;
-  --p7-border: rgb(255 255 255 / 0.1);
-}
-
 /* Contact form (src/components/contact/contact-form.tsx): the shadcn neutral palette of
    the founders' contact component, light and dark. The input border is darker than
    shadcn's #e5e5e5 so field edges meet WCAG 3:1; the asterisk is red-600 for 4.5:1. */
@@ -447,7 +421,7 @@ html[data-family="dark"] .bo-form {
 }
 
 /* Gradient colours (founders, 28 November 2026): button.md's five gradients used across
-   the site — prices, the growth services and retainers, the OASIS values and a few
+   the site — prices (one gradient per service), the OASIS values and a few
    accents (src/lib/tones.ts picks each one). Text uses text-safe versions of each pair:
    the file's hues at lower lightness by day and the file's colours (lightened where
    needed) at night, so gradient text keeps at least 3:1 on every background it sits on.

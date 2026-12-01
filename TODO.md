@@ -38,8 +38,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   (server-side only). Without the key the site keeps "Coming soon" and the written answers.
 - Founders' component notes (`button.md`, `cta.md`, `price component.md`, `hero section 1.md`), adapted to the
   brand: hero water removed (corridor only, warm dusk tint kept in the CSS background); buttons get a soft
-  gradient-and-glow hover in brand colours with labels always visible; the AI follow-up packages are a tabbed
-  switcher on Pricing and Services; the closing call to action moved into a new footer set over rising ridges
+  gradient-and-glow hover in brand colours with labels always visible; the packages were a tabbed switcher on Pricing and Services (retired 1 Dec 2026: the six-service catalogue
+  uses service tabs with three cards each); the closing call to action moved into a new footer set over rising ridges
   (fifth motion moment), replacing the separate final-CTA sections. No new npm packages (the snippets assumed
   shadcn, Radix, motion and icon libraries; built natively instead).
 - Founders' second round of notes (28 Nov, later): the hero rebuilt from `hero - 1.md` (scroll-morph hero, its own

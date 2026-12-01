@@ -34,9 +34,9 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 
 | What | File |
 | --- | --- |
-| Prices, rate card, retainers, add-ons, founding offer | `src/content/pricing.json` |
+| Services, packages, prices, what's included, add-ons, custom projects, how we work (from `Blue_Oasis_Services_and_Packages.md`) | `src/content/services.json` |
 | Company facts, mission, vision, values, founders | `src/content/company.ts` |
-| Offers, channels, retainer areas, onboarding steps | `src/content/offers.ts` |
+| AI Automation channels | `src/content/offers.ts` |
 | Approved statistics and their sources | `src/content/stats.ts` |
 | Pricing questions and answers | `src/content/faqs.ts` |
 | Navigation, contact email, socials, status line, working hours | `src/content/site.ts` |
@@ -72,10 +72,9 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
   footer hills (`src/components/site/meadow-rise-footer.tsx`, wrapped by `site-footer.tsx`), and the OASIS values
   and Services "How it works" entrances (`src/components/motion/reveal-list.tsx`). All respect reduced motion and
   the Pause control, and show their content without JavaScript.
-- **Founders' components used as is:** the hero (`hero - 1.md`), the AI follow-up switcher
-  (`src/components/pricing/ai-packages.tsx`, "Pricing 7"), the contact form
-  (`src/components/contact/contact-form.tsx`) and the footer (`cta.md`). The switcher and form keep their own
-  colours (`.bo-p7` and `.bo-form` in `src/app/globals.css`); the hero uses the brand colours and the footer's hills
+- **Founders' components used as is:** the hero (`hero - 1.md`), the contact form
+  (`src/components/contact/contact-form.tsx`) and the footer (`cta.md`). The form keeps its own colours (`.bo-form`
+  in `src/app/globals.css`); the "Pricing 7" switcher was retired on 1 December 2026 with the AI follow-up packages; the hero uses the brand colours and the footer's hills
   are brand blues (`src/lib/footer-palettes.ts`).
 - **Buttons** share one hover/focus effect (`.bo-btn` in `src/app/globals.css`, variants in
   `src/components/ui/button-link.tsx`).

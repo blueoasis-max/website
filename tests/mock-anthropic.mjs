@@ -68,13 +68,13 @@ function scenario(question) {
   if (q.includes("error-test")) return { status: 500 };
   if (q.includes("refuse-test")) return { blocks: [], stop: "refusal" };
   if (q.includes("fallback-test")) return { blocks: [text("Partial words "), { type: "fallback" }, text("Clean answer.")] };
-  if (q.includes("care plan"))
-    return { blocks: [thinking, text("The Care plan keeps your AI replies running each month."), tool("show_package", { package_id: "care" })], stop: "tool_use" };
+  if (q.includes("website"))
+    return { blocks: [thinking, text("A single-page website starts with Web Design Starter."), tool("show_package", { package_id: "web-starter" })], stop: "tool_use" };
   if (q.includes("whatsapp"))
     return {
       blocks: [
         text("Thanks, Ada. I'll pass this to the team."),
-        tool("handoff", { channel: "whatsapp", name: "Ada", contact: "ada@example.com", summary: "Wants AI follow-up for a salon in Lagos." }),
+        tool("handoff", { channel: "whatsapp", name: "Ada", contact: "ada@example.com", summary: "Wants AI automation for a salon in Lagos." }),
       ],
       stop: "tool_use",
     };

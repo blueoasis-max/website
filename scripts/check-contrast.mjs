@@ -94,7 +94,7 @@ console.log(`info  The file's white labels would measure as low as ${worstWhite.
 console.log("info  The white pill is identified by its label and shadow (WCAG 1.4.11 needs no outline when the label identifies the button).");
 
 // The founders' components keep their own colours (build document, section 5). Values
-// copied from src/app/globals.css (.bo-p7, .bo-form) and
+// copied from src/app/globals.css (.bo-form) and
 // src/components/site/meadow-rise-footer.tsx (PRESETS); keep them in step.
 const over = (fg, alpha, bg) => mix(bg, hex(fg), alpha);
 
@@ -112,25 +112,6 @@ for (const [fg, what] of [["heading", "Headline"], ["ink", "Opening line"], ["mu
 }
 console.log('info  "Scroll to explore" is decorative (hidden from screen readers, 50% opacity, as in the original).');
 
-const pageBgs = (family) => themes.filter(({ t }) => t.family === family).map(({ label, t }) => ({ label, bg: t.site.bg }));
-const worstOn = (fg, bgs) => bgs.reduce((w, b) => { const r = ratio(fg, b.bg); return r < w.r ? { r, label: b.label } : w; }, { r: Infinity, label: "" });
-
-const P7 = {
-  light: { muted: "#f5f5f5", card: "#ffffff", fg: "#0a0a0a", mfg: "#737373", page: "#6b6b6b", primary: "#171717", primaryFg: "#fafafa" },
-  dark: { muted: "#262626", card: "#171717", fg: "#fafafa", mfg: "#a1a1a1", page: "#a1a1a1", primary: "#e5e5e5", primaryFg: "#171717" },
-};
-console.log("\nPricing switcher (Pricing 7 palette)");
-for (const [family, p] of Object.entries(P7)) {
-  row(`${family}: text on the card`, ratio(hex(p.fg), hex(p.card)), 4.5);
-  row(`${family}: muted text on the card`, ratio(hex(p.mfg), hex(p.card)), 4.5);
-  row(`${family}: tab labels on the grey toggle`, ratio(hex(p.page), hex(p.muted)), 4.5);
-  row(`${family}: badge text`, ratio(hex(p.fg), hex(p.muted)), 4.5);
-  row(`${family}: check mark on its badge`, ratio(hex(p.primaryFg), hex(p.primary)), 3);
-  const w1 = worstOn(hex(p.page), pageBgs(family));
-  row(`${family}: intro and footnote on the page — worst at ${w1.label}`, w1.r, 4.5);
-  const w2 = worstOn(hex(p.fg), pageBgs(family));
-  row(`${family}: heading and "Talk to our team" on the page — worst at ${w2.label}`, w2.r, 4.5);
-}
 
 const FORM = {
   light: { bg: "#ffffff", fg: "#0a0a0a", mfg: "#737373", input: hex("#949494"), ring: "#737373", primary: "#171717", primaryFg: "#fafafa", red: "#dc2626" },

@@ -44,8 +44,8 @@ test.describe("Ask Oasis without an API key", () => {
   test("pricing keeps its written answers, and the API says it isn't configured", async ({ page, request }) => {
     await page.goto("/pricing");
     await expect(page.getByText("Common questions")).toBeVisible();
-    await page.getByRole("link", { name: "Who pays WhatsApp and SMS fees?" }).first().click();
-    await expect(page).toHaveURL(/#faq-messaging-fees$/);
+    await page.getByRole("link", { name: "Who pays for software, messaging, hosting and ads?" }).first().click();
+    await expect(page).toHaveURL(/#faq-third-party-costs$/);
 
     const res = await request.post("/api/ask-oasis", {
       data: { messages: [{ role: "user", text: "Hello" }], page: "/" },
@@ -86,7 +86,8 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
     expect(sent.body.system[0].cache_control).toEqual({ type: "ephemeral" });
     // The knowledge comes from the content files, prices included.
     expect(sent.body.system[0].text).toContain("# Approved content");
-    expect(sent.body.system[0].text).toContain("$397/month");
+    expect(sent.body.system[0].text).toContain("$2,500/month");
+    expect(sent.body.system[0].text).toContain("package id: automation-growth");
     expect(sent.body.system[0].text).not.toMatch(/₦|NGN/);
     expect(sent.body.system[0].text).toContain("All prices are in US dollars");
     expect(sent.body.system[0].text).not.toContain("gmail");
@@ -97,10 +98,10 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
 
   test("a package answer shows the price in dollars, with a booking button", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "What does the Care plan include?" }).click();
-    const card = page.getByRole("region", { name: "Care plan" });
+    await page.getByRole("button", { name: "How much is a website?" }).click();
+    const card = page.getByRole("region", { name: "Web Design Starter" });
     await expect(card).toBeVisible(REPLY);
-    await expect(card).toContainText("$397/month");
+    await expect(card).toContainText("$997 one-time");
     await expect(card).not.toContainText("₦");
     await expect(card).toContainText("Prices may change.");
 
@@ -143,7 +144,7 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
     const mail = panel.getByRole("link", { name: "Send your request by email" });
     const href = decodeURIComponent((await mail.getAttribute("href"))!);
     expect(href).toMatch(/^mailto:blueoasis@blueoasis\.me\?subject=Request from Ada/);
-    expect(href).toContain("Wants AI follow-up for a salon in Lagos.");
+    expect(href).toContain("Wants AI automation for a salon in Lagos.");
     expect(href).toContain("Contact: ada@example.com");
   });
 
@@ -177,12 +178,11 @@ test.describe("Ask Oasis with an API key (mock Anthropic API)", () => {
   test("the pricing ask bar and the \"?\" prompts open answers in Ask Oasis", async ({ page }) => {
     await page.goto("/pricing");
     await expect(page.getByText("Common questions")).toHaveCount(0);
-    // The fees prompt sits beside the Care plan, one of the package tabs.
-    await page.getByRole("tab", { name: /Care plan/ }).click();
-    await page.getByRole("link", { name: "Who pays WhatsApp and SMS fees?" }).first().click();
+    // The setup-fee prompt sits beside the AI Automation packages (the first tab).
+    await page.locator("#panel-automation").getByRole("link", { name: "Is there a setup fee for AI Automation?" }).click();
     const panel = page.getByRole("dialog", { name: "Ask Oasis" });
     await expect(panel).toBeVisible();
-    await expect(panel.getByText("Who pays WhatsApp and SMS fees?")).toBeVisible(REPLY);
+    await expect(panel.getByText("Is there a setup fee for AI Automation?")).toBeVisible(REPLY);
     await expect(page).not.toHaveURL(/#faq-/);
   });
 

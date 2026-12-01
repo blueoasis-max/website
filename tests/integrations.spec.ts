@@ -147,12 +147,12 @@ test.describe("Cal.com booking row for the lead log", () => {
         country: { label: "Country", value: "Nigeria" },
         main_goal: { label: "Main goal", value: "Reply faster" },
         budget: { label: "Budget", value: "Under $500" },
-        package: { label: "Package", value: "AI follow-up — Starter setup" },
+        package: { label: "Package", value: "AI Automation & Business Systems — Starter" },
         whatsapp: { label: "WhatsApp", value: "+2348000000000" },
         notes: { label: "Additional notes", value: "Mornings are best" },
         how_heard: { label: "How did you hear about us?", value: "A friend" },
       },
-      metadata: { source: "pricing-ai-starter", package: "AI follow-up — Starter setup" },
+      metadata: { source: "pricing-card", package: "AI Automation & Business Systems — Starter" },
     });
     expect(Object.keys(row)).toEqual([
       "Received (Lagos time)",
@@ -174,9 +174,9 @@ test.describe("Cal.com booking row for the lead log", () => {
       business_name: "Ada's Salon",
       team_size: "2–10",
       whatsapp: "+2348000000000",
-      package: "AI follow-up — Starter setup",
+      package: "AI Automation & Business Systems — Starter",
       notes: "Mornings are best",
-      "Booked from (website)": "pricing-ai-starter",
+      "Booked from (website)": "pricing-card",
       how_heard: "A friend",
     });
   });
@@ -202,9 +202,9 @@ test.describe("Cal.com booking webhook", () => {
         name: { label: "Your name", value: "Test Visitor" },
         business_name: { label: "Business name", value: "Test Clinic" },
         main_goal: { label: "Main goal", value: "More leads" },
-        package: { label: "Package", value: "AI follow-up — Care plan" },
+        package: { label: "Package", value: "Content Creation & Social Media — Growth" },
       },
-      metadata: { source: "hero", package: "Care plan" },
+      metadata: { source: "hero", package: "Content Creation & Social Media" },
     },
   });
 

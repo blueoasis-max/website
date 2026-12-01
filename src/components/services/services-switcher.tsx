@@ -1,100 +1,103 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { PRICING, type RetainerFeatureKey } from "@/content/pricing";
-import { RETAINER_AREAS } from "@/content/offers";
+import { useRef, type KeyboardEvent } from "react";
+import { BookCallButton } from "@/components/booking/book-call-button";
+import { TextLink } from "@/components/ui/text-link";
+import { SERVICES_PAGE as copy } from "@/content/pages";
+import { CUSTOM, formatPackagePrice, SERVICE_TABS, SERVICES } from "@/content/pricing";
 import { toneClass, toneFor } from "@/lib/tones";
-import { ServiceIllustration } from "./service-illustration";
+import { useHashTab } from "@/lib/use-hash-tab";
+import { ServiceIllustration, type Area } from "./service-illustration";
 
-type AreaId = (typeof RETAINER_AREAS)[number]["id"];
-
-/** Which retainer features describe each area, per tier (from pricing.json). */
-const AREA_FEATURES: Record<AreaId, RetainerFeatureKey[]> = {
-  strategy: ["strategy", "strategySessions"],
-  content: ["contentAssets", "shortVideos"],
-  ads: ["paidAdvertising"],
-  funnels: ["funnels"],
-  advisory: ["executiveAdvisory"],
-};
+const IDS = SERVICE_TABS.map((s) => s.id);
 
 /**
- * Services switcher (build document, section 6, motion moment 4): accessible
- * tabs for the five retainer areas; one line-drawn illustration changes state
- * to match the selected area.
+ * Services switcher (build document, section 6, motion moment 4): accessible tabs for the six services
+ * (founders' catalogue, 1 December 2026); one line-drawn illustration changes state to match. Each tab
+ * has its own address (/services#video …) so Home can link straight to it.
  */
 export function ServicesSwitcher() {
-  const id = useId();
-  const [active, setActive] = useState(0);
+  const [active, choose] = useHashTab(IDS, "services");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const area = RETAINER_AREAS[active];
-  const { tiers, featureLabels } = PRICING.retainers;
+  const tab = SERVICE_TABS[active];
+  const service = SERVICES.find((s) => s.id === tab.id);
 
   const focusTab = (i: number) => {
-    const next = (i + RETAINER_AREAS.length) % RETAINER_AREAS.length;
-    setActive(next);
+    const next = (i + IDS.length) % IDS.length;
+    choose(next);
     tabs.current[next]?.focus();
   };
-
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") focusTab(i + 1);
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") focusTab(i - 1);
     else if (e.key === "Home") focusTab(0);
-    else if (e.key === "End") focusTab(RETAINER_AREAS.length - 1);
+    else if (e.key === "End") focusTab(IDS.length - 1);
     else return;
     e.preventDefault();
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-14">
+    <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
       <div>
-        <div role="tablist" aria-label="Growth retainer areas" className="flex flex-wrap gap-2">
-          {RETAINER_AREAS.map((a, i) => (
+        <div role="tablist" aria-label="Services" className="flex flex-wrap gap-2">
+          {SERVICE_TABS.map((s, i) => (
             <button
-              key={a.id}
+              key={s.id}
               ref={(el) => {
                 tabs.current[i] = el;
               }}
-              id={`${id}-tab-${a.id}`}
+              id={`service-tab-${s.id}`}
               role="tab"
               type="button"
               aria-selected={i === active}
-              aria-controls={`${id}-panel`}
+              aria-controls="service-panel"
               tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
+              onClick={() => choose(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`${toneClass(toneFor(undefined, i))} min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading bo-tab`}
+              className={`${toneClass(toneFor(s.id))} min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading bo-tab`}
             >
-              {a.label}
+              {s.shortName}
             </button>
           ))}
         </div>
 
-        <div
-          id={`${id}-panel`}
-          role="tabpanel"
-          aria-labelledby={`${id}-tab-${area.id}`}
-          tabIndex={0}
-          className="mt-8 rounded-brand"
-        >
-          <h3 className="font-heading text-2xl font-semibold text-heading">{area.label}</h3>
-          <p className="mt-3 text-lg leading-relaxed">{area.body}</p>
-          <dl className="mt-6 divide-y divide-line border-y border-line">
-            {tiers.map((tier) => {
-              const values = AREA_FEATURES[area.id]
-                .map((k) => (tier.features[k] ? `${featureLabels[k]}: ${tier.features[k]}` : null))
-                .filter(Boolean);
-              return (
-                <div key={tier.id} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                  <dt className="font-semibold text-heading">{tier.name}</dt>
-                  <dd>{values.length ? values.join(" · ") : "Not included"}</dd>
+        <div id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${tab.id}`} tabIndex={0} className="mt-8 rounded-brand">
+          <h3 className="font-heading text-2xl font-semibold text-heading">{tab.name}</h3>
+          <p className="mt-3 text-lg leading-relaxed">{tab.outcome}</p>
+          {service?.note ? <p className="mt-2 text-muted">{service.note}</p> : null}
+
+          {service ? (
+            <dl className="mt-6 divide-y divide-line border-y border-line">
+              {service.packages.map((p) => (
+                <div key={p.id} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-4">
+                  <dt>
+                    <span className="block font-semibold text-heading">{p.tier}</span>
+                    <span className="block text-sm text-muted">
+                      {formatPackagePrice(p)}
+                      {p.setupFee ? " + setup" : ""}
+                    </span>
+                  </dt>
+                  <dd className="leading-relaxed">{p.bestFor}</dd>
                 </div>
-              );
-            })}
-          </dl>
+              ))}
+            </dl>
+          ) : (
+            <div className="mt-6 border-y border-line py-4">
+              <p className="font-semibold text-heading">{CUSTOM.price}</p>
+              <p className="mt-1 leading-relaxed">{CUSTOM.quoteNote}</p>
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <BookCallButton source={`services-${tab.id}`} packageName={tab.name}>
+              Book a call to get started
+            </BookCallButton>
+            <TextLink href={`/pricing#${tab.id}`}>{copy.seePackages}</TextLink>
+          </div>
         </div>
       </div>
 
-      <ServiceIllustration area={area.id} label={area.label} />
+      <ServiceIllustration area={tab.id as Area} label={tab.name} />
     </div>
   );
 }

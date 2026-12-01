@@ -25,9 +25,23 @@ The website tells you about Blue Oasis and our services, and lets you book a **f
 ## 3. Prices and packages on the website
 
 - Prices and package descriptions on the website are for **information only**. They are not an offer that you can accept online, and they may change at any time.
-- Prices are shown in Nigerian naira (NGN) or US dollars (USD) depending on your location or your choice. The currency you see doesn't create an agreement to pay in that currency.
-- Founding-client prices are available only to the number of clients stated and only while places remain.
+- All prices are shown in US dollars (USD).
 - Any services we provide will be covered by a **separate written agreement or proposal** that sets out the scope, price, payment terms and other conditions. If that agreement differs from the website, the agreement applies.
+
+### How we work (general service policies)
+
+These are the general policies from our services catalogue. [[TBD: lawyer to review whether they belong in these website terms, in the client service agreement, or both.]]
+
+- **Initial consultation.** The initial strategy call is free. A paid advisory session or discovery workshop may be recommended when a project requires detailed planning, research or requirements gathering. A free call does not include implementation, a full audit or a detailed project plan.
+- **Onboarding and project commencement.** The client provides the required business information, brand assets, access, content and approvals. Blue Oasis confirms the deliverables, timeline, responsibilities and exclusions before work begins. Work starts after the proposal or package scope is approved and the required payment is received.
+- **Payment and billing.** One-time packages are paid upfront or according to an agreed written payment schedule. Monthly packages are billed in advance. Add-ons and out-of-scope requests are quoted and approved before work begins. Third-party costs, including software subscriptions, API usage, messaging fees, domain registration, hosting, premium licences and advertising spend, are paid by the client unless the written proposal explicitly says otherwise.
+- **Revisions and additional work.** Each package includes only the revision allowance stated in its deliverables. A revision means a reasonable adjustment to work already within the agreed brief; a new direction or additional deliverable may be treated as additional work. Additional work is quoted separately and requires client approval.
+- **Client responsibilities and timelines.** The client is responsible for providing accurate information, required access, content, approvals and feedback on time. Delays in receiving materials or approvals may affect delivery dates. Any client-specific deadlines should be agreed in writing before the project starts.
+- **Support and maintenance.** Support is limited to the duration and scope stated in the selected package. Support does not automatically include new features, new workflows, additional content, major redesigns or third-party troubleshooting outside Blue Oasis's agreed responsibilities. Ongoing support after a one-time package can be quoted separately.
+- **Results and performance.** Blue Oasis works to improve systems, consistency, customer experience and digital performance. No package guarantees a specific number of leads, sales, bookings, views, subscribers, followers, search rankings, revenue or monetisation. Results depend on factors including the client's offer, market, audience, budget, response times, platform algorithms and implementation beyond Blue Oasis's control.
+- **Approvals and publishing.** Client approval is required for content, campaigns and website changes where agreed in the project workflow. The client is responsible for checking the accuracy of business claims, prices, legal statements and other regulated or sensitive information before publication. Platform terms, policies and applicable laws must be followed.
+- **Ownership and source files.** Final deliverables are transferred according to the agreed contract and payment terms. Editable project files, raw footage, source files, templates, licences and third-party assets are included only where expressly stated in the package or proposal. Third-party assets remain subject to their respective licence terms.
+- **Monthly subscriptions.** Monthly services cover the deliverables and support allowance for the applicable billing period. Renewal, cancellation notice, pause arrangements and any minimum commitment will be stated in the service agreement before the subscription starts. [[TBD: cancellation notice period and any minimum term]]
 
 ## 4. Ask Oasis, our AI assistant
 

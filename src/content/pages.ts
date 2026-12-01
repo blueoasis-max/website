@@ -1,49 +1,43 @@
-// Page-level copy (Blue_Oasis_Website_Build.md, section 7). Messages are the
-// approved page messages; supporting lines restate facts from the document.
+// Page-level copy (Blue_Oasis_Website_Build.md, section 7). Services and packages come from the founders'
+// Blue_Oasis_Services_and_Packages.md (1 December 2026) via services.json; supporting lines restate it.
 
 export const SERVICES_PAGE = {
   metaDescription:
-    "AI follow-up that replies to every enquiry instantly, and growth retainers that run your strategy, content, ads and funnels as one system.",
+    "AI automation, content and social media, video editing, YouTube channel management and web design from Blue Oasis, with clear packages in US dollars.",
   eyebrow: "Services",
-  title: "Strategy, content, ads and systems — working as one.",
-  intro:
-    "Every service has one aim: turn attention into paying customers. Start with AI follow-up so no enquiry is missed, or bring us in to run your strategy, content, ads and funnels as a monthly partner.",
+  title: "Automation, content, video, YouTube and web — working as one.",
   jumpLinks: [
-    { href: "#ai-follow-up", label: "AI follow-up" },
-    { href: "#growth-retainers", label: "Growth retainers" },
-    { href: "#add-ons", label: "Add-ons" },
-    { href: "#onboarding", label: "How onboarding works" },
+    { href: "#services", label: "Our services" },
+    { href: "#how-automation-works", label: "How AI automation works" },
+    { href: "#custom-projects", label: "Custom projects" },
+    { href: "#getting-started", label: "Getting started" },
   ],
+  servicesHeading: "Our services",
+  switcherHint: "Choose a service to see what it does and what it costs.",
+  seePackages: "See packages and what's included",
+  automationEyebrow: "AI Automation & Business Systems",
+  automationHeading: "How AI automation works",
   channelsHeading: "Channels",
-  packagesBadge: "AI follow-up",
-  packagesHeading: "Choose your package",
-  packagesNote: "Start with the one-time setup, then keep it running on a monthly plan.",
-  switcherHint: "Choose an area to see what's included at each level.",
-  tiersHeading: "Growth retainer levels",
-  addOnsHeading: "Add-ons",
-  addOnsIntro: "One-off projects, priced on request.",
-  onboardingHeading: "How onboarding works",
+  customHeading: "Custom solutions and strategic projects",
+  gettingStartedHeading: "Getting started",
   growthCheck:
-    "Not sure which fits? Our 60-second Growth check is coming soon — for now, book a free strategy call and we'll recommend one.",
-  growthCheckLive: "Not sure which fits? Answer five quick questions and Ask Oasis will recommend one package.",
+    "Not sure which service fits? Our 60-second Growth check is coming soon — for now, book a free strategy call and we'll recommend one.",
+  growthCheckLive: "Not sure which service fits? Answer five quick questions and Ask Oasis will recommend one package.",
   growthCheckButton: "Take the 60-second Growth check",
-  comparePricing: "Compare every detail on the pricing page",
 } as const;
 
 export const PRICING_PAGE = {
   metaDescription:
-    "AI follow-up and growth retainer packages from Blue Oasis, in US dollars. Every package starts with a free strategy call.",
+    "Packages and prices in US dollars for AI automation, content and social media, video editing, YouTube channels and web design. Every package starts with a free strategy call.",
   eyebrow: "Pricing",
   title: "Start where you are. Scale as you grow.",
   intro:
-    "Every package starts with a free strategy call — there's no online checkout. We'll learn about your business, recommend what fits, and invoice you after the call.",
-  questionChips: ["outside-nigeria", "care-plan", "messaging-fees", "get-started"],
-  aiBadge: "AI follow-up",
-  aiHeading: "Never lose an enquiry again.",
-  aiIntro: "Start with a one-time setup, then keep it running on a monthly plan.",
-  retainersHeading: "Growth retainers",
-  retainersIntro: "Strategy, content, ads and systems — working as one, with a performance report every month.",
-  addOnsHeading: "Add-ons",
-  addOnsIntro: "One-off projects for clients on any plan.",
+    "Every package starts with a free strategy call — there's no online checkout. We'll learn about your business, recommend what fits, and confirm the scope before any work begins.",
+  questionChips: ["setup-fee", "third-party-costs", "content-vs-video", "get-started"],
+  packagesHeading: "Packages and prices",
+  packagesIntro: "Choose a service to see its Starter, Growth and Premium packages: what each one includes, what it doesn't, and the add-ons.",
+  summaryHeading: "Every price at a glance",
+  howWeWorkHeading: "How we work",
+  howWeWorkIntro: "The basics that apply to every package. Your proposal or service agreement sets out the details.",
   faqHeading: "Questions, answered",
 } as const;

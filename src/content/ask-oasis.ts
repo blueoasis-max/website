@@ -9,7 +9,8 @@ export const GROWTH_CHECK_CHIP: AskChip = { label: GROWTH_CHECK_PROMPT, question
 
 /** Tap-to-ask chips under the Home hero ask bar (examples from the build document). */
 export const HERO_CHIPS: AskChip[] = [
-  { label: "What does the Care plan include?", question: "What does the Care plan include?" },
+  { label: "How much is a website?", question: "How much is a website?" },
+  { label: "Can you edit videos I've already filmed?", question: "Can you edit videos I've already filmed?" },
   { label: "Do you work with US businesses?", question: "Do you work with US businesses?" },
   { label: "How do we get started?", question: "How do we get started?" },
   GROWTH_CHECK_CHIP,

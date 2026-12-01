@@ -27,10 +27,7 @@ export const HOME_SECTIONS = {
     eyebrow: "What we offer",
     heading: "Everything you need to grow, measured in leads and revenue.",
     intro:
-      "Start with AI follow-up so no enquiry is missed, or bring us in for any part of your growth — strategy, content, ads, funnels and senior advice.",
-    servicesHeading: "Growth services",
-    servicesNote: "Combined into Foundation, Growth and Scale & Authority monthly plans.",
-    addOnsLabel: "One-off projects, priced on request:",
+      "AI-powered automation, content, video, YouTube and web — each with clear Starter, Growth and Premium packages, and custom projects when you need something bespoke.",
   },
   why: {
     eyebrow: "Why Blue Oasis",
@@ -43,6 +40,7 @@ export const HOME_SECTIONS = {
   who: {
     eyebrow: "Who we help",
     heading: "Owner-led businesses with 2–10 people, in Nigeria and worldwide.",
+    industriesLabel: "Across industries, including",
   },
   proof: {
     eyebrow: "What you can count on",

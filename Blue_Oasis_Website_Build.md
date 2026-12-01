@@ -73,9 +73,9 @@ Short form for the site: **On time. Analytics-led. Strategy first. In the open. 
 - Want: more customers, steady leads, a credible premium brand, less time spent on marketing.
 - Held back by: limited time and skills, past agencies that delivered content but no sales, uncertainty about AI, tight budgets.
 
-**Secondary:** established companies and corporations needing sharper positioning, paid ads at scale, multi-platform expansion or senior advisory (fit: Scale & Authority tier, add-ons).
+**Secondary:** established companies and corporations needing broader automation systems, higher-volume content and video, or custom projects (fit: the Premium packages and Custom Solutions).
 
-**Natural first fit for the AI follow-up offer:** hospitality and boutique businesses (hotels, short-lets, salons, spas, restaurants, event venues) — but the offers are open to all industries. Do not present Blue Oasis as hospitality-only.
+**Industries (founders' services catalogue, 1 December 2026):** healthcare, retail, real estate, banking and fintech, food and beverage, hospitality and professional services — open to every industry. Do not present Blue Oasis as hospitality-only.
 
 **Feelings the site should create:**
 - "They understand my business, not just my Instagram."
@@ -87,64 +87,34 @@ Short form for the site: **On time. Analytics-led. Strategy first. In the open. 
 
 ---
 
-## 4. Offers and pricing
+## 4. Services and pricing
 
-Blue Oasis's services fall into two groups — **AI follow-up** and the **growth services** (strategy, content & video, paid ads, funnels & lead generation and executive advisory, sold together as growth retainers) — plus one-off add-ons. The website presents every service, not just two offers (founders' note, 28 November 2026). All prices are tentative and must live in one editable data file.
+**Source (founders, 1 December 2026):** `Blue_Oasis_Services_and_Packages.md` — six service lines with Starter, Growth and Premium packages in US dollars, the general service policies and pre-publication notes. It replaces the earlier offers (AI follow-up Starter/Care plan/Premium, the founding-client offer and rate card, the growth retainers Foundation/Growth/Scale & Authority and the add-ons list), which are retired from the site. All of it lives in one editable file, `src/content/services.json`, transcribed from the founders' document.
 
-> **Prices on the website are in US dollars only** (decided 28 November 2026): no naira prices, no currency detection and no NGN/USD toggle. The naira figures below are kept for reference and are not shown on the site.
-
-> **Display only — no online buying.** Packages and prices appear on the site so visitors can understand the options and Ask Oasis can recommend one, but every package button says **"Book a call to get started"**. Clients are invoiced after the call.
+> **Prices on the website are in US dollars only** (decided 28 November 2026): no naira prices, no currency detection and no toggle.
 >
-> **The free strategy call** is the entry point for every new client: no cost, no obligation. On it, Blue Oasis learns about the business and recommends a package. Length: **30 minutes** (decided). Do not confuse it with the paid advisory session or the paid discovery workshop below.
+> **Prices are proposals** (the founders' document says they should be commercially reviewed). Founders' decision, 1 December 2026: publish them as listed, with "Prices may change".
 
-### Offer A — AI follow-up ("Never lose an enquiry again")
-AI that replies to enquiries instantly, follows up with every lead, and hands over to the business owner when it matters. Path: **Starter → Care plan → Premium.**
+> **Display only — no online buying.** Every package button says **"Book a call to get started"**. Work starts after the scope is approved and the first payment is received.
+>
+> **The free strategy call** is the entry point for every new client: no cost, no obligation, **30 minutes**. It does not include implementation, a full audit or a detailed plan; a paid advisory session or discovery workshop may be recommended for projects that need detailed planning.
 
-| Package | Nigeria (NGN) | US & international (USD) | Included |
+| Service | Starter | Growth | Premium |
 | --- | --- | --- | --- |
-| **Starter setup** (one-time) | ₦200,000 founding price (first 5 clients) · list ₦300,000 | $997 founding price (first 5 clients) · list $1,500 | AI instant replies on up to 2 channels; AI follow-up sequence for every lead; lead capture or booking link; human handoff rules the client controls; 1 revision round, handover and 30 days of support |
-| **Care plan** (monthly, minimum) | ₦100,000/month | $397/month | Upkeep and monitoring of AI replies and follow-ups; 1 email campaign/month; 2 static posts/month; monthly report; extras from the rate card |
-| **Premium** (monthly) | From ₦500,000/month | From $1,500/month | Discovery workshop (paid: ₦100,000 / $350, credited to the project; separate from the free strategy call); monthly strategy session; priority support; custom automations |
+| AI Automation & Business Systems | $997 one-time | $750/month + setup fee | $1,500/month + setup fee |
+| Content Creation & Social Media | $350 one-time | $750/month | $1,500/month |
+| Video Production & Editing | $250 one-time | $750/month | $1,500/month |
+| AI YouTube Channel Creation & Management | $750/month | $1,500/month | $2,500/month |
+| AI Web Design & Digital Experiences | $997 one-time | $2,500 one-time | $5,000 one-time |
+| Custom Solutions & Strategic Projects | Custom quote | | |
 
-**Rate card (Care plan clients):**
-
-| Item | NGN | USD |
-| --- | --- | --- |
-| Social media management, per platform per month | ₦60,000 | $350 |
-| Extra post (graphic or carousel) | ₦10,000 | $35 |
-| Short video, edited from client's footage | ₦30,000 | $75 |
-| Short video, shot and edited | ₦60,000 | Not offered outside Nigeria |
-| Extra email campaign | ₦25,000 | $125 |
-| Advisory session (paid, for existing clients) | ₦100,000 per session | On request |
-| Websites and custom automations | Quoted after discovery call | Quoted after discovery call |
-
-**Channels:** Nigeria — WhatsApp, Instagram, Facebook Messenger, website chat, email (client pays Meta's WhatsApp fees at cost). US — lead with **SMS**, website chat, Instagram/Facebook DMs (client pays SMS fees at cost).
-
-**Founding client terms:** first 5 clients (in each market) get the founding Starter price with a 6-month price lock, in return for a testimonial, simple before-and-after numbers and permission to share the result.
-
-### Offer B — Growth retainers (USD; NGN pricing not yet set)
-
-| Feature | Foundation | Growth | Scale & Authority |
-| --- | --- | --- | --- |
-| **Price (USD/month)** | $750 | $1,750 | $3,500 (ad spend billed separately) |
-| Best for | Small businesses getting structured | Businesses ready to generate leads | Established brands scaling and expanding |
-| Platforms managed | 1–2 | Up to 3 | Multi-platform, with expansion strategy |
-| Content assets / month | 12 posts | 16–20 | 25+ |
-| Short-form videos / month | 4 | 8 | 12+ |
-| Strategy | Monthly content strategy blueprint + brand positioning session | Everything in Foundation | Everything in Growth + quarterly market expansion roadmap |
-| Strategy sessions / month (included) | 1 | 2 | On request |
-| Paid advertising | — | Setup and testing | Full management and scaling |
-| Funnels & lead generation | — | Basic: lead generation campaigns | Advanced |
-| Executive advisory | — | — | Included |
-| Reporting | Monthly performance analytics report | Monthly report | Monthly report |
-
-(Superseded 28 November 2026: every visitor sees the US dollar prices.)
-
-### Add-ons (one-off, priced on request)
-Website build · Landing page design · Email marketing setup · CRM integration · WhatsApp automation · Brand identity package
-
-### How onboarding works (show on Services page)
-1. Choose a package → 2. Strategic alignment (goals, audience, positioning) → 3. Asset integration (brand assets, logins, content) → 4. Performance benchmarking (record starting numbers) → 5. Execution scheduling (calendar goes live).
+- **Setup fee** (founders, 1 December 2026): AI Automation Growth and Premium say "Plus a one-time setup fee, confirmed on your strategy call", with no amount. The document's suggested $500 / $1,000 are not published until confirmed.
+- **Each package** shows its price, "best for", what's included, what's not included and the optional add-ons (quoted separately), exactly as in the founders' document.
+- **AI Automation channels:** Nigeria — WhatsApp, Instagram, Facebook Messenger, website chat, email (the client pays Meta's WhatsApp fees at cost). US — SMS, website chat, Instagram/Facebook DMs (the client pays SMS fees at cost).
+- **Custom projects:** example projects and a six-step process (free call → requirements and discovery → scope and proposal → approval and payment → execution and testing → handover and support), quoted individually.
+- **How we work** (short, on Pricing): free first call; one-time packages paid upfront or on a written schedule, monthly billed in advance; third-party costs paid by the client; revisions as stated; support as stated; no guaranteed results; ownership per contract; monthly terms in the service agreement. The full policies are in the terms draft for the lawyer's review.
+- **Getting started** (Services): free strategy call → scope and proposal → approval and payment → onboarding → delivery and testing → handover and support.
+- **Still to confirm before treating prices as final** (the document's own notes): setup fees, community-management details, the content-versus-video scope, YouTube workload, website project boundaries, and service-level terms (turnaround, support hours, cancellation, payment milestones). Tracked in `CHECKLIST.md`.
 
 ---
 
@@ -214,17 +184,17 @@ Calm, premium, in control — a clear source of strategy in a noisy market (the 
 The founders' "gradient menu" (`button.md`) applied as is (founders' decision, 28 November 2026): every button is a white rounded pill with a soft shadow and a small uppercase, letter-spaced label. On hover and keyboard focus one of the file's five gradients (purple `#a955ff`→`#ea51ff`, blue `#56CCF2`→`#2F80ED`, orange `#FF9966`→`#FF5E62`, green-aqua `#80FF72`→`#7EE8FA`, pink `#ffa9c6`→`#f434e2`) fades in over 500 ms with a blurred glow beneath it, and the shadow drops away. Buttons mix the five gradients as the file does; each label always gets the same one ("Book a free strategy call" blue, "See pricing" purple). Fixes for use on a website (founders' choices): labels are always shown (the file reveals them only on hover, which phones don't have); the label is gray-500 at rest and turns a deep navy (`#071226`) on the gradient, because the file's white text fails WCAG AA on all five gradients. Every gradient end keeps the label at WCAG AA contrast. The effect is instant with reduced motion or paused animations.
 
 ### Gradient colours (decided 28 November 2026)
-The five gradients from `button.md` (purple, blue, orange, green-aqua, pink) are used as colour across the site, not only on buttons. Text in a gradient is used only at large sizes (prices, letters, numbers), in text-safe versions of each pair: the file's hues at lower lightness by day and the file's colours (lightened where needed) at night, so it keeps at least 3:1 (WCAG AA for large text) on every background. Thin bars, rules and filled tabs use the file's exact colours. A package keeps the same colour everywhere: Starter setup and Foundation blue, Care plan and Growth purple, Premium pink, Scale & Authority orange (`src/lib/tones.ts`).
+The five gradients from `button.md` (purple, blue, orange, green-aqua, pink) are used as colour across the site, not only on buttons. Text in a gradient is used only at large sizes (prices, letters, numbers), in text-safe versions of each pair: the file's hues at lower lightness by day and the file's colours (lightened where needed) at night, so it keeps at least 3:1 (WCAG AA for large text) on every background. Thin bars, rules and filled tabs use the file's exact colours. A service and its packages keep the same colour everywhere (since 1 December 2026): AI Automation blue, Content purple, Video orange, YouTube pink, Web Design green-aqua, Custom orange (`src/lib/tones.ts`).
 
 Requested by the founders:
-- **Prices:** the AI follow-up switcher, the growth retainer tiers, the rate card, the Services package summaries and Ask Oasis's package cards.
-- **Services and growth retainers:** a gradient bar along the top of each retainer and package card; on Services, the chosen area in the growth-services switcher fills with its gradient; on Home, the five growth services are numbered 01–05 in their gradients.
+- **Prices:** the package cards on Pricing and Ask Oasis's package cards.
+- **Services:** a gradient bar along the top of each package card; the chosen service tab (Services and Pricing) fills with its gradient.
 - **OASIS values:** each letter in its own gradient (O purple, A blue, S orange, I green-aqua, S pink), with a gradient rule under it.
 
 Added by Claude for the founders to keep or remove:
 - The statistics on Home ("Why it matters"): the figures in gradients.
 - Services "How it works": the step bars and dots in gradients.
-- Home "What we offer": gradient bars along the top of the AI follow-up and growth services cards.
+- Home "What we offer": a gradient bar along the top of each of the six service cards.
 
 ### Founders' components used as is (decided 28 November 2026)
 The founders asked for supplied components to be used as designed, without recolouring them to the brand palette for now. Since 28 November 2026 the **hero** (`hero - 1.md`, scroll-morph hero) uses the brand colours (the page ground with a faint glow in the heading colour) and the **footer**'s hills are brand blues instead of green; these keep their own colours: the **AI follow-up pricing switcher** (`price component.md`, "Pricing 7": neutral greys, black check badges), the **contact form** (`contact - component.md`, shadcn form layout: neutral greys, red asterisks). The footer (`cta.md`, "Meadow Rise Footer") keeps its layout, motion and serif italic accent. The **Work slider** (`client component.md`, "Lumina interactive list", 29 November 2026) keeps its own dark look, Cormorant Garamond display type and glass transition; its commercial fonts (PP Neue Montreal, PPSupplyMono) aren't in the project, so Inter and the system monospace stand in. They keep Blue Oasis content and the site's buttons; only accessibility fixes were made (contrast, keyboard use, no-JavaScript and reduced-motion fallbacks). Revisit brand colours later if wanted.
@@ -267,11 +237,11 @@ The ring-shaped **O** in the Blue Oasis logo is the site's motion idea. An oasis
    4. The customer books (booking confirmation; handoff to the owner)
    This shows the product instead of describing it. Use a generic, clearly fictional example — no real client names.
 3. **Ripple page transitions.** When moving between pages, a blue ripple expands from the centre (or from the clicked link) and clears to reveal the new page.
-4. **Services switcher.** On the Services page, as the visitor moves through the **five growth-retainer areas — Strategy → Content & video → Paid ads → Funnels & lead gen → Executive advisory** — one illustration changes state to match the active area (line-drawn, Oasis Blue on white). The AI follow-up offer is not part of the switcher; it has its own "Watch it work" story.
+4. **Services switcher.** On the Services page, as the visitor moves through the **six services — AI Automation → Content & Social → Video → YouTube → Web Design → Custom** (since 1 December 2026; it was the five growth-retainer areas) — one illustration changes state to match (line-drawn, Oasis Blue on white). Each tab has its own address (`/services#video`), and links to the same service's tab on Pricing.
 
 5. **Footer hills (every page; added 28 November 2026, founders' decision).** The closing call to action and the site footer are the founders' "Meadow Rise Footer" (`cta.md`), used as is: a serif-italic accent in a pale sky over six ridges of hills that roll into haze, the nearest darkening into the footer ground. The hills are brand blues (founders, 28 November 2026, instead of the component's green): white-to-Mist sky, hills from pale Mist through Oasis Blue to a Deep Navy ground, Oasis Blue headline and button (`src/lib/footer-palettes.ts`). When the footer comes into view, a horizon line draws out, the hills rise back to front while the fog lifts, the headline rises word by word, and faint wildflower drawings sketch themselves into the ground; afterwards mist drifts between the ridges, the light follows the pointer, and the hills shift in parallax. In the dark theme the range is moonlit blue under a Deep Navy sky, with stars. The hills are painted once per size and composited each frame, and the canvas sleeps when the footer is off-screen.
 6. **OASIS values (Home and About; added 28 November 2026).** When the values strip scrolls into view, the five tiles rise in one after another, each letter lifts out of a mask and a short rule draws under it, so O-A-S-I-S spells itself out. Plays once.
-7. **"How it works" (Services; added 28 November 2026).** The three AI follow-up steps (instant reply → follow-up → human handoff): a line draws across each step in turn, then its text rises in. Plays once.
+7. **"How it works" (Services; added 28 November 2026).** The three AI automation steps (instant reply → follow-up → human handoff): a line draws across each step in turn, then its text rises in. Plays once.
 8. **Client logo loop (Home under the hero, and the Work page; added 29 November 2026, founders' client pack `Blue_Oasis_Clients.md`).** "Brands we’ve worked with": an endless, slow row of client logos (about 40 px/s) in their own colours, each logo tile with a gradient bar along its bottom edge and each name tile (no logo file) filled with a gradient, in button.md’s five gradients with a deep navy name (founders, 1 December 2026: no grey, no hover needed to see colour), that pauses on hover and keyboard focus; each logo opens that client's project snapshot. A still, wrapping row for reduced motion and Pause. Every client is in it: logos, or name tiles where there is no logo file (live since 1 December 2026).
 9. **Work slider (the "Brands we’ve worked with" section of the Work page; added 29 November 2026, founders' `client component.md`, used as is).** The "Lumina interactive list". Founders, 1 December 2026: it shows **only the client logo files**, one slide per client logo (the logo on a white plate over Deep Navy, built by `scripts/make-logo-slides.mjs` into `public/clients/slides/`; name, short description, link to the client's page when it has a write-up), with a WebGL glass transition, split-letter title animations, a numbered counter and progress-line navigation that auto-advances every 5 seconds. Its own dark look and Cormorant Garamond display type, as supplied. No auto-advance and instant changes for reduced motion and Pause; auto-advance also pauses on hover and focus.
 
@@ -307,7 +277,7 @@ If the founders choose Framer instead of custom code: **Conversion** (free — h
 ```
 /                 Home
 /about            About
-/services         Services (AI follow-up + growth retainers + add-ons)
+/services         Services (the six services, how AI automation works, custom projects, getting started)
 /pricing          Pricing (US dollars)
 /work             Work ("Our work"; replaced /case-studies 29 Nov 2026) ← in the nav: "Brands we’ve worked with" (clients) and "Projects"
 /work/<id>        One page per client or project with a write-up
@@ -325,8 +295,8 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - **Client logo loop** directly under the hero, "Brands we’ve worked with" (Section 6, moment 8), once clients are shown (Section 7, Work).
 - **Ask Oasis bar** under the hero: "Ask anything about growing your business…" with 3–4 tap-to-ask chips (Section 8).
 - **Problem strip:** missed enquiries and slow replies cost customers (use a sourced stat from Section 11).
-- **"Watch it work" scroll story** (Section 6, moment 2) for the AI follow-up offer.
-- **What we offer — every service** (restructured 28 November 2026): AI follow-up ("Never lose an enquiry again") as the lead card; beside it the five growth services (Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory), noting they combine into the Foundation, Growth and Scale & Authority plans; underneath, the one-off add-ons.
+- **"Watch it work" scroll story** (Section 6, moment 2), showing AI automation at work.
+- **What we offer — every service** (since 1 December 2026): six cards, one per service, each with its outcome and "From" price (the Starter price; Custom: "Custom quote"), linking to that service on the Services page; then "Book a free strategy call" and "See every package".
 - **Why Blue Oasis:** the 5 differentiators.
 - **OASIS values** strip (animated, Section 6, moment 6).
 - **Who we help:** owner-led businesses with 2–10 people, in Nigeria and worldwide; also established companies.
@@ -339,23 +309,21 @@ Every page ends with the primary CTA: **"Book a free strategy call."**
 - No founders section (removed 28 November 2026, founders' decision). The founders' names and titles stay in the site's structured data and in Ask Oasis's facts only; no bios or photos.
 
 ### Services `/services`
-- Message: "Strategy, content, ads and systems — working as one."
-- Section 1: **AI follow-up** — how it works (instant reply → follow-up → human handoff, animated: Section 6, moment 7), channels, and the Starter/Care/Premium package switcher (as on Pricing). The "Watch it work" story and the calculator were removed from Services on 28 November 2026.
-- Section 2: **Growth retainers** — presented with the Services switcher (Section 6, moment 4), one state per area: Strategy, Content & video, Paid ads, Funnels & lead gen, Executive advisory.
-- Section 3: **Add-ons**.
-- Section 4: **Onboarding steps** (5 steps).
-- CTA on every package: **Book a call to get started**. Secondary: "Not sure which fits? Take the 60-second Growth check" (opens Ask Oasis).
+- Message: "Automation, content, video, YouTube and web — working as one." Intro from the founders' catalogue, and the industries.
+- Section 1: **Our services** — the Services switcher (Section 6, moment 4): one tab per service with its outcome, the three packages in one line each (tier, price, best for), "Book a call to get started" and "See packages and what's included" (to the same tab on Pricing).
+- Section 2: **How AI automation works** — instant reply → follow-up → human handoff (animated: Section 6, moment 7), channels.
+- Section 3: **Custom solutions and strategic projects** — example projects and the six steps.
+- Section 4: **Getting started** — six steps, then "Not sure which fits? Take the 60-second Growth check" (opens Ask Oasis).
 
 ### Pricing `/pricing`
 - Message: "Start where you are. Scale as you grow."
-- **Prices in US dollars only** for every visitor (decided 28 November 2026; replaces the NGN/USD detection and toggle), with "All prices are in US dollars" near the top.
-- Show AI follow-up packages + rate card and growth retainers.
-- **AI follow-up packages as a switcher** (decided 28 November 2026; the founders' `price component.md`, "Pricing 7", used as is): a centred badge, heading and intro, a pill toggle for Starter setup / Care plan / Premium, and one card for the chosen package (what's included, the price in dollars, "Book a call to get started"), then "Not sure which plan is right? Talk to our team". All three stay in the page's HTML for search engines. Growth retainers stay side by side, so the tiers can be compared.
-- Every package card button: **"Book a call to get started"** (opens the booking flow with that package pre-selected as the visitor's interest). No "Buy", "Subscribe" or checkout buttons anywhere.
-- Founding-client offer banner ("First 5 clients: founding price + 6-month price lock"). Optional live counter ("3 of 5 founding spots left") **only if driven by a real number** the founders update.
-- Add-ons: "Priced on request."
-- Label prices as "Prices may change" in small print.
-- **No traditional FAQ accordion.** Questions are answered by Ask Oasis (Section 8): an ask bar at the top of the pricing page with tap-to-ask chips, and small "?" prompts beside the relevant price. For SEO and no-JavaScript visitors, also render the same questions and answers as plain crawlable text (with `FAQPage` schema) lower on the page, visually quiet. Starter questions (answers only from this file): Do you work with businesses outside Nigeria? (Yes — US, UK, Canada, Australia and more.) What does the Care plan include? Who pays WhatsApp/SMS fees? (The client, at cost.) Can I add extras? (Yes, from the rate card.) Are there long contracts? (US/international: billed monthly by card, no long contracts.) [[TBD: confirm contract terms for Nigerian clients]]
+- **Prices in US dollars only**, with "All prices are in US dollars. Prices may change." near the top.
+- **Packages and prices** (since 1 December 2026): one tab per service (AI Automation, Content & Social, Video, YouTube, Web Design, Custom), each with its own address (`/pricing#automation` …). A tab shows the service's outcome and its Starter, Growth and Premium cards side by side: price ("one-time" or "/month"), the setup-fee line where it applies, "Best for", what's included, and "Not included" and "Optional add-ons" as expandable lists. Custom shows example projects, the six steps and "Custom quote". Every tab's content stays in the page's HTML for search engines. The founders' "Pricing 7" switcher (`price component.md`), built for the three AI follow-up packages, was retired with them.
+- **Every price at a glance:** a table of all six services and their three prices; each service name opens its tab.
+- **How we work:** the short policies (Section 4).
+- Every package card button: **"Book a call to get started"** (opens the booking flow with "<Service> — <Tier>" pre-selected as the visitor's interest). No "Buy", "Subscribe" or checkout buttons anywhere.
+- No founding-client offer (retired 1 December 2026).
+- **No traditional FAQ accordion.** Questions are answered by Ask Oasis (Section 8): an ask bar at the top of the pricing page with tap-to-ask chips, and small "?" prompts beside the relevant price. For SEO and no-JavaScript visitors, also render the same questions and answers as plain crawlable text (with `FAQPage` schema) lower on the page, visually quiet. Questions (answers only from the founders' catalogue and this file): outside Nigeria; who pays software, messaging, hosting and ads; the AI Automation setup fee; Content versus Video; revisions; guaranteed results (none); billing; getting started.
 
 ### Work `/work` (replaced the hidden case studies page, 29 November 2026)
 From the founders' client pack (`Blue_Oasis_Clients.md`; data in `src/content/clients.json`, case files in `docs/clients/case-files/`). Wording: **"Brands we’ve worked with"** (founders, 1 December 2026: the work shown was done as Blue Oasis; it was "Brands our team has worked with" until then). Never show Eddyliz Printz's own client list, prices or budgets from the documents, or "TBS / The Brown Sage" as a client.
@@ -406,9 +374,9 @@ The site exists to turn visitors into booked strategy calls. Four features do th
 **Core idea:** Blue Oasis sells AI that replies to enquiries instantly. The site's own assistant *is that product working live* — every visitor experiences an instant, helpful reply, a follow-up and a booked call. After a good exchange it can say: *"This is the kind of assistant we set up for businesses like yours."*
 
 It appears in three places, as one assistant with one memory per visit:
-1. **Ask bar** in the Home hero and at the top of the Pricing page: "Ask anything about growing your business…" with tap-to-ask chips, e.g. "What does the Care plan include?", "Do you work with US businesses?", "How do we get started?", "Not sure which package? Take the 60-second Growth check". Answers appear inline under the bar, without opening a chat window.
+1. **Ask bar** in the Home hero and at the top of the Pricing page: "Ask anything about growing your business…" with tap-to-ask chips, e.g. "How much is a website?", "Can you edit videos I've already filmed?", "Do you work with US businesses?", "How do we get started?", "Not sure which package? Take the 60-second Growth check". Answers appear inline under the bar, without opening a chat window.
 2. **Chat bubble** on every page for longer conversations.
-3. **Contextual "?" prompts** beside relevant content (e.g. "Who pays WhatsApp fees?" next to the Care plan price) that open the answer in Ask Oasis.
+3. **Contextual "?" prompts** beside relevant content (e.g. "Is there a setup fee for AI Automation?" beside the AI Automation packages) that open the answer in Ask Oasis.
 
 **Answers come with action buttons, not just text:**
 - Pricing question → shows the price (in US dollars) + **"Book a call to get started"**.

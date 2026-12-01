@@ -26,23 +26,36 @@ test.describe("homepage sections", () => {
     // The closing call to action now lives in the footer on every page (tests/shell.spec.ts).
   });
 
-  test("what we offer shows every service and the one-off projects", async ({ page }) => {
+  test("what we offer shows the six services with their starting prices", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("section", { has: page.getByRole("heading", { name: /Everything you need to grow/ }) });
-    await expect(section.getByRole("heading", { name: "Never lose an enquiry again." })).toBeVisible();
-    for (const area of ["Strategy", "Content & video", "Paid ads", "Funnels & lead gen", "Executive advisory"]) {
-      await expect(section.getByRole("heading", { name: area, exact: true })).toBeVisible();
+    const cards = section.locator("ul > li");
+    await expect(cards).toHaveCount(6);
+    for (const [name, from] of [
+      ["AI Automation & Business Systems", "From $997 one-time"],
+      ["Content Creation & Social Media", "From $350 one-time"],
+      ["Video Production & Editing", "From $250 one-time"],
+      ["AI YouTube Channel Creation & Management", "From $750/month"],
+      ["AI Web Design & Digital Experiences", "From $997 one-time"],
+      ["Custom Solutions & Strategic Projects", "Custom quote"],
+    ]) {
+      const card = cards.filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await expect(card, name).toContainText(from);
     }
-    for (const addOn of ["Website build", "Brand identity package"]) await expect(section.getByText(addOn)).toBeVisible();
+    await expect(section).not.toContainText(/Care plan|Paid ads|Executive advisory|Foundation/);
     await expect(page.locator("#calculator")).toHaveCount(0);
   });
 
-  test("offer buttons open booking with the offer pre-selected", async ({ page }) => {
+  test("the booking button under the services opens booking", async ({ page }) => {
     await page.goto("/");
-    const card = page.getByRole("article", { name: "Never lose an enquiry again." });
-    await card.getByRole("link", { name: "Book a call to get started" }).click();
-    const dialog = page.getByRole("dialog", { name: "Book your free strategy call" });
-    await expect(dialog).toContainText("You're interested in: AI follow-up");
+    const section = page.locator("section", { has: page.getByRole("heading", { name: /Everything you need to grow/ }) });
+    await section.getByRole("link", { name: "Book a free strategy call" }).click();
+    await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
+  });
+
+  test("who we help lists the industries", async ({ page }) => {
+    await page.goto("/");
+    for (const i of ["Healthcare", "Banking and fintech", "Professional services"]) await expect(page.getByText(i, { exact: true })).toBeVisible();
   });
 
   test("never shows testimonials or invented proof", async ({ page }) => {
