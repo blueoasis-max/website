@@ -43,8 +43,8 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] Official logo files for the others (the current ones are cut from PDFs; Astra's was re-cut from its brand page)
 - [ ] Ask the clients whether they're happy to be shown (if one says no, Claude takes them off)
 - [ ] A write-up for Eddyliz Printz Xpress (its logo shows, but there's nothing to open yet), real results, testimonials
-- [ ] Better slider pictures for the Work page: photos of the finished work (the current covers are PDF pages
-      with their own big titles, which compete with the slider's title)
+- [x] Work slider uses only the client logo files (1 Dec). Photos of finished work can replace the PDF covers on the
+      project cards later, if you have them
 - [ ] Testimonials (shown once three clients have approved their quotes)
 - [ ] First Insights article (whenever you have one)
 - [ ] Designer's original vector logo, if one exists

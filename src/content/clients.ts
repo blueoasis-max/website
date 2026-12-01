@@ -48,8 +48,15 @@ export const publicLines = (lines: readonly string[]) => lines.filter((l) => !is
 /** The client logo strip. */
 export const CLIENTS = ALL_CLIENTS.filter((c) => c.isClient);
 
-/** Projects: work with pictures (slider and project cards). */
+/** Projects: work with pictures (project cards). */
 export const PROJECTS = ALL_CLIENTS.filter((c) => c.gallery.length > 0);
+
+/**
+ * The Work slider shows only the clients' logo files (founders, 1 December 2026). Its images are built from
+ * the logos by scripts/make-logo-slides.mjs into public/clients/slides/<id>.jpg.
+ */
+export const LOGO_CLIENTS = CLIENTS.filter((c) => c.logo);
+export const logoSlide = (c: Client) => `/clients/slides/${c.id}.jpg`;
 
 /** Has a write-up to show (drawer and /work/<id> page). Eddyliz has none yet, so its logo isn't a link. */
 export const hasSnapshot = (c: Client) => publicLines(c.whatWeDid).length > 0;

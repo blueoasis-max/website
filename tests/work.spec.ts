@@ -1,10 +1,11 @@
-import { ALL_CLIENTS, CLIENTS, hasSnapshot, PROJECTS, WORK_PAGES } from "../src/content/clients";
+import fs from "node:fs";
+import { ALL_CLIENTS, CLIENTS, hasSnapshot, LOGO_CLIENTS, logoSlide, PROJECTS, WORK_PAGES } from "../src/content/clients";
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, watchErrors } from "./helpers";
 import { expect, test } from "./fixtures";
 
-// Clients and projects (src/content/clients.json). Clients: the moving logo strip on Home and the Work
-// page (logos, or name tiles when there is no logo file). Projects: work with pictures, in the Lumina
-// slider and the project cards. A brand can be both; The Blue Crimson is a project only.
+// Clients and projects (src/content/clients.json). Clients: the Lumina slider on the Work page (only the
+// clients' logo files) and the moving logo strip on Home and Work (logos, or names as the logo). Projects:
+// work with pictures, in the project cards. A brand can be both; The Blue Crimson is a project only.
 
 const isFirefox = (page: import("@playwright/test").Page) => page.context().browser()?.browserType().name() === "firefox";
 
@@ -15,6 +16,8 @@ test.describe("clients and projects", () => {
     expect(CLIENTS.map((c) => c.id)).toContain("astra-energy");
     expect(PROJECTS.map((c) => c.id)).toContain("astra-energy");
     for (const c of CLIENTS) if (c.logo) expect(c.logo).toMatch(/^\/clients\/case-files\/.+\.png$/);
+    // Every logo has its slider image (scripts/make-logo-slides.mjs).
+    for (const c of LOGO_CLIENTS) expect(fs.existsSync(`public${logoSlide(c)}`), c.id).toBe(true);
   });
 
   test("home: the client strip lists every client once; clients with a write-up open their snapshot", async ({ page }) => {
@@ -62,7 +65,7 @@ test.describe("clients and projects", () => {
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
   });
 
-  test("Work page: heading, client strip, then projects in the slider and cards", async ({ page }) => {
+  test("Work page: heading, clients (logo slider and strip), then project cards", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/work");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Our work");
@@ -76,14 +79,17 @@ test.describe("clients and projects", () => {
     expect(errors).toEqual([]);
   });
 
-  test("slider: a button per project, and choosing one shows it", async ({ page }) => {
+  test("slider: only the logo files, a button per logo, and choosing one shows it", async ({ page }) => {
     await page.goto("/work");
-    const slider = page.getByRole("region", { name: "Featured projects" });
-    await expect(slider.locator(".slide-nav-item")).toHaveCount(PROJECTS.length);
-    await slider.getByRole("button", { name: PROJECTS[2].name }).click();
+    const slider = page.getByRole("region", { name: "Client logos" });
+    await expect(slider.locator(".slide-nav-item")).toHaveCount(LOGO_CLIENTS.length);
+    await expect(slider).not.toContainText("The Blue Crimson");
+    await expect(slider).not.toContainText("Gift Card Home");
+    const third = LOGO_CLIENTS[2];
+    await slider.getByRole("button", { name: third.name }).click();
     await expect(slider.locator(".slide-nav-item").nth(2)).toHaveAttribute("aria-current", "true");
-    await expect(slider.getByText(`Slide 3 of ${PROJECTS.length}: ${PROJECTS[2].name}`)).toBeAttached();
-    await expect(slider.getByRole("link", { name: /^View the project/ })).toHaveAttribute("href", `/work/${PROJECTS[2].id}`);
+    await expect(slider.getByText(`Slide 3 of ${LOGO_CLIENTS.length}: ${third.name}`)).toBeAttached();
+    await expect(slider.getByRole("link", { name: /^View our work/ })).toHaveAttribute("href", `/work/${third.id}`);
   });
 
   test("service filters narrow the project cards", async ({ page }) => {

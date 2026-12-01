@@ -1,23 +1,22 @@
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { Component as LuminaInteractiveList, type LuminaSlide } from "@/components/ui/lumina-interactive-list";
 import { Container, Eyebrow, Lead } from "@/components/ui/layout";
-import { WORK_COPY, type Client } from "@/content/clients";
+import { hasSnapshot, LOGO_CLIENTS, logoSlide, WORK_COPY, type Client } from "@/content/clients";
 import { LogoLoop } from "./logo-loop";
 import { Testimonials } from "./testimonials";
 import { WorkGrid } from "./work-grid";
 
 /**
- * The Work page: heading, the client logo strip ("Brands we've worked with"), then Projects: the founders'
- * Lumina slider (one slide per project cover) and the filterable project cards. Testimonials last (hidden
- * until three are approved).
+ * The Work page: heading; "Brands we've worked with" (the founders' Lumina slider showing only the client
+ * logo files, then the moving strip with every client); Projects (filterable cards); testimonials last
+ * (hidden until three are approved).
  */
 export function WorkView({ clients, projects }: { clients: readonly Client[]; projects: readonly Client[] }) {
-  const slides: LuminaSlide[] = projects.map((c) => ({
+  const slides: LuminaSlide[] = LOGO_CLIENTS.map((c) => ({
     title: c.name,
     description: c.about,
-    media: c.gallery[0].src,
-    href: `/work/${c.id}`,
-    linkLabel: "View the project",
+    media: logoSlide(c),
+    ...(hasSnapshot(c) ? { href: `/work/${c.id}`, linkLabel: "View our work" } : {}),
   }));
 
   return (
@@ -38,7 +37,12 @@ export function WorkView({ clients, projects }: { clients: readonly Client[]; pr
             {WORK_COPY.clientsTitle}
           </h2>
         </Container>
-        <div className="mt-8">
+        {slides.length ? (
+          <div className="mt-8">
+            <LuminaInteractiveList slides={slides} label="Client logos" />
+          </div>
+        ) : null}
+        <div className="mt-10">
           <LogoLoop clients={clients} framed={false} />
         </div>
       </section>
@@ -48,14 +52,9 @@ export function WorkView({ clients, projects }: { clients: readonly Client[]; pr
           <h2 id="projects-title" className="font-heading text-2xl leading-tight font-semibold text-heading sm:text-3xl">
             {WORK_COPY.projectsTitle}
           </h2>
-        </Container>
-        {slides.length ? (
           <div className="mt-8">
-            <LuminaInteractiveList slides={slides} label="Featured projects" />
+            <WorkGrid projects={projects} />
           </div>
-        ) : null}
-        <Container className="mt-12">
-          <WorkGrid projects={projects} />
           <div className="mt-14">
             <BookCallButton source="work" />
           </div>
