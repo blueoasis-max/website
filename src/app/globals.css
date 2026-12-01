@@ -666,7 +666,7 @@ html[data-family="dark"] {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Client logo loop ("Brands our team has worked with"): slow, pauses on hover and focus, and
+   Client logo loop ("Brands we've worked with"): slow, pauses on hover and focus, and
    becomes a still, wrapping row for reduced motion and the Pause control.
    --------------------------------------------------------------------------------------------- */
 .bo-loop { overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }

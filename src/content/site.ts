@@ -1,13 +1,10 @@
 // Site-wide content from Blue_Oasis_Website_Build.md (sections 2, 7, 8.4 and 9).
 
-import { WORK_IN_NAV } from "./clients";
-
-/** "Work" joins the navigation once at least three clients are shown (src/content/clients.json). */
 export const NAV: readonly { href: string; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  ...(WORK_IN_NAV ? [{ href: "/work", label: "Work" }] : []),
+  { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },

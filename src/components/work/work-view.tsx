@@ -7,63 +7,62 @@ import { Testimonials } from "./testimonials";
 import { WorkGrid } from "./work-grid";
 
 /**
- * The Work page body: the founders' slider (one slide per client with a cover image), then the heading,
- * the logo loop and the filterable project grid, then testimonials (hidden until three are approved).
- * `preview` is the private /lab/clients page, which shows every client.
+ * The Work page: heading, the client logo strip ("Brands we've worked with"), then Projects: the founders'
+ * Lumina slider (one slide per project cover) and the filterable project cards. Testimonials last (hidden
+ * until three are approved).
  */
-export function WorkView({ clients, preview = false }: { clients: readonly Client[]; preview?: boolean }) {
-  const slides: LuminaSlide[] = clients
-    .filter((c) => c.gallery.length)
-    .map((c) => ({
-      title: c.name,
-      description: c.about,
-      media: c.gallery[0].src,
-      href: preview ? `/lab/clients/${c.id}` : `/work/${c.id}`,
-      linkLabel: "View the project",
-    }));
+export function WorkView({ clients, projects }: { clients: readonly Client[]; projects: readonly Client[] }) {
+  const slides: LuminaSlide[] = projects.map((c) => ({
+    title: c.name,
+    description: c.about,
+    media: c.gallery[0].src,
+    href: `/work/${c.id}`,
+    linkLabel: "View the project",
+  }));
 
   return (
     <main id="main">
-      {preview ? (
-        <p role="note" className="bg-[#fff4d6] px-4 py-3 text-center text-sm font-semibold text-[#3d2a00]">
-          {WORK_COPY.previewNote}
-        </p>
-      ) : null}
-
-      {slides.length ? <LuminaInteractiveList slides={slides} label="Featured work" /> : null}
-
-      <section aria-labelledby="work-title" className="bg-bg pt-16 pb-20 sm:pt-20 sm:pb-24">
+      <section aria-labelledby="work-title" className="bg-bg pt-16 sm:pt-20">
         <Container>
           <Eyebrow>{WORK_COPY.eyebrow}</Eyebrow>
           <h1 id="work-title" className="mt-4 font-heading text-[2rem] leading-[1.1] font-bold text-heading sm:text-5xl">
             {WORK_COPY.title}
           </h1>
-          {clients.length ? (
-            <Lead className="mt-5 max-w-2xl">{WORK_COPY.intro}</Lead>
-          ) : (
-            <div className="mt-8 max-w-2xl">
-              <Lead>{WORK_COPY.empty}</Lead>
-              <BookCallButton source="work-empty" className="mt-6" />
-            </div>
-          )}
+          <Lead className="mt-5 max-w-2xl">{WORK_COPY.intro}</Lead>
         </Container>
-
-        {clients.length ? (
-          <>
-            <div className="mt-10">
-              <LogoLoop clients={clients} preview={preview} framed={false} />
-            </div>
-            <Container className="mt-12">
-              <WorkGrid clients={clients} preview={preview} />
-              <div className="mt-14">
-                <BookCallButton source={preview ? "work-preview" : "work"} />
-              </div>
-            </Container>
-          </>
-        ) : null}
       </section>
 
-      {preview ? null : <Testimonials />}
+      <section aria-labelledby="clients-title" className="bg-bg pt-14 pb-16 sm:pt-16 sm:pb-20">
+        <Container>
+          <h2 id="clients-title" className="font-heading text-2xl leading-tight font-semibold text-heading sm:text-3xl">
+            {WORK_COPY.clientsTitle}
+          </h2>
+        </Container>
+        <div className="mt-8">
+          <LogoLoop clients={clients} framed={false} />
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-title" className="border-t border-line bg-bg pt-14 pb-20 sm:pt-16 sm:pb-24">
+        <Container>
+          <h2 id="projects-title" className="font-heading text-2xl leading-tight font-semibold text-heading sm:text-3xl">
+            {WORK_COPY.projectsTitle}
+          </h2>
+        </Container>
+        {slides.length ? (
+          <div className="mt-8">
+            <LuminaInteractiveList slides={slides} label="Featured projects" />
+          </div>
+        ) : null}
+        <Container className="mt-12">
+          <WorkGrid projects={projects} />
+          <div className="mt-14">
+            <BookCallButton source="work" />
+          </div>
+        </Container>
+      </section>
+
+      <Testimonials />
     </main>
   );
 }

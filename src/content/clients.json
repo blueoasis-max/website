@@ -4,7 +4,7 @@
     "name": "Astra Energy Nig Ltd",
     "industry": "Energy and fuel supply",
     "location": "Abuja, Nigeria",
-    "logo": "/clients/case-files/astra-energy/logo.png",
+    "logo": "/clients/case-files/astra-energy/logo-full.png",
     "logoNeedsReplacement": true,
     "services": [
       "Brand identity",
@@ -71,10 +71,8 @@
     ],
     "results": [],
     "testimonial": null,
-    "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "workDoneUnder": "Blue Oasis",
+    "isClient": true
   },
   {
     "id": "nexus-global-shelters",
@@ -123,10 +121,8 @@
     ],
     "results": [],
     "testimonial": null,
-    "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "workDoneUnder": "Blue Oasis",
+    "isClient": true
   },
   {
     "id": "prince7-ydi",
@@ -148,7 +144,7 @@
       "Designed a 19-page organisation profile presenting the mission and all nine initiatives.",
       "Wrote and structured each initiative with its approach and outcomes.",
       "Created team, core values and ambassador pages.",
-      "Supported the initiative as its Digital Strategist (Faith Osinachi Francis is listed in the profile)."
+      "Supported the initiative as its digital strategist."
     ],
     "delivered": [
       "19-page organisation profile",
@@ -169,10 +165,8 @@
     ],
     "results": [],
     "testimonial": null,
-    "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "workDoneUnder": "Blue Oasis",
+    "isClient": true
   },
   {
     "id": "thinkers-hub-africa",
@@ -215,10 +209,8 @@
     ],
     "results": [],
     "testimonial": null,
-    "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "workDoneUnder": "Blue Oasis",
+    "isClient": true
   },
   {
     "id": "doxnplay",
@@ -248,8 +240,7 @@
       "Creative direction and script",
       "Explainer video structure",
       "Motion graphics and UI animation plan",
-      "Voiceover direction and sound design",
-      "Social-media-ready edits (if produced)"
+      "Voiceover direction and sound design"
     ],
     "achieved": [
       "A clear positioning and message: \"The platform where arguments finally come with receipts.\"",
@@ -267,10 +258,8 @@
     ],
     "results": [],
     "testimonial": null,
-    "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "workDoneUnder": "Blue Oasis",
+    "isClient": true
   },
   {
     "id": "blue-crimson",
@@ -316,9 +305,7 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": false
   },
   {
     "id": "gift-card-home",
@@ -358,9 +345,7 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": true
   },
   {
     "id": "aa-wellness-spa",
@@ -398,9 +383,7 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": true
   },
   {
     "id": "aa-hotel",
@@ -438,9 +421,7 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": true
   },
   {
     "id": "aridolf",
@@ -478,9 +459,7 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": true
   },
   {
     "id": "eddyliz-printz-xpress",
@@ -509,8 +488,6 @@
     "results": [],
     "testimonial": null,
     "workDoneUnder": "TBC",
-    "delivered_confirmed": false,
-    "permission": "pending",
-    "show": false
+    "isClient": true
   }
 ]

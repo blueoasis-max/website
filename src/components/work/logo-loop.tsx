@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { Container, Eyebrow } from "@/components/ui/layout";
-import { loopClients, WORK_COPY, type Client } from "@/content/clients";
+import { hasSnapshot, WORK_COPY, type Client } from "@/content/clients";
 import { ClientLogo } from "./client-logo";
 import { ClientSnapshot } from "./client-snapshot";
 
@@ -12,23 +12,19 @@ import { ClientSnapshot } from "./client-snapshot";
 const SECONDS_PER_LOGO = 4.6;
 
 /**
- * "Brands our team has worked with": a slow, endless row of client logos. Each logo is a button that opens
- * that client's project snapshot in a drawer. Pauses on hover and keyboard focus; still and wrapping for
- * reduced motion and the Pause control (CSS in globals.css). Renders nothing until a client is shown.
- *
- * `preview` (the private /lab/clients page) shows every client, including hidden ones.
+ * "Brands we've worked with": a slow, endless row of client logos (or name tiles). A client with a
+ * write-up is a button that opens its snapshot in a drawer. Pauses on hover and keyboard focus; still and
+ * wrapping for reduced motion and the Pause control (CSS in globals.css).
  */
 export function LogoLoop({
   clients,
-  preview = false,
   framed = true,
 }: {
   clients: readonly Client[];
-  preview?: boolean;
   /** Wrap in its own titled band (Home); false when the page already has a heading (Work). */
   framed?: boolean;
 }) {
-  const shown = loopClients(clients, preview);
+  const shown = clients;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Client | null>(null);
   if (!shown.length) return null;
@@ -38,21 +34,26 @@ export function LogoLoop({
     dialogRef.current?.showModal();
   };
   const close = () => dialogRef.current?.close();
-  const pageHref = (c: Client) => (preview ? `/lab/clients/${c.id}` : `/work/${c.id}`);
 
   const set = (hidden: boolean) => (
     <ul className="bo-loop-set" aria-hidden={hidden || undefined} inert={hidden || undefined}>
       {shown.map((c) => (
         <li key={c.id}>
-          <button
-            type="button"
-            className="bo-logo-tile block rounded-brand"
-            aria-label={`View our work with ${c.name}`}
-            onClick={() => open(c)}
-            tabIndex={hidden ? -1 : undefined}
-          >
-            <ClientLogo client={c} preview={preview} />
-          </button>
+          {hasSnapshot(c) ? (
+            <button
+              type="button"
+              className="bo-logo-tile block rounded-brand"
+              aria-label={`View our work with ${c.name}`}
+              onClick={() => open(c)}
+              tabIndex={hidden ? -1 : undefined}
+            >
+              <ClientLogo client={c} />
+            </button>
+          ) : (
+            <span className="bo-logo-tile block rounded-brand" role="img" aria-label={c.name}>
+              <ClientLogo client={c} />
+            </span>
+          )}
         </li>
       ))}
     </ul>
@@ -93,7 +94,7 @@ export function LogoLoop({
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-4">
-                <ClientLogo client={active} preview={preview} className="!h-14 !w-28 max-sm:!hidden" />
+                <ClientLogo client={active} className="!h-14 !w-28 max-sm:!hidden" />
                 <div>
                   <h2 id="snapshot-title" className="font-heading text-xl leading-tight font-semibold text-heading">
                     {active.name}
@@ -114,7 +115,7 @@ export function LogoLoop({
 
             <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
               <BookCallButton source={`client-snapshot-${active.id}`} onOpen={close} />
-              <Link href={pageHref(active)} className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
+              <Link href={`/work/${active.id}`} className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
                 {WORK_COPY.snapshot.open}
               </Link>
             </div>

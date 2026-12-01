@@ -10,7 +10,7 @@ import { WhySection } from "@/components/home/why-section";
 import { OrganizationLd } from "@/components/seo/organization-ld";
 import { WatchItWork } from "@/components/watch-it-work/watch-it-work";
 import { LogoLoop } from "@/components/work/logo-loop";
-import { SHOWN_CLIENTS } from "@/content/clients";
+import { CLIENTS } from "@/content/clients";
 import { HERO_IMAGE_SETS } from "@/content/hero-images";
 
 export const metadata: Metadata = {
@@ -22,8 +22,8 @@ export default function Home() {
     <main id="main">
       <OrganizationLd />
       <HomeHero images={HERO_IMAGE_SETS} />
-      {/* "Brands our team has worked with": renders nothing until a client is shown (clients.json). */}
-      <LogoLoop clients={SHOWN_CLIENTS} />
+      {/* "Brands we've worked with": the client logo strip (src/content/clients.json). */}
+      <LogoLoop clients={CLIENTS} />
       <AskBand />
       <ProblemSection />
       <WatchItWork />

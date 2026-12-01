@@ -5,22 +5,17 @@ import { WORK_COPY, type Client } from "@/content/clients";
 import { ClientLogo } from "./client-logo";
 import { ClientSnapshot } from "./client-snapshot";
 
-/** A client's own page (/work/<id>, or /lab/clients/<id> in the private preview). */
-export function ClientPage({ client, preview = false }: { client: Client; preview?: boolean }) {
+/** A client's or project's own page (/work/<id>). */
+export function ClientPage({ client }: { client: Client }) {
   return (
     <main id="main">
-      {preview ? (
-        <p role="note" className="bg-[#fff4d6] px-4 py-3 text-center text-sm font-semibold text-[#3d2a00]">
-          {WORK_COPY.previewNote}
-        </p>
-      ) : null}
       <article aria-labelledby="client-title" className="bg-bg pt-12 pb-20 sm:pt-16 sm:pb-24">
         <Container className="max-w-3xl">
-          <Link href={preview ? "/lab/clients" : "/work"} className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
+          <Link href="/work" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
             ← {WORK_COPY.title}
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-5">
-            <ClientLogo client={client} preview={preview} />
+            <ClientLogo client={client} />
             <div>
               <Eyebrow>{client.industry}</Eyebrow>
               <h1 id="client-title" className="mt-2 font-heading text-[2rem] leading-[1.1] font-bold text-heading sm:text-4xl">

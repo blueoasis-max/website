@@ -38,11 +38,11 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [ ] LinkedIn URL, Instagram and TikTok handles
 - [ ] Contract terms for Nigerian clients
 - [ ] Number of founding-client places left (only if you want a counter shown)
-- [ ] Past clients (Work page and logo loop, all hidden for now; preview them at `/lab/clients`). For each client:
-      was the work delivered, may we show their name and logo, any real results, a testimonial, the official logo
-      file and pictures of the finished work, and was it done as Blue Oasis. Then tell Claude which to switch on
-      (the Work page joins the menu once three are on)
-- [ ] Decide whether Eddyliz Printz Xpress is a client, partner or past employer
+- [x] Clients and projects on the site (1 Dec): every client in the moving logo strip (Home and Work), projects in the
+      Work slider and cards; The Blue Crimson as a project. No hidden clients
+- [ ] Official logo files for the others (the current ones are cut from PDFs; Astra's was re-cut from its brand page)
+- [ ] Ask the clients whether they're happy to be shown (if one says no, Claude takes them off)
+- [ ] A write-up for Eddyliz Printz Xpress (its logo shows, but there's nothing to open yet), real results, testimonials
 - [ ] Better slider pictures for the Work page: photos of the finished work (the current covers are PDF pages
       with their own big titles, which compete with the slider's title)
 - [ ] Testimonials (shown once three clients have approved their quotes)

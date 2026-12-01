@@ -50,7 +50,8 @@ test("footer shows the public email only, and the Lagos time", async ({ page }) 
     "href",
     "mailto:blueoasis@blueoasis.me",
   );
-  await expect(footer).toContainText(/It's \d{2}:\d{2} in Lagos, Nigeria/);
+  // Studio hours (Mon–Fri 9:00–17:00 Lagos) show "in the studio"; otherwise the time in Lagos.
+  await expect(footer).toContainText(/It's \d{2}:\d{2} in Lagos, Nigeria|We're in the studio in Lagos right now/);
   await expect(page.locator("body")).not.toContainText("blueoasis@gmail.com");
 });
 

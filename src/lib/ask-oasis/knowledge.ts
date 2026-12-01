@@ -1,4 +1,4 @@
-import { approvedTestimonial, confirmedResults, publicLines, SHOWN_CLIENTS } from "@/content/clients";
+import { approvedTestimonial, confirmedResults, publicLines, WORK_PAGES } from "@/content/clients";
 import { AUDIENCE, COMPANY, DIFFERENTIATORS, FOUNDERS, VALUES } from "@/content/company";
 import { PRICING_FAQS } from "@/content/faqs";
 import { AI_FOLLOW_UP, GROWTH_RETAINERS, ONBOARDING_STEPS, RETAINER_AREAS } from "@/content/offers";
@@ -54,12 +54,12 @@ function retainers() {
 }
 
 /**
- * Brands the team has worked with: only clients the founders have shown (clients.json), with no results or
- * quotes unless they are confirmed there. Nothing about hidden clients.
+ * Clients and projects with a write-up (clients.json), with no results or quotes unless they are confirmed
+ * there.
  */
 function clientsKnowledge() {
-  if (!SHOWN_CLIENTS.length) return "- No client work, case studies or client testimonials are published yet.";
-  const lines = SHOWN_CLIENTS.map((c) => {
+  if (!WORK_PAGES.length) return "- No client work, case studies or client testimonials are published yet.";
+  const lines = WORK_PAGES.map((c) => {
     const results = confirmedResults(c).map((r) => `${r.metric}: ${r.before ? `${r.before} → ` : ""}${r.after}${r.period ? ` (${r.period})` : ""}, source: ${r.source}`);
     const quote = approvedTestimonial(c);
     return [
@@ -70,7 +70,7 @@ function clientsKnowledge() {
       .filter(Boolean)
       .join("\n");
   });
-  return `- Brands our team has worked with (describe them this way; some work was done before Blue Oasis was formed):\n${lines.join("\n")}\n- Mention only these clients, and only the results and quotes listed here.`;
+  return `- Brands we've worked with:\n${lines.join("\n")}\n- Mention only these clients, and only the results and quotes listed here.`;
 }
 
 export function buildKnowledge(): string {

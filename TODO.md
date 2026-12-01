@@ -92,7 +92,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | Contact page booking panel | "Online booking is coming soon" + email | `NEXT_PUBLIC_CAL_LINK` → "Show available times" loads the calendar inline |
 | Bookings in the Google Sheet | Webhook route built (`/api/cal-webhook`); answers 503 without a secret | `CAL_WEBHOOK_SECRET` + the webhook in Cal.com, on the deployed site |
 | `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
-| `/work` (was `/case-studies`, which redirects) and the home logo loop | All 11 clients from the founders' client pack hidden: `/work` empty and out of search, `/work/<client>` 404, no logo loop on Home. Private preview of every client at `/lab/clients` | Per client, in `src/content/clients.json`: `delivered_confirmed`, `permission: "confirmed"`, `show: true` (Work joins the menu and sitemap at three) |
+| `/work` (was `/case-studies`, which redirects) and the home logo strip | Live since 1 Dec 2026: every client in the logo strip (logos, or name tiles where no logo file exists); projects (entries with pictures) in the slider and cards; The Blue Crimson is a project only | Official logos for the clients with logo files, results, testimonials, a write-up for Eddyliz, better cover photos |
 | Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
 | Pricing "?" prompts and question chips | Without a key: jump to the written answers lower on the page | With `ANTHROPIC_API_KEY` they open the answer in Ask Oasis (built) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
@@ -195,8 +195,9 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 - [ ] WhatsApp, Telegram, Instagram and TikTok handles/numbers
 - [ ] Designer's original vector logo, if one exists (traced SVGs in `logo/` are in use)
-- [ ] Client confirmations for the Work page (`Blue_Oasis_Clients.md`, section 7): delivered, permission, results,
-      testimonial, official logo, images, framing. All 11 clients are hidden (`show: false`) until then.
+- [x] Clients and projects on the site (1 Dec 2026): every client in the logo strip, projects in the slider and cards
+- [ ] Official logo files for the clients with logos (`logoNeedsReplacement`); a write-up for Eddyliz Printz Xpress; results and testimonials
+- [ ] Ask the clients whether they're happy to be shown
 - [ ] Contract terms for Nigerian clients
 - [ ] Lawyer review of the privacy policy and terms (and business registration details)
 - [ ] GitHub organisation/account for the repository

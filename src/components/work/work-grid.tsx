@@ -7,11 +7,10 @@ import { matchesFilter, publicLines, WORK_FILTERS, type Client, type WorkFilterI
 import { ClientLogo } from "./client-logo";
 
 /** Project cards with service filters. Filters with no matching project are left out. */
-export function WorkGrid({ clients, preview = false }: { clients: readonly Client[]; preview?: boolean }) {
+export function WorkGrid({ projects }: { projects: readonly Client[] }) {
   const [filter, setFilter] = useState<WorkFilterId>("all");
-  const filters = WORK_FILTERS.filter((f) => f.id === "all" || clients.some((c) => matchesFilter(c, f.id)));
-  const visible = clients.filter((c) => matchesFilter(c, filter));
-  const href = (c: Client) => (preview ? `/lab/clients/${c.id}` : `/work/${c.id}`);
+  const filters = WORK_FILTERS.filter((f) => f.id === "all" || projects.some((c) => matchesFilter(c, f.id)));
+  const visible = projects.filter((c) => matchesFilter(c, filter));
 
   return (
     <div>
@@ -43,7 +42,7 @@ export function WorkGrid({ clients, preview = false }: { clients: readonly Clien
           return (
             <li key={c.id}>
               <Link
-                href={href(c)}
+                href={`/work/${c.id}`}
                 className="group flex h-full flex-col overflow-hidden rounded-brand border border-line bg-surface transition-shadow hover:shadow-lg"
               >
                 <span className="relative block aspect-[4/3] bg-alt">
@@ -51,7 +50,7 @@ export function WorkGrid({ clients, preview = false }: { clients: readonly Clien
                     <Image src={cover.src} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
                   ) : (
                     <span className="absolute inset-0 flex items-center justify-center">
-                      <ClientLogo client={c} preview={preview} />
+                      <ClientLogo client={c} />
                     </span>
                   )}
                 </span>

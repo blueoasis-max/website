@@ -1,9 +1,14 @@
-// Past clients and work, from the founders' client pack (Blue_Oasis_Clients.md; the case files are in
+// Clients and projects, from the founders' client pack (Blue_Oasis_Clients.md; the case files are in
 // docs/clients/case-files/). Edit src/content/clients.json, not this file.
 //
-// Ground rules (build document): never invent results, quotes or client names. A client appears only when
-// the founders set `show: true`; its logo only when `permission` is "confirmed". Results and testimonials
-// appear only when filled in (and, for quotes, `approved: true`).
+// One list, two views:
+// - Clients (`isClient: true`): the moving logo strip on Home and the Work page. A logo when there is one,
+//   otherwise the client's name as a text tile. Never a made-up logo.
+// - Projects (entries with at least one gallery image): the Work slider and project cards. A brand can be
+//   both (Astra Energy); The Blue Crimson is a project only.
+// Ground rules (build document): never invent results, quotes or client names. Results and testimonials
+// appear only when filled in (and, for quotes, `approved: true`). Founders' working notes ("[[TBD]]",
+// "(Confirm …)") never reach a public page.
 
 import data from "./clients.json";
 
@@ -17,6 +22,7 @@ export type Client = {
   industry: string;
   location: string;
   logo: string | null;
+  /** The logo was cut from a PDF; replace it with the client's official file when available. */
   logoNeedsReplacement?: boolean;
   services: string[];
   about: string;
@@ -29,10 +35,8 @@ export type Client = {
   testimonial: ClientTestimonial | null;
   /** Not shown publicly: "Blue Oasis", "Eddyliz Printz", "TheBrownSage", "Freelance" or "TBC". */
   workDoneUnder: string;
-  /** Set only by the founders. */
-  delivered_confirmed: boolean;
-  permission: "pending" | "confirmed" | "declined";
-  show: boolean;
+  /** In the client logo strip. False for work that is a project only (The Blue Crimson). */
+  isClient: boolean;
 };
 
 export const ALL_CLIENTS = data as Client[];
@@ -41,27 +45,23 @@ export const ALL_CLIENTS = data as Client[];
 const isNote = (line: string) => /\[\[TBD|\(Confirm\b/i.test(line);
 export const publicLines = (lines: readonly string[]) => lines.filter((l) => !isNote(l));
 
-/** Clients the founders have switched on. */
-export const SHOWN_CLIENTS = ALL_CLIENTS.filter((c) => c.show);
+/** The client logo strip. */
+export const CLIENTS = ALL_CLIENTS.filter((c) => c.isClient);
 
-/**
- * The logo loop: shown clients whose logo (or name) they agreed to show. The private preview
- * (`preview`) shows every client and logo so the founders can review them before asking.
- */
-export const loopClients = (clients: readonly Client[], preview = false) =>
-  preview ? [...clients] : clients.filter((c) => c.permission === "confirmed");
+/** Projects: work with pictures (slider and project cards). */
+export const PROJECTS = ALL_CLIENTS.filter((c) => c.gallery.length > 0);
 
-/** A real logo only with permission (or in the private preview); otherwise a text wordmark tile. */
-export const logoFor = (c: Client, preview = false) => ((preview || c.permission === "confirmed") && c.logo ? c.logo : null);
+/** Has a write-up to show (drawer and /work/<id> page). Eddyliz has none yet, so its logo isn't a link. */
+export const hasSnapshot = (c: Client) => publicLines(c.whatWeDid).length > 0;
+
+/** Everything with its own page at /work/<id>. */
+export const WORK_PAGES = ALL_CLIENTS.filter(hasSnapshot);
 
 export const confirmedResults = (c: Client) => c.results.filter((r) => r.metric && r.after && r.source);
 export const approvedTestimonial = (c: Client) => (c.testimonial?.approved && c.testimonial.quote ? c.testimonial : null);
 
-/** The Work page joins the navigation and sitemap once at least three clients are shown. */
-export const WORK_IN_NAV = SHOWN_CLIENTS.length >= 3;
-
 /** Testimonials stay hidden until at least three real, approved quotes exist. */
-export const TESTIMONIALS = SHOWN_CLIENTS.flatMap((c) => {
+export const TESTIMONIALS = ALL_CLIENTS.flatMap((c) => {
   const t = approvedTestimonial(c);
   return t ? [{ client: c, ...t }] : [];
 });
@@ -88,10 +88,11 @@ export function matchesFilter(c: Client, filter: WorkFilterId) {
 
 export const WORK_COPY = {
   eyebrow: "Work",
-  title: "Brands our team has worked with",
-  intro: "A selection of brands our team has worked with.",
-  loopLabel: "Brands our team has worked with",
-  empty: "Our work will appear here once our clients have agreed to be shown.",
+  title: "Our work",
+  intro: "The brands we've worked with, and a selection of our projects.",
+  clientsTitle: "Brands we've worked with",
+  projectsTitle: "Projects",
+  loopLabel: "Brands we've worked with",
   snapshot: {
     about: "About",
     problem: "The problem",
@@ -106,6 +107,4 @@ export const WORK_COPY = {
     cta: "Book a free strategy call",
   },
   testimonialsTitle: "What clients say",
-  previewNote:
-    "Private preview: every client is shown here, including hidden ones. Nothing on this page is public until a client is switched on in src/content/clients.json.",
 } as const;

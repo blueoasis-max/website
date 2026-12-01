@@ -43,7 +43,7 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 | Privacy policy and terms | `legal/privacy-policy.md`, `legal/terms.md` (rendered at `/privacy` and `/terms`) |
 | Page copy | `src/content/home.ts`, `pages.ts`, `about.ts`, `contact.ts`, `watch-it-work.ts` |
 | Insights articles (start empty) | `src/content/insights.ts` |
-| Clients and past work (all hidden until switched on) | `src/content/clients.json` (images in `public/clients/case-files/`; founders' case files in `docs/clients/case-files/`; rules in `Blue_Oasis_Clients.md`). To show a client: set `delivered_confirmed`, `permission: "confirmed"` and `show: true`. Preview every client at `/lab/clients` |
+| Clients and projects (Work page and the home logo strip) | `src/content/clients.json` (images in `public/clients/case-files/`; founders' case files in `docs/clients/case-files/`; rules in `Blue_Oasis_Clients.md`). `isClient: true` puts an entry in the logo strip; gallery images make it a project |
 | Hero photos | `public/hero/day/`, `public/hero/night/`, listed in `src/content/hero-images.ts` |
 
 ## How it works

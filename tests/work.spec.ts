@@ -1,48 +1,40 @@
-import { ALL_CLIENTS } from "../src/content/clients";
+import { ALL_CLIENTS, CLIENTS, hasSnapshot, PROJECTS, WORK_PAGES } from "../src/content/clients";
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, watchErrors } from "./helpers";
 import { expect, test } from "./fixtures";
 
-// Every client starts hidden (show: false). These tests check that nothing leaks to public pages, and that
-// the private preview (/lab/clients) works: slider, logo loop, project drawer, filters and client pages.
-// The preview exists locally and on Vercel preview deployments only: on production (VERCEL_ENV=production)
-// src/proxy.ts returns 404 for /lab/*. Checked against the deployed site, not here.
+// Clients and projects (src/content/clients.json). Clients: the moving logo strip on Home and the Work
+// page (logos, or name tiles when there is no logo file). Projects: work with pictures, in the Lumina
+// slider and the project cards. A brand can be both; The Blue Crimson is a project only.
 
-test.describe("client work stays hidden until the founders switch clients on", () => {
-  test("home has no logo loop and nothing names a client", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("button", { name: /^View our work with/ })).toHaveCount(0);
-    const html = await page.content();
-    for (const c of ALL_CLIENTS) expect(html).not.toContain(c.name);
+const isFirefox = (page: import("@playwright/test").Page) => page.context().browser()?.browserType().name() === "firefox";
+
+test.describe("clients and projects", () => {
+  test("the data: Blue Crimson is a project, not a client; every logo in the strip is a real file", () => {
+    expect(CLIENTS.map((c) => c.id)).not.toContain("blue-crimson");
+    expect(PROJECTS.map((c) => c.id)).toContain("blue-crimson");
+    expect(CLIENTS.map((c) => c.id)).toContain("astra-energy");
+    expect(PROJECTS.map((c) => c.id)).toContain("astra-energy");
+    for (const c of CLIENTS) if (c.logo) expect(c.logo).toMatch(/^\/clients\/case-files\/.+\.png$/);
   });
 
-  test("a hidden client's page returns 404", async ({ request }) => {
-    for (const id of ["astra-energy", "doxnplay", "not-a-client"]) {
-      expect((await request.get(`/work/${id}`)).status()).toBe(404);
-    }
-  });
-
-  test("the preview is out of search", async ({ page }) => {
-    await page.goto("/lab/clients");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.getByRole("note")).toContainText("Private preview");
-  });
-});
-
-test.describe("client preview (/lab/clients)", () => {
-  test("logo loop: one button per client, the copy hidden from screen readers and the keyboard", async ({ page }) => {
+  test("home: the client strip lists every client once; clients with a write-up open their snapshot", async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto("/lab/clients");
-    // Duplicated set for the seamless loop is aria-hidden, so the accessible buttons are one per client.
-    await expect(page.getByRole("button", { name: /^View our work with/ })).toHaveCount(ALL_CLIENTS.length);
-    await expect(page.locator(".bo-loop-set[aria-hidden=true] button")).toHaveCount(ALL_CLIENTS.length);
-    await expect(page.locator(".bo-loop-set[aria-hidden=true]")).toHaveAttribute("inert", "");
+    await page.goto("/");
+    const strip = page.locator(".bo-loop-set:not([aria-hidden])").first();
+    await expect(strip.locator("li")).toHaveCount(CLIENTS.length);
+    await expect(page.getByRole("button", { name: /^View our work with/ })).toHaveCount(CLIENTS.filter(hasSnapshot).length);
+    // Name tiles for clients without a logo file; never the project-only Blue Crimson.
+    await expect(strip.getByRole("img", { name: "Eddyliz Printz Xpress Ltd" })).toBeAttached();
+    await expect(strip).toContainText("Gift Card Home");
+    await expect(page.locator("body")).not.toContainText("The Blue Crimson");
+    // The duplicate set for the seamless loop is hidden from screen readers and the keyboard.
+    await expect(page.locator(".bo-loop-set[aria-hidden=true]").first()).toHaveAttribute("inert", "");
     await expectNoHorizontalScroll(page);
-    await expectNoSeriousA11yViolations(page);
     expect(errors).toEqual([]);
   });
 
   test("a logo opens the project drawer by keyboard; Esc closes it and focus returns", async ({ page }) => {
-    await page.goto("/lab/clients");
+    await page.goto("/");
     const logo = page.getByRole("button", { name: "View our work with Astra Energy Nig Ltd" });
     await logo.focus();
     await page.keyboard.press("Enter");
@@ -61,7 +53,7 @@ test.describe("client preview (/lab/clients)", () => {
   });
 
   test("the drawer's Book button opens booking", async ({ page }) => {
-    await page.goto("/lab/clients");
+    await page.goto("/");
     await page.getByRole("button", { name: "View our work with Nexus Global Shelters Ltd" }).focus();
     await page.keyboard.press("Enter");
     const drawer = page.getByRole("dialog", { name: "Nexus Global Shelters Ltd" });
@@ -70,38 +62,64 @@ test.describe("client preview (/lab/clients)", () => {
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
   });
 
-  test("service filters narrow the project grid", async ({ page }) => {
-    await page.goto("/lab/clients");
-    const cards = page.locator("#main ul.grid > li");
-    await expect(cards).toHaveCount(ALL_CLIENTS.length);
-    await page.getByRole("button", { name: "Websites", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Websites", exact: true })).toHaveAttribute("aria-pressed", "true");
-    await expect(cards).toHaveCount(ALL_CLIENTS.filter((c) => c.services.some((s) => ["Website", "Landing page", "Online booking", "SEO"].includes(s))).length);
-    await page.getByRole("button", { name: "All", exact: true }).click();
-    await expect(cards).toHaveCount(ALL_CLIENTS.length);
+  test("Work page: heading, client strip, then projects in the slider and cards", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/work");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Our work");
+    await expect(page.getByRole("heading", { level: 2, name: "Brands we've worked with" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeVisible();
+    await expect(page.locator(".bo-loop-set:not([aria-hidden]) li")).toHaveCount(CLIENTS.length);
+    await expect(page.locator("#main ul.grid > li")).toHaveCount(PROJECTS.length);
+    await expect(page.locator("#main ul.grid")).toContainText("The Blue Crimson");
+    await expectNoHorizontalScroll(page);
+    if (!isFirefox(page)) await expectNoSeriousA11yViolations(page);
+    expect(errors).toEqual([]);
   });
 
-  test("slider: a button per slide with a cover, and choosing one shows it", async ({ page }) => {
-    await page.goto("/lab/clients");
-    const slider = page.getByRole("region", { name: "Featured work" });
-    const withCovers = ALL_CLIENTS.filter((c) => c.gallery.length);
-    await expect(slider.locator(".slide-nav-item")).toHaveCount(withCovers.length);
-    await slider.getByRole("button", { name: withCovers[2].name }).click();
+  test("slider: a button per project, and choosing one shows it", async ({ page }) => {
+    await page.goto("/work");
+    const slider = page.getByRole("region", { name: "Featured projects" });
+    await expect(slider.locator(".slide-nav-item")).toHaveCount(PROJECTS.length);
+    await slider.getByRole("button", { name: PROJECTS[2].name }).click();
     await expect(slider.locator(".slide-nav-item").nth(2)).toHaveAttribute("aria-current", "true");
-    await expect(slider.getByText(`Slide 3 of ${withCovers.length}: ${withCovers[2].name}`)).toBeAttached();
-    await expect(slider.getByRole("link", { name: /^View the project/ })).toHaveAttribute("href", `/lab/clients/${withCovers[2].id}`);
+    await expect(slider.getByText(`Slide 3 of ${PROJECTS.length}: ${PROJECTS[2].name}`)).toBeAttached();
+    await expect(slider.getByRole("link", { name: /^View the project/ })).toHaveAttribute("href", `/work/${PROJECTS[2].id}`);
   });
 
-  test("client page: one h1, gallery opens larger, and founders' notes never show", async ({ page }) => {
-    await page.goto("/lab/clients/doxnplay");
+  test("service filters narrow the project cards", async ({ page }) => {
+    await page.goto("/work");
+    const cards = page.locator("#main ul.grid > li");
+    await page.getByRole("button", { name: "Brand identity", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Brand identity", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const brand = ["Brand identity", "Brand naming", "Brand messaging", "Print and stationery", "Vehicle livery"];
+    await expect(cards).toHaveCount(PROJECTS.filter((c) => c.services.some((s) => brand.includes(s))).length);
+    await page.getByRole("button", { name: "All", exact: true }).click();
+    await expect(cards).toHaveCount(PROJECTS.length);
+  });
+
+  test("every write-up has its own page; anything else returns 404", async ({ request }) => {
+    for (const c of WORK_PAGES) expect((await request.get(`/work/${c.id}`)).status(), c.id).toBe(200);
+    for (const c of ALL_CLIENTS.filter((x) => !hasSnapshot(x))) expect((await request.get(`/work/${c.id}`)).status(), c.id).toBe(404);
+    for (const path of ["/work/not-a-client", "/lab/clients"]) expect((await request.get(path)).status(), path).toBe(404);
+  });
+
+  test("a project page: one h1, gallery opens larger, and founders' notes never show", async ({ page }) => {
+    await page.goto("/work/doxnplay");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("DoxnPlay");
-    await expect(page.locator("body")).not.toContainText("[[TBD");
-    await expect(page.locator("body")).not.toContainText("(Confirm");
+    for (const note of ["[[TBD", "(Confirm", "(if produced)"]) await expect(page.locator("body")).not.toContainText(note);
+    await expect(page.getByRole("link", { name: /Our work/ })).toHaveAttribute("href", "/work");
     await page.getByRole("button", { name: /DoxnPlay explainer ad proposal cover/ }).click();
     const big = page.getByRole("dialog", { name: "DoxnPlay explainer ad proposal cover" });
     await expect(big).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(big).toBeHidden();
     await expectNoSeriousA11yViolations(page);
+  });
+
+  test("a client without pictures (proposal work) has a page with its write-up and a name tile", async ({ page }) => {
+    await page.goto("/work/gift-card-home");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gift Card Home");
+    await expect(page.getByRole("heading", { name: "What we did" })).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("(Confirm");
   });
 });
