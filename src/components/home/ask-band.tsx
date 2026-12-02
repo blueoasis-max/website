@@ -12,19 +12,22 @@ import { HOME_HERO } from "@/content/home";
 export function AskBand() {
   const copy = HOME_HERO.askOasis;
   return (
-    <section aria-label={copy.label} className="border-b border-line bg-bg py-10 sm:py-14">
-      <Container className="max-w-3xl">
+    <section aria-label={copy.label} className="bo-ask-band border-b border-line py-12 sm:py-16">
+      <Container>
         <AskBar
+          className="mx-auto max-w-2xl"
           source="hero"
           chips={HERO_CHIPS}
           fallback={
-            <ChatComingSoon
+            <div className="mx-auto max-w-2xl">
+              <ChatComingSoon
               inputId="ask-oasis-hero"
               label={copy.label}
               placeholder={copy.placeholder}
               status={copy.status}
               message={copy.comingSoon}
-            />
+              />
+            </div>
           }
         />
       </Container>

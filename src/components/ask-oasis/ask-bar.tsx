@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ASK_OASIS, type AskChip } from "@/content/ask-oasis";
 import { useAskOasis } from "./ask-oasis-provider";
-import { ChatHeader, ChatThread, Composer } from "./chat-ui";
+import { CHAT_FOOTER, CHAT_THREAD, CHAT_WINDOW, ChatHeader, ChatThread, Composer } from "./chat-ui";
 
 type Props = {
   /** Analytics source for questions asked here. */
@@ -48,14 +48,14 @@ export function AskBar({ source, chips, fallback, className = "" }: Props) {
 
   return (
     <div className={className}>
-      <div className="overflow-hidden rounded-[20px] border border-line bg-surface text-left shadow-[0_10px_40px_rgb(11_31_63/0.08)]">
+      <div className={CHAT_WINDOW}>
         <ChatHeader
           action={
             canContinue ? (
               <button
                 type="button"
                 onClick={() => openPanel(source)}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-link hover:bg-alt"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/15 px-3.5 text-sm font-semibold text-white ring-1 ring-white/35 hover:bg-white/25"
               >
                 <Maximize2 aria-hidden="true" className="size-4" />
                 {ASK_OASIS.continueInChat}
@@ -63,10 +63,10 @@ export function AskBar({ source, chips, fallback, className = "" }: Props) {
             ) : null
           }
         />
-        <div ref={threadRef} className="max-h-[26rem] overflow-y-auto px-4 py-5">
+        <div ref={threadRef} className={`max-h-[26rem] overflow-y-auto ${CHAT_THREAD}`}>
           <ChatThread messages={messages} chips={chips} busy={busy} onChip={submit} inPanel={false} />
         </div>
-        <div className="border-t border-line p-3">
+        <div className={CHAT_FOOTER}>
           <Composer
             id={inputId}
             label={`${ASK_OASIS.name} (${ASK_OASIS.aiLabel})`}

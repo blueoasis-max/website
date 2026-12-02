@@ -11,32 +11,63 @@ import type { ChatMessage } from "./ask-oasis-provider";
 
 /**
  * The chat building blocks shared by the inline Ask Oasis window (Home, Pricing)
- * and the chat panel: the assistant's avatar, message bubbles and the composer.
- * Brand colours (build document, section 5): a white panel (deep blue at
- * night), the visitor's bubbles in Mist Blue on the right, the assistant's on
- * the panel colour with a navy border on the left.
+ * and the chat panel: the title bar, message bubbles and the composer.
+ * A friendly messenger look (founders, 2 December 2026): an Oasis Blue title bar,
+ * a soft blue conversation area, the assistant's white bubbles on the left and
+ * the visitor's Oasis Blue bubbles on the right. Colours: .bo-chat in globals.css.
  */
+
+/** The window round the chat (Home, Pricing): rounded and lifted, with the .bo-chat colours. */
+export const CHAT_WINDOW =
+  "bo-chat overflow-hidden rounded-[28px] bg-[var(--chat-window)] text-left shadow-[0_28px_60px_-24px_rgb(11_31_63/0.4),0_2px_8px_rgb(11_31_63/0.06)] ring-1 ring-[var(--chat-ring)]";
+
+/** The conversation area: the soft blue background. */
+export const CHAT_THREAD = "bg-[var(--chat-thread)] px-4 py-5 sm:px-5";
+
+/** The message box area. */
+export const CHAT_FOOTER = "bg-[var(--chat-window)] p-3 sm:px-4";
 
 export function AssistantAvatar({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full bg-alt text-heading ${className}`}>
+    <span aria-hidden="true" className={`bo-chat-avatar grid size-8 shrink-0 place-items-center rounded-full text-white ${className}`}>
       <RingIcon title={null} className="size-4" />
     </span>
   );
 }
 
-/** The window's title row: avatar, name, "AI assistant", and an optional action. */
+/** Soft ripple rings in the title bar (the brand idea; decoration only, never moves). */
+function HeaderRipple() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 200 200"
+      className="pointer-events-none absolute -top-24 -left-24 size-64 text-white opacity-[0.12]"
+    >
+      {[28, 50, 72, 94].map((r) => (
+        <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="currentColor" strokeWidth="1.5" />
+      ))}
+    </svg>
+  );
+}
+
+/** The title bar: avatar, name, "AI assistant", and optional actions (white on Oasis Blue). */
 export function ChatHeader({ titleId, action, as: Title = "p" }: { titleId?: string; action?: ReactNode; as?: "p" | "h2" }) {
   return (
-    <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-      <AssistantAvatar className="size-9" />
-      <div className="min-w-0 flex-1">
-        <Title id={titleId} className="font-heading text-base leading-tight font-semibold text-heading">
+    <div className="bo-chat-head relative flex items-center gap-3 overflow-hidden px-4 py-3.5 sm:px-5">
+      <HeaderRipple />
+      <span
+        aria-hidden="true"
+        className="relative grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#004aad] shadow-[0_2px_10px_rgb(0_0_0/0.2)]"
+      >
+        <RingIcon title={null} className="size-5" />
+      </span>
+      <div className="relative min-w-0 flex-1">
+        <Title id={titleId} className="font-heading text-base leading-tight font-semibold text-white">
           {ASK_OASIS.name}
         </Title>
-        <p className="text-xs text-muted">{ASK_OASIS.aiLabel}</p>
+        <p className="text-xs text-white/85">{ASK_OASIS.aiLabel}</p>
       </div>
-      {action}
+      {action ? <div className="relative flex shrink-0 items-center gap-1">{action}</div> : null}
     </div>
   );
 }
@@ -46,7 +77,7 @@ export function AssistantBubble({ children, className = "" }: { children: ReactN
   return (
     <div className={`flex items-end gap-2 ${className}`}>
       <AssistantAvatar />
-      <div className="min-w-0 max-w-[85%] rounded-2xl rounded-bl-md border border-ink/25 bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink">
+      <div className="min-w-0 max-w-[85%] rounded-[20px] rounded-bl-md bg-[var(--chat-bubble)] px-4 py-2.5 text-sm leading-relaxed text-[var(--chat-ink)] shadow-[var(--chat-bubble-shadow)] ring-1 ring-[var(--chat-bubble-ring)]">
         {children}
       </div>
     </div>
@@ -57,7 +88,7 @@ export function AssistantBubble({ children, className = "" }: { children: ReactN
 export function VisitorBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-end">
-      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-alt px-3.5 py-2.5 text-sm leading-relaxed text-ink">
+      <div className="max-w-[85%] rounded-[20px] rounded-br-md bg-[var(--chat-me)] px-4 py-2.5 text-sm leading-relaxed text-white shadow-[0_4px_12px_-4px_rgb(0_74_173/0.45)]">
         {children}
       </div>
     </div>
@@ -91,7 +122,7 @@ export function ChatThread({
                 type="button"
                 disabled={busy}
                 onClick={() => onChip(c.question)}
-                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-left text-sm font-semibold text-heading hover:bg-alt disabled:cursor-not-allowed disabled:opacity-60"
+                className="bo-chat-chip inline-flex min-h-10 items-center rounded-full px-4 py-2 text-left text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {c.label}
               </button>
@@ -132,7 +163,6 @@ export function Composer({
   describedBy,
   inputRef,
   disabled = false,
-  status,
 }: {
   id: string;
   label: string;
@@ -143,14 +173,12 @@ export function Composer({
   placeholder: string;
   describedBy?: string;
   inputRef?: RefObject<HTMLTextAreaElement | null>;
-  /** Ask Oasis not configured: the box shows but can't be used. */
+  /** Ask Oasis not configured: the box shows but can't be used, with a greyed-out send arrow. */
   disabled?: boolean;
-  /** Shown in place of the send button when disabled. */
-  status?: ReactNode;
 }) {
   return (
     <form
-      className="bo-composer flex items-end gap-2 rounded-[22px] border border-line bg-bg p-1.5 pl-4"
+      className="bo-composer flex items-end gap-2 rounded-[24px] bg-[var(--chat-field)] p-1.5 pl-4 ring-1 ring-[var(--chat-field-ring)]"
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(value);
@@ -177,10 +205,15 @@ export function Composer({
         aria-describedby={describedBy}
         autoComplete="off"
         enterKeyHint="send"
-        className="max-h-32 min-h-10 flex-1 resize-none bg-transparent py-2 text-base text-ink outline-none placeholder:text-muted disabled:cursor-not-allowed"
+        className="max-h-32 min-h-10 min-w-0 flex-1 resize-none bg-transparent py-2 text-base text-[var(--chat-ink)] outline-none placeholder:text-[var(--chat-placeholder)] disabled:cursor-not-allowed"
       />
       {disabled ? (
-        status
+        <span
+          aria-hidden="true"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--chat-field-ring)] text-[var(--chat-placeholder)]"
+        >
+          <ArrowUp className="size-5" strokeWidth={2.25} />
+        </span>
       ) : (
         <button
           type="submit"
@@ -195,7 +228,7 @@ export function Composer({
   );
 }
 
-/** The chat window before Ask Oasis is configured: visibly not live yet. */
+/** The chat window before Ask Oasis is configured: visibly not live yet ("Coming soon" in the title bar). */
 export function ChatComingSoon({
   inputId,
   label,
@@ -210,14 +243,21 @@ export function ChatComingSoon({
   message: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_10px_40px_rgb(11_31_63/0.08)]">
-      <ChatHeader />
-      <div className="px-4 py-5">
+    <div className={CHAT_WINDOW}>
+      <ChatHeader
+        action={
+          <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white ring-1 ring-white/35">
+            <span className="sr-only">{label}: </span>
+            {status}
+          </span>
+        }
+      />
+      <div className={CHAT_THREAD}>
         <AssistantBubble>
           <p>{message}</p>
         </AssistantBubble>
       </div>
-      <div className="border-t border-line p-3">
+      <div className={CHAT_FOOTER}>
         <Composer
           id={inputId}
           label={label}
@@ -227,12 +267,6 @@ export function ChatComingSoon({
           busy={false}
           disabled
           placeholder={placeholder}
-          status={
-            <span className="shrink-0 self-center rounded-full bg-alt px-3 py-2 text-sm font-semibold text-heading">
-              <span className="sr-only">{label}: </span>
-              {status}
-            </span>
-          }
         />
       </div>
     </div>

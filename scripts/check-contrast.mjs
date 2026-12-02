@@ -167,6 +167,38 @@ for (const [family, p] of Object.entries(P7)) {
   }
 }
 
+// Ask Oasis chat (globals.css, .bo-chat): fixed day colours; the theme roles at night.
+console.log("\nAsk Oasis chat (messenger look)");
+const W = C.white;
+const CHAT_HEAD = ["#003a8c", "#004aad", "#0a5bc4"];
+for (const stop of CHAT_HEAD) {
+  row(`title bar: white name on ${stop}`, ratio(W, hex(stop)), 4.5);
+  row(`title bar: "AI assistant" (white 85%) on ${stop}`, ratio(over("#ffffff", 0.85, hex(stop)), hex(stop)), 4.5);
+  row(`title bar: white pill label on white 15% over ${stop}`, ratio(W, over("#ffffff", 0.15, hex(stop))), 4.5);
+  row(`title bar: white focus ring on ${stop}`, ratio(W, hex(stop)), 3);
+}
+const chatDay = { thread: hex("#f2f6fc"), bubble: W, ink: hex("#0b1f3f"), muted: hex("#3d4f6b"), me: hex("#004aad"), field: hex("#f2f6fc"), ph: hex("#4f5f7a"), chipInk: hex("#004aad") };
+row("day: message text on the assistant bubble", ratio(chatDay.ink, chatDay.bubble), 4.5);
+row("day: white text on the visitor bubble", ratio(W, chatDay.me), 4.5);
+row("day: question chip label on its white pill", ratio(chatDay.chipInk, W), 4.5);
+row("day: question chip label (white) on hover", ratio(W, chatDay.me), 4.5);
+row("day: typed text in the message box", ratio(chatDay.ink, chatDay.field), 4.5);
+row("day: placeholder in the message box", ratio(chatDay.ph, chatDay.field), 4.5);
+row("day: muted text on the window", ratio(chatDay.muted, W), 4.5);
+let worstChat = { r: Infinity, label: "" };
+const note = (r, label) => { if (r < worstChat.r) worstChat = { r, label }; };
+for (const { label, t } of themes.filter(({ t }) => t.family === "dark")) {
+  const s = t.site;
+  const field = over("#ffffff", 0.07, s.surface);
+  note(ratio(s.ink, s.surface), `message text on the bubble (${label})`);
+  note(ratio(W, hex("#1c5fc5")), `white on the visitor bubble (${label})`);
+  note(ratio(W, s.surface), `chip label on its pill (${label})`);
+  note(ratio(s.ink, field), `typed text in the message box (${label})`);
+  note(ratio(s.muted, field), `placeholder in the message box (${label})`);
+  note(ratio(s.muted, s.surface), `muted text on the window (${label})`);
+}
+row(`night: worst text pair — ${worstChat.label}`, worstChat.r, 4.5);
+
 const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
 console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
 for (const [name, p] of Object.entries(MEADOW)) {
