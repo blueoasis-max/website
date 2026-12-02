@@ -32,8 +32,11 @@ export const PRICING_PAGE = {
   intro:
     "Every package starts with a free strategy call — there's no online checkout. We'll learn about your business, recommend what fits, and confirm the scope before any work begins.",
   questionChips: ["setup-fee", "third-party-costs", "content-vs-video", "get-started"],
+  packagesBadge: "Pricing",
   packagesHeading: "Packages and prices",
-  packagesIntro: "Choose a service to see its Starter, Growth and Premium packages: what each one includes, what it doesn't, and the add-ons.",
+  packagesIntro: "Choose a service, then a package: Starter, Growth or Premium. See what each one includes, what it doesn't, and the add-ons.",
+  packagesHelp: "Not sure which package is right? We're happy to help.",
+  packagesHelpLink: "Talk to our team",
   summaryHeading: "Every price at a glance",
   howWeWorkHeading: "How we work",
   howWeWorkIntro: "The basics that apply to every package. Your proposal or service agreement sets out the details.",

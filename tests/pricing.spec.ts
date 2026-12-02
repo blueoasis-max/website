@@ -6,7 +6,12 @@ import { expect, test } from "./fixtures";
 type Page = import("@playwright/test").Page;
 const tabs = (page: Page) => page.getByRole("tablist", { name: "Services" });
 const panel = (page: Page, id: string) => page.locator(`#panel-${id}`);
-const card = (page: Page, id: string, tier: string) => panel(page, id).getByRole("article", { name: tier, exact: true });
+const tierTabs = (page: Page, id: string) => panel(page, id).getByRole("tablist", { name: / packages$/ });
+/** Chooses a tier in a service's Pricing 7 switcher, then returns its (now visible) card. */
+const card = async (page: Page, id: string, tier: string) => {
+  await tierTabs(page, id).getByRole("tab", { name: tier, exact: true }).click();
+  return panel(page, id).getByRole("article", { name: `${tier} plan`, exact: true });
+};
 
 test.describe("prices in US dollars only", () => {
   for (const visitor of [
@@ -18,7 +23,7 @@ test.describe("prices in US dollars only", () => {
       test("sees dollar prices, with no currency switch", async ({ page }) => {
         await page.goto("/pricing");
         await expect(page.getByText("All prices are in US dollars.").first()).toBeVisible();
-        await expect(card(page, "automation", "Starter").locator("[data-price]")).toHaveText("$997one-time");
+        await expect((await card(page, "automation", "Starter")).locator("[data-price]")).toHaveText("$997one-time");
         await expect(page.locator("html")).not.toHaveAttribute("data-currency", /.*/);
         await expect(page.locator("main")).not.toContainText(/₦|naira/i);
       });
@@ -31,8 +36,12 @@ test.describe("service tabs", () => {
     await page.goto("/pricing");
     await expect(tabs(page).getByRole("tab")).toHaveText(["AI Automation", "Content & Social", "Video", "YouTube", "Web Design", "Custom"]);
     await expect(tabs(page).getByRole("tab", { name: "AI Automation" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toHaveCount(1);
-    await expect(panel(page, "automation").getByRole("article")).toHaveCount(3);
+    // The service panel and, inside it, the chosen package (Growth first, as in the founders' component).
+    await expect(page.getByRole("tabpanel")).toHaveCount(2);
+    await expect(tierTabs(page, "automation").getByRole("tab")).toHaveText(["Starter", "Growth", "Premium"]);
+    await expect(tierTabs(page, "automation").getByRole("tab", { name: "Growth" })).toHaveAttribute("aria-selected", "true");
+    await expect(panel(page, "automation").getByRole("article")).toHaveCount(1);
+    await expect(panel(page, "automation").getByRole("article")).toHaveAccessibleName("Growth plan");
 
     await tabs(page).getByRole("tab", { name: "AI Automation" }).focus();
     await page.keyboard.press("ArrowRight");
@@ -49,16 +58,41 @@ test.describe("service tabs", () => {
     for (const price of ["$250", "$350", "$750", "$997", "$1,500", "$2,500", "$5,000"]) expect(html).toContain(price);
   });
 
+  test("the package toggle switches by click and keys, one card at a time, every tier in the HTML", async ({ page }) => {
+    await page.goto("/pricing#youtube");
+    const toggle = tierTabs(page, "youtube");
+    await expect(toggle.getByRole("tab", { name: "Growth" })).toHaveAttribute("aria-selected", "true");
+    await expect(panel(page, "youtube").getByRole("article")).toContainText("$1,500/month");
+    await toggle.getByRole("tab", { name: "Growth" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(toggle.getByRole("tab", { name: "Premium" })).toBeFocused();
+    await expect(panel(page, "youtube").getByRole("article")).toHaveAccessibleName("Premium plan");
+    await expect(panel(page, "youtube").locator("[data-price]:visible")).toHaveText("$2,500/month");
+    await page.keyboard.press("Home");
+    await expect(toggle.getByRole("tab", { name: "Starter" })).toHaveAttribute("aria-selected", "true");
+    await expect(panel(page, "youtube").locator("[data-price]:visible")).toHaveText("$750/month");
+    await page.keyboard.press("ArrowLeft");
+    await expect(toggle.getByRole("tab", { name: "Premium" })).toHaveAttribute("aria-selected", "true");
+    // Hidden tiers stay in the page: three prices per service, plus "Custom quote".
+    await expect(page.locator("#packages [data-price]")).toHaveCount(SERVICES.length * 3 + 1);
+  });
+
+  test("'Talk to our team' under the packages goes to the contact page", async ({ page }) => {
+    await page.goto("/pricing");
+    await page.locator("#packages").getByRole("link", { name: "Talk to our team" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+  });
+
   test("a link with a service's hash opens its tab", async ({ page }) => {
     await page.goto("/pricing#video");
     await expect(tabs(page).getByRole("tab", { name: "Video" })).toHaveAttribute("aria-selected", "true");
-    await expect(card(page, "video", "Starter").locator("[data-price]")).toHaveText("$250one-time");
-    await expect(card(page, "video", "Premium").locator("[data-price]")).toHaveText("$1,500/month");
+    await expect((await card(page, "video", "Starter")).locator("[data-price]")).toHaveText("$250one-time");
+    await expect((await card(page, "video", "Premium")).locator("[data-price]")).toHaveText("$1,500/month");
   });
 
   test("each card shows its price, what's included, and what isn't (in a disclosure)", async ({ page }) => {
     await page.goto("/pricing#web");
-    const growth = card(page, "web", "Growth");
+    const growth = await card(page, "web", "Growth");
     await expect(growth.locator("[data-price]")).toHaveText("$2,500one-time");
     await expect(growth).toContainText("Up to 5 website pages");
     const notIncluded = growth.locator("details").filter({ hasText: "Not included" });
@@ -72,9 +106,9 @@ test.describe("service tabs", () => {
   test("AI Automation Growth and Premium mention a setup fee without an amount", async ({ page }) => {
     await page.goto("/pricing#automation");
     for (const tier of ["Growth", "Premium"]) {
-      await expect(card(page, "automation", tier)).toContainText("Plus a one-time setup fee, confirmed on your strategy call");
+      await expect(await card(page, "automation", tier)).toContainText("Plus a one-time setup fee, confirmed on your strategy call");
     }
-    await expect(card(page, "automation", "Starter")).not.toContainText("setup fee");
+    await expect(await card(page, "automation", "Starter")).not.toContainText("setup fee");
     await expect(page.locator("main")).not.toContainText(/\$500|\$1,000/);
   });
 });
@@ -82,7 +116,7 @@ test.describe("service tabs", () => {
 test.describe("pricing page rules", () => {
   test("package buttons say 'Book a call to get started' and open booking with the service and package", async ({ page }) => {
     await page.goto("/pricing#content");
-    await card(page, "content", "Growth").getByRole("link", { name: "Book a call to get started" }).click();
+    await (await card(page, "content", "Growth")).getByRole("link", { name: "Book a call to get started" }).click();
     await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toContainText(
       "You're interested in: Content Creation & Social Media — Growth",
     );

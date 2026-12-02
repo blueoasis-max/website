@@ -152,6 +152,21 @@ for (const [family, g] of Object.entries(TEXT_GRADIENTS)) {
   row(`${family}: ${worst.label}`, worst.r, 3);
 }
 
+// Pricing 7 switcher (globals.css, .bo-p7): text on its card and on the grey toggle track, light and dark.
+// The spotlight adds at most 10% of a gradient colour to the card, so the card is also checked with that wash.
+const P7 = {
+  light: { card: "#ffffff", muted: "#f3f4f6", fg: "#0a0a0a", mfg: "#5c5c5c", spot: "#2f80ed" },
+  dark: { card: "#171717", muted: "#262626", fg: "#fafafa", mfg: "#b0b0b0", spot: "#f434e2" },
+};
+console.log("\nPricing switcher (Pricing 7, on its own card)");
+for (const [family, p] of Object.entries(P7)) {
+  const washed = over(p.spot, 0.1, hex(p.card));
+  for (const [bg, what] of [[hex(p.card), "card"], [washed, "card under the spotlight"], [hex(p.muted), "toggle track"]]) {
+    row(`${family}: text on the ${what}`, ratio(hex(p.fg), bg), 4.5);
+    row(`${family}: muted text on the ${what}`, ratio(hex(p.mfg), bg), 4.5);
+  }
+}
+
 const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
 console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
 for (const [name, p] of Object.entries(MEADOW)) {

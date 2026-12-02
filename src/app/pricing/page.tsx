@@ -1,5 +1,8 @@
+import { ArrowUpRightIcon } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AskBar } from "@/components/ask-oasis/ask-bar";
+import { p7Font } from "@/components/pricing/p7-font";
 import { FaqList } from "@/components/pricing/faq-list";
 import { HowWeWork, PriceSummary } from "@/components/pricing/price-summary";
 import { QuestionChips } from "@/components/pricing/question-link";
@@ -51,11 +54,31 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <Section tone="alt" labelledBy="packages-title" id="packages" className="scroll-mt-20">
-        <Heading id="packages-title">{copy.packagesHeading}</Heading>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{copy.packagesIntro}</p>
+      {/* The founders' "price component.md" (Pricing 7): a centred badge, heading and intro, the switcher,
+          then "Not sure which plan is right?" underneath. */}
+      <Section tone="alt" labelledBy="packages-title" id="packages" className={`scroll-mt-20 ${p7Font.variable}`}>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <span className="inline-flex w-fit items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold tracking-wide text-heading">
+            {copy.packagesBadge}
+          </span>
+          <h2 id="packages-title" className="bo-p7-display text-4xl font-bold tracking-tight text-balance text-heading sm:text-5xl">
+            {copy.packagesHeading}
+          </h2>
+          <p className="max-w-2xl text-lg leading-relaxed">{copy.packagesIntro}</p>
+        </div>
         <div className="mt-10">
           <ServicePackages />
+        </div>
+        <div className="mt-12 flex flex-col items-center gap-2 text-center">
+          <p>{copy.packagesHelp}</p>
+          <Link
+            href="/contact"
+            data-cta="pricing-talk-to-team"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-link underline-offset-4 hover:underline"
+          >
+            {copy.packagesHelpLink}
+            <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          </Link>
         </div>
       </Section>
 

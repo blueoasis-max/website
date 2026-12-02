@@ -122,6 +122,31 @@ test("Getting started rises in once, with flowing gradient numbers and titles", 
   await expect(title).toHaveCSS("animation-name", "bo-grad-flow");
 });
 
+test("Pricing: switching packages counts the price to its new amount and slides the pill", async ({ page }) => {
+  await page.goto("/pricing#web");
+  const panel = page.locator("#panel-web");
+  const toggle = panel.getByRole("tablist", { name: "Web Design packages" });
+  await expect(toggle.getByRole("tab", { name: "Growth" })).toHaveAttribute("aria-selected", "true");
+  // Record the price on every frame for a moment after choosing Premium ($2,500 to $5,000).
+  const seen = await page.evaluate(async () => {
+    const tab = document.querySelector<HTMLButtonElement>("#tier-web-premium")!;
+    tab.click();
+    const values = new Set<string>();
+    const until = performance.now() + 900;
+    while (performance.now() < until) {
+      await new Promise(requestAnimationFrame);
+      const el = document.querySelector("#tierpanel-web-premium [data-price] .bo-grad-text");
+      if (el?.textContent) values.add(el.textContent);
+    }
+    return [...values];
+  });
+  expect(seen.at(-1)).toBe("$5,000");
+  expect(seen.some((v) => v !== "$5,000" && v !== "$2,500")).toBe(true);
+  // The white pill now sits in the Premium tab.
+  await expect(toggle.getByRole("tab", { name: "Premium" }).locator("span[aria-hidden]")).toHaveCount(1);
+  await expect(toggle.getByRole("tab", { name: "Growth" }).locator("span[aria-hidden]")).toHaveCount(0);
+});
+
 test("the footer hills and headline rise in when the footer comes into view", async ({ page }) => {
   await page.goto("/about");
   const footer = page.getByRole("contentinfo");
@@ -165,6 +190,12 @@ test.describe("reduced motion", () => {
     await expect(section.getByText("New enquiry · WhatsApp")).toBeVisible();
     await expect(section.getByText("Lead re-engaged · handed to your team")).toBeVisible();
     await expect(section.getByRole("button", { name: "Play again" })).toHaveCount(0);
+  });
+
+  test("Pricing: switching packages shows the new price at once", async ({ page }) => {
+    await page.goto("/pricing#web");
+    await page.locator("#tier-web-premium").click();
+    await expect(page.locator("#tierpanel-web-premium [data-price]")).toHaveText("$5,000one-time");
   });
 
   test("Getting started shows at once, with still gradients", async ({ page }) => {

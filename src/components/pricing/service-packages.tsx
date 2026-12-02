@@ -1,19 +1,10 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { BookCallButton } from "@/components/booking/book-call-button";
-import {
-  bookingName,
-  CUSTOM,
-  formatPrice,
-  PRICING,
-  SERVICE_TABS,
-  SERVICES,
-  type Package,
-  type Service,
-} from "@/content/pricing";
+import { CUSTOM, SERVICE_TABS, SERVICES } from "@/content/pricing";
 import { toneClass, toneFor } from "@/lib/tones";
 import { useHashTab } from "@/lib/use-hash-tab";
+import { FancyBook, P7Card, PackageSwitcher } from "./package-switcher";
 import { QuestionLink } from "./question-link";
 
 const IDS = SERVICE_TABS.map((s) => s.id);
@@ -28,122 +19,64 @@ const PROMPTS: Record<string, string[]> = {
   custom: ["get-started"],
 };
 
-function Tick() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 size-4 shrink-0 text-heading" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M3 8.5 6.5 12 13 4.5" />
-    </svg>
-  );
-}
-
-function Disclosure({ summary, items }: { summary: string; items: string[] }) {
-  return (
-    <details className="group border-t border-line py-3">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-heading [&::-webkit-details-marker]:hidden">
-        {summary}
-        <span aria-hidden="true" className="text-xl leading-none transition-transform group-open:rotate-45">
-          +
-        </span>
-      </summary>
-      <ul className="mt-2 space-y-1.5 text-sm leading-relaxed">
-        {items.map((i) => (
-          <li key={i} className="flex gap-2">
-            <span aria-hidden="true">–</span>
-            {i}
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
-function PackageCard({ service, pkg, source }: { service: Service; pkg: Package; source: string }) {
-  const headingId = `pkg-${pkg.id}`;
-  return (
-    <li className={`bo-grad-top ${toneClass(toneFor(pkg.id))} flex flex-col rounded-brand border border-line bg-surface p-6 sm:p-8`}>
-      <article aria-labelledby={headingId} className="flex flex-1 flex-col">
-        <h4 id={headingId} className="font-heading text-2xl font-semibold text-heading">
-          {pkg.tier}
-        </h4>
-        <p data-price className="mt-4 font-heading leading-tight font-bold text-heading">
-          <span className="bo-grad-text text-[2rem]">{formatPrice(pkg.price)}</span>
-          <span className="ml-1 text-base font-semibold text-muted">{pkg.billing === "monthly" ? "/month" : "one-time"}</span>
-        </p>
-        {pkg.setupFee ? <p className="mt-1 text-sm text-muted">{PRICING.setupFeeNote}.</p> : null}
-        <p className="mt-4 leading-relaxed">
-          <span className="font-semibold text-heading">Best for: </span>
-          {pkg.bestFor.charAt(0).toLowerCase() + pkg.bestFor.slice(1)}
-        </p>
-
-        <h5 className="mt-6 font-heading text-sm font-semibold uppercase tracking-[0.15em] text-muted">What&apos;s included</h5>
-        <ul className="mt-3 space-y-2.5">
-          {pkg.includes.map((i) => (
-            <li key={i} className="flex gap-3 leading-relaxed">
-              <Tick />
-              <span>{i}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-6">
-          <Disclosure summary="Not included" items={pkg.notIncluded} />
-          <Disclosure summary="Optional add-ons" items={pkg.addOns} />
-        </div>
-
-        <div className="mt-auto pt-6">
-          <BookCallButton source={source} packageName={bookingName(service, pkg)} className="w-full">
-            {PRICING.cta}
-          </BookCallButton>
-        </div>
-      </article>
-    </li>
-  );
-}
-
+/** Custom projects in the same Pricing 7 card: what we can scope and how it works, then the quote. */
 function CustomPanel({ source }: { source: string }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
-      <div>
-        <h4 className="font-heading text-lg font-semibold text-heading">Projects we can scope for you</h4>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {CUSTOM.examples.map((e) => (
-            <li key={e} className="rounded-full border border-line px-3 py-1 text-sm">
-              {e}
-            </li>
-          ))}
-        </ul>
-        <div className={`bo-grad-top ${toneClass(toneFor(CUSTOM.id))} mt-8 rounded-brand border border-line bg-surface p-6 sm:p-8`}>
-          <p data-price className="font-heading text-[2rem] leading-tight font-bold">
+    <div className="mx-auto w-full max-w-4xl">
+      <P7Card tone={toneClass(toneFor(CUSTOM.id))} labelledBy="pkg-custom" wide>
+        <div className="flex flex-col gap-6 md:sticky md:top-28 md:order-3">
+          <div className="flex flex-col gap-2">
+            <h4 id="pkg-custom" className="bo-p7-display text-2xl font-semibold tracking-tight text-[var(--p7-fg)]">
+              {CUSTOM.shortName} projects
+            </h4>
+            <p className="text-sm leading-relaxed text-[var(--p7-mfg)]">{CUSTOM.quoteNote}</p>
+          </div>
+          <p data-price className="bo-p7-display text-4xl font-bold tracking-tight lg:text-5xl">
             <span className="bo-grad-text">{CUSTOM.price}</span>
           </p>
-          <p className="mt-2 leading-relaxed">{CUSTOM.quoteNote}</p>
-          <BookCallButton source={source} packageName={CUSTOM.name} className="mt-6">
-            {PRICING.cta}
-          </BookCallButton>
+          <FancyBook source={source} packageName={CUSTOM.name} />
         </div>
-      </div>
-      <div>
-        <h4 className="font-heading text-lg font-semibold text-heading">How custom projects work</h4>
-        <ol className="mt-4 space-y-4">
-          {CUSTOM.steps.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2.25rem_1fr] gap-3">
-              <span className="grid size-9 place-items-center rounded-full border-2 border-btn font-heading font-bold text-heading">{i + 1}</span>
-              <div>
-                <p className="font-semibold text-heading">{s.title}</p>
-                <p className="mt-1 leading-relaxed">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+
+        <div aria-hidden="true" className="hidden w-px self-stretch bg-[var(--p7-border)] md:order-2 md:block" />
+
+        <div className="flex flex-col gap-6 md:order-1">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-[var(--p7-mfg)] uppercase">Projects we can scope for you</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {CUSTOM.examples.map((e) => (
+                <li key={e} className="rounded-full border border-[var(--p7-border)] px-3 py-1 text-sm text-[var(--p7-fg)]">
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-[var(--p7-mfg)] uppercase">How custom projects work</p>
+            <ol className="mt-3 space-y-4">
+              {CUSTOM.steps.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-3">
+                  <span aria-hidden="true" className="bo-grad-fill grid size-8 place-items-center rounded-full text-sm font-bold text-[#071226]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-semibold text-[var(--p7-fg)]">{s.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--p7-mfg)]">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </P7Card>
     </div>
   );
 }
 
 /**
- * Every service's packages, one tab per service (founders, 1 December 2026). Each tab has its own address
- * (/pricing#automation …) so Home, Services and Ask Oasis can link straight to it. Every panel stays in
- * the HTML (hidden when not chosen), so all prices are readable by search engines.
+ * Every service's packages (founders, 1 December 2026), one tab per service, each with its own address
+ * (/pricing#automation …) so Home, Services and Ask Oasis can link straight to it. Inside each service,
+ * the founders' Pricing 7 switcher (2 December 2026) shows one package at a time. Every panel stays in the
+ * HTML (hidden when not chosen), so all prices are readable by search engines.
  */
 export function ServicePackages({ source = "pricing-card" }: { source?: string }) {
   const [active, choose] = useHashTab(IDS, "packages");
@@ -164,8 +97,8 @@ export function ServicePackages({ source = "pricing-card" }: { source?: string }
   };
 
   return (
-    <div>
-      <div role="tablist" aria-label="Services" className="flex flex-wrap gap-2">
+    <div className="bo-p7">
+      <div role="tablist" aria-label="Services" className="flex flex-wrap justify-center gap-2">
         {SERVICE_TABS.map((s, i) => (
           <button
             key={s.id}
@@ -180,7 +113,7 @@ export function ServicePackages({ source = "pricing-card" }: { source?: string }
             tabIndex={i === active ? 0 : -1}
             onClick={() => choose(i)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`${toneClass(toneFor(s.id))} min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-heading bo-tab`}
+            className={`${toneClass(toneFor(s.id))} min-h-11 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-heading bo-tab`}
           >
             {s.shortName}
           </button>
@@ -197,26 +130,20 @@ export function ServicePackages({ source = "pricing-card" }: { source?: string }
             aria-labelledby={`tab-${s.id}`}
             hidden={i !== active}
             tabIndex={0}
-            className="mt-10 rounded-brand"
+            className="mt-12 rounded-brand"
           >
-            <h3 className="font-heading text-2xl font-semibold text-heading sm:text-3xl">{s.name}</h3>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed">{s.outcome}</p>
-            {service?.note ? <p className="mt-2 max-w-3xl text-muted">{service.note}</p> : null}
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              {(PROMPTS[s.id] ?? []).map((q) => (
-                <QuestionLink key={q} id={q} />
-              ))}
+            <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+              <h3 className="bo-p7-display text-2xl font-bold tracking-tight text-balance text-heading sm:text-3xl">{s.name}</h3>
+              <p className="mt-3 text-lg leading-relaxed">{s.outcome}</p>
+              {service?.note ? <p className="mt-2 text-muted">{service.note}</p> : null}
+              <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+                {(PROMPTS[s.id] ?? []).map((q) => (
+                  <QuestionLink key={q} id={q} />
+                ))}
+              </div>
             </div>
-            <div className="mt-8">
-              {service ? (
-                <ul className="grid gap-6 lg:grid-cols-3">
-                  {service.packages.map((p) => (
-                    <PackageCard key={p.id} service={service} pkg={p} source={source} />
-                  ))}
-                </ul>
-              ) : (
-                <CustomPanel source={source} />
-              )}
+            <div className="mt-10">
+              {service ? <PackageSwitcher service={service} source={source} /> : <CustomPanel source={source} />}
             </div>
           </div>
         );
