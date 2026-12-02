@@ -420,69 +420,156 @@ html[data-family="dark"] .bo-form {
   outline-offset: 2px;
 }
 
-/* Ask Oasis chat (founders, 2 December 2026): a friendly messenger look. An Oasis Blue title
-   bar with white text, a soft blue conversation area, white assistant bubbles and Oasis Blue
-   visitor bubbles with white text. Fixed day colours (the day themes swap bg and alt), the
-   theme roles at night. Checked in check-contrast. */
+/* Ask Oasis chat, from the founders' "ai chat 2.md" (2 December 2026): the component's dark
+   charcoal input (#1d1d1d with a faint inner edge), its glass pill chips and muted greys, in a
+   near-black window, in every theme. The visitor's bubbles add Oasis Blue. Inside the chat the
+   site's theme roles are set to these darks, so replies (package cards, buttons, prices) follow.
+   The placeholder is lighter than the component's #4e4e4e so it can be read. Checked in
+   check-contrast. */
 .bo-chat {
-  --chat-window: #ffffff;
-  --chat-ring: rgb(11 31 63 / 0.08);
-  --chat-thread: #f2f6fc;
-  --chat-bubble: #ffffff;
-  --chat-bubble-ring: rgb(11 31 63 / 0.06);
-  --chat-bubble-shadow: 0 1px 2px rgb(11 31 63 / 0.06), 0 4px 12px -4px rgb(11 31 63 / 0.1);
-  --chat-ink: #0b1f3f;
-  --chat-muted: #3d4f6b;
-  --chat-me: #004aad;
-  --chat-field: #f2f6fc;
-  --chat-field-ring: #d6e2f3;
-  --chat-placeholder: #4f5f7a;
-  --chat-chip-bg: #ffffff;
-  --chat-chip-ink: #004aad;
-  --chat-chip-ring: rgb(0 74 173 / 0.3);
+  color-scheme: dark;
+  --chat-stage: #111113;
+  --chat-edge: rgb(255 255 255 / 0.08);
+  --chat-input: #1d1d1d;
+  --chat-ink: #e6e7ea;
+  --chat-muted: #a3a6ad;
+  --chat-placeholder: #8b8e95;
+  --chat-chip-ink: #caccd2;
+  --chat-me: #0f5bc4;
+
+  --c-bg: 22 22 24;
+  --c-alt: 29 29 29;
+  --c-surface: 29 29 29;
+  --c-ink: 230 231 234;
+  --c-muted: 163 166 173;
+  --c-heading: 255 255 255;
+  --c-link: 255 255 255;
+  --c-line: 52 54 60;
+  --c-btn: 255 255 255;
+  --c-btn-ink: 0 74 173;
+  --c-btn2: 232 240 250;
+  --c-focus: 255 255 255;
+  --focus-ring: #ffffff;
+  --tg0a: #b164ff; --tg0b: #ea51ff;
+  --tg1a: #56ccf2; --tg1b: #428bef;
+  --tg2a: #ff9966; --tg2b: #ff5e62;
+  --tg3a: #80ff72; --tg3b: #7ee8fa;
+  --tg4a: #ffa9c6; --tg4b: #f434e2;
 }
 
-html[data-family="dark"] .bo-chat {
-  --chat-window: rgb(var(--c-surface));
-  --chat-ring: rgb(255 255 255 / 0.1);
-  --chat-thread: rgb(var(--c-alt));
-  --chat-bubble: rgb(var(--c-surface));
-  --chat-bubble-ring: rgb(255 255 255 / 0.1);
-  --chat-bubble-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  --chat-ink: rgb(var(--c-ink));
-  --chat-muted: rgb(var(--c-muted));
-  --chat-me: #1c5fc5;
-  --chat-field: rgb(255 255 255 / 0.07);
-  --chat-field-ring: rgb(255 255 255 / 0.16);
-  --chat-placeholder: rgb(var(--c-muted));
-  --chat-chip-bg: rgb(var(--c-surface));
-  --chat-chip-ink: #ffffff;
-  --chat-chip-ring: rgb(255 255 255 / 0.28);
-}
-
-.bo-chat-head {
-  background: linear-gradient(120deg, #003a8c 0%, #004aad 50%, #0a5bc4 100%);
-}
-
-/* Blue focus rings would vanish on the blue title bar. */
-.bo-chat-head :focus-visible {
-  outline-color: #ffffff;
-}
-
-.bo-chat-avatar {
-  background: linear-gradient(135deg, #004aad, #2a78dc);
-}
-
+/* The component's chip: rounded, a faint white fill, a hairline inner edge and top highlight. */
 .bo-chat-chip {
-  background: var(--chat-chip-bg);
-  color: var(--chat-chip-ink);
-  box-shadow: inset 0 0 0 1px var(--chat-chip-ring), 0 1px 2px rgb(11 31 63 / 0.05);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+button.bo-chat-chip:not(:disabled):hover,
+a.bo-chat-chip:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
 }
 
-.bo-chat-chip:not(:disabled):hover {
-  background: var(--chat-me);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px var(--chat-me);
+.bo-chat-bubble {
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  color: var(--chat-ink);
+}
+
+/* The component's input: #1d1d1d with a faint edge and inner glow. */
+/* A softer focus ring for the dark message box (white at 60%: 6:1 or more on the window). */
+.bo-chat .bo-composer:has(textarea:focus-visible) {
+  outline: 2px solid rgb(255 255 255 / 0.6);
+  outline-offset: 3px;
+}
+
+.bo-chat-input {
+  background: var(--chat-input);
+  box-shadow: inset 0 0 0 1px rgb(44 47 54 / 0.52), inset 0 0 50px 0 rgb(255 255 255 / 0.02);
+}
+
+/* The send button lights up (white, dark arrow) once there's something to send. */
+.bo-chat-send[data-ready] {
+  background: #ffffff;
+  color: #111113;
+  box-shadow: none;
+}
+.bo-chat-send:disabled {
+  opacity: 0.6;
+}
+
+/* Border beam (the component's "border-beam" package, colorful variant, rebuilt in CSS with
+   no dependency): a short arc of button.md's colours travels round the message box every 8s,
+   with a soft glow. Still for reduced motion and the Pause control. */
+@property --bo-beam-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.bo-beam {
+  position: relative;
+  border-radius: 20px;
+  --bo-beam-angle: 0deg;
+  animation: bo-beam 8s linear infinite;
+}
+.bo-beam-ring {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: 21px;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--bo-beam-angle),
+    transparent 0deg 250deg,
+    #56ccf2 275deg,
+    #a955ff 300deg,
+    #ea51ff 320deg,
+    #ff9966 340deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.bo-beam-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 20px;
+  filter: blur(10px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.bo-beam-glow .bo-beam-ring {
+  inset: -3px;
+  padding: 4px;
+}
+@keyframes bo-beam {
+  to {
+    --bo-beam-angle: 360deg;
+  }
+}
+html[data-motion="paused"] .bo-beam {
+  animation: none;
+  --bo-beam-angle: 140deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-beam {
+    animation: none;
+    --bo-beam-angle: 140deg;
+  }
+}
+
+@media (forced-colors: active) {
+  .bo-beam-ring,
+  .bo-beam-glow {
+    display: none;
+  }
+  .bo-chat-chip,
+  .bo-chat-bubble,
+  .bo-chat-input {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* The message box grows with what's typed, and fits its placeholder on phones. Browsers
@@ -512,14 +599,6 @@ html[data-family="dark"] .bo-ask-band {
     rgb(var(--c-bg));
 }
 
-@media (forced-colors: active) {
-  .bo-chat-head,
-  .bo-chat-avatar,
-  .bo-chat-chip {
-    forced-color-adjust: auto;
-    border: 1px solid CanvasText;
-  }
-}
 
 /* Gradient colours (founders, 28 November 2026): button.md's five gradients used across
    the site — prices (one gradient per service), the OASIS values and a few

@@ -167,37 +167,29 @@ for (const [family, p] of Object.entries(P7)) {
   }
 }
 
-// Ask Oasis chat (globals.css, .bo-chat): fixed day colours; the theme roles at night.
-console.log("\nAsk Oasis chat (messenger look)");
+// Ask Oasis chat (globals.css, .bo-chat): the founders' "ai chat 2.md" darks, in every theme.
+console.log("\nAsk Oasis chat (ai chat 2.md: dark in every theme)");
 const W = C.white;
-const CHAT_HEAD = ["#003a8c", "#004aad", "#0a5bc4"];
-for (const stop of CHAT_HEAD) {
-  row(`title bar: white name on ${stop}`, ratio(W, hex(stop)), 4.5);
-  row(`title bar: "AI assistant" (white 85%) on ${stop}`, ratio(over("#ffffff", 0.85, hex(stop)), hex(stop)), 4.5);
-  row(`title bar: white pill label on white 15% over ${stop}`, ratio(W, over("#ffffff", 0.15, hex(stop))), 4.5);
-  row(`title bar: white focus ring on ${stop}`, ratio(W, hex(stop)), 3);
+const CH = { stage: hex("#111113"), input: hex("#1d1d1d"), ink: hex("#e6e7ea"), muted: hex("#a3a6ad"), ph: hex("#8b8e95"), chip: hex("#caccd2"), me: hex("#0f5bc4") };
+const glass = (bg, a) => over("#ffffff", a, bg);
+row("message text on the assistant bubble (5% white over the window)", ratio(CH.ink, glass(CH.stage, 0.05)), 4.5);
+row("white text on the visitor bubble", ratio(W, CH.me), 4.5);
+row("chip label on a chip in the window", ratio(CH.chip, glass(CH.stage, 0.05)), 4.5);
+row("chip label on a chip in the message box", ratio(CH.chip, glass(CH.input, 0.05)), 4.5);
+row("chip label (white) on hover", ratio(W, glass(CH.input, 0.1)), 4.5);
+row("typed text in the message box", ratio(CH.ink, CH.input), 4.5);
+row("placeholder in the message box", ratio(CH.ph, CH.input), 4.5);
+row("notice and muted text on the window", ratio(CH.muted, CH.stage), 4.5);
+row("send arrow when ready (dark on white)", ratio(CH.stage, W), 3);
+row("message box focus ring (white 60%) on the window", ratio(over("#ffffff", 0.6, CH.stage), CH.stage), 3);
+row("white focus ring on the window", ratio(W, CH.stage), 3);
+// Replies inside the chat use the theme roles set on .bo-chat (package cards on 22 22 24).
+const card = [22, 22, 24];
+row("reply card: text on its background", ratio([230, 231, 234], card), 4.5);
+row("reply card: muted text on its background", ratio([163, 166, 173], card), 4.5);
+for (const [n, a, b] of [["purple", "#b164ff", "#ea51ff"], ["blue", "#56ccf2", "#428bef"], ["orange", "#ff9966", "#ff5e62"], ["green", "#80ff72", "#7ee8fa"], ["pink", "#ffa9c6", "#f434e2"]]) {
+  row(`reply card: ${n} gradient price (large text)`, Math.min(ratio(hex(a), card), ratio(hex(b), card)), 3);
 }
-const chatDay = { thread: hex("#f2f6fc"), bubble: W, ink: hex("#0b1f3f"), muted: hex("#3d4f6b"), me: hex("#004aad"), field: hex("#f2f6fc"), ph: hex("#4f5f7a"), chipInk: hex("#004aad") };
-row("day: message text on the assistant bubble", ratio(chatDay.ink, chatDay.bubble), 4.5);
-row("day: white text on the visitor bubble", ratio(W, chatDay.me), 4.5);
-row("day: question chip label on its white pill", ratio(chatDay.chipInk, W), 4.5);
-row("day: question chip label (white) on hover", ratio(W, chatDay.me), 4.5);
-row("day: typed text in the message box", ratio(chatDay.ink, chatDay.field), 4.5);
-row("day: placeholder in the message box", ratio(chatDay.ph, chatDay.field), 4.5);
-row("day: muted text on the window", ratio(chatDay.muted, W), 4.5);
-let worstChat = { r: Infinity, label: "" };
-const note = (r, label) => { if (r < worstChat.r) worstChat = { r, label }; };
-for (const { label, t } of themes.filter(({ t }) => t.family === "dark")) {
-  const s = t.site;
-  const field = over("#ffffff", 0.07, s.surface);
-  note(ratio(s.ink, s.surface), `message text on the bubble (${label})`);
-  note(ratio(W, hex("#1c5fc5")), `white on the visitor bubble (${label})`);
-  note(ratio(W, s.surface), `chip label on its pill (${label})`);
-  note(ratio(s.ink, field), `typed text in the message box (${label})`);
-  note(ratio(s.muted, field), `placeholder in the message box (${label})`);
-  note(ratio(s.muted, s.surface), `muted text on the window (${label})`);
-}
-row(`night: worst text pair — ${worstChat.label}`, worstChat.r, 4.5);
 
 const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
 console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
