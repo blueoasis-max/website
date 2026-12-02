@@ -43,7 +43,7 @@ function clientsKnowledge() {
     const results = confirmedResults(c).map((r) => `${r.metric}: ${r.before ? `${r.before} → ` : ""}${r.after}${r.period ? ` (${r.period})` : ""}, source: ${r.source}`);
     const quote = approvedTestimonial(c);
     return [
-      `  - ${c.name} (${c.industry}, ${c.location}). Services: ${publicLines(c.services).join(", ")}. Page: https://blueoasis.me/work/${c.id}`,
+      `  - ${c.name} (${c.industry}, ${c.location}). Services: ${publicLines(c.services).join(", ")}`,
       results.length ? `    Confirmed results: ${results.join("; ")}` : "    No published results.",
       quote ? `    Approved quote: "${quote.quote}" (${quote.name}, ${quote.role})` : null,
     ]

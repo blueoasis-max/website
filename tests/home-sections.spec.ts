@@ -1,3 +1,5 @@
+import { CLIENTS } from "../src/content/clients";
+import { expectNoHorizontalScroll } from "./helpers";
 import { expect, test } from "./fixtures";
 
 test.describe("homepage sections", () => {
@@ -61,5 +63,19 @@ test.describe("homepage sections", () => {
   test("never shows testimonials or invented proof", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("main")).not.toContainText(/testimonial|clients served|\d+\+? clients/i);
+  });
+  test("the client logo strip lists every client once, in colour, with no links (Work page archived)", async ({ page }) => {
+    await page.goto("/");
+    const strip = page.locator(".bo-loop-set:not([aria-hidden])").first();
+    await expect(strip.locator("li")).toHaveCount(CLIENTS.length);
+    // Logos in their own colours with a gradient bar; name tiles filled with a gradient; never Blue Crimson.
+    await expect(strip.locator(".bo-grad-bottom")).toHaveCount(CLIENTS.filter((c) => c.logo).length);
+    await expect(strip.locator(".bo-grad-fill")).toHaveCount(CLIENTS.filter((c) => !c.logo).length);
+    for (const c of CLIENTS) await expect(strip.getByRole("img", { name: c.name, exact: true })).toBeAttached();
+    await expect(page.locator("body")).not.toContainText("The Blue Crimson");
+    await expect(strip.locator("a, button")).toHaveCount(0);
+    // The duplicate set for the seamless loop is hidden from screen readers and the keyboard.
+    await expect(page.locator(".bo-loop-set[aria-hidden=true]").first()).toHaveAttribute("inert", "");
+    await expectNoHorizontalScroll(page);
   });
 });

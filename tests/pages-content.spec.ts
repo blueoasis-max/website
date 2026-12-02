@@ -83,13 +83,13 @@ test.describe("about, insights and case studies", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
-  test("work is in the navigation and search; /case-studies moved to /work", async ({ page }) => {
-    const res = await page.goto("/case-studies");
-    expect(res?.status()).toBe(200);
-    await expect(page).toHaveURL(/\/work$/);
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Our work");
-    await expect(page.locator('a[href="/work"]').first()).toBeAttached();
-    await expect(page.locator(".slider-wrapper")).toHaveCount(1);
+  test("the Work page is archived: its addresses go to Home and nothing links to it", async ({ page }) => {
+    for (const path of ["/work", "/work/astra-energy", "/case-studies"]) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBe(200);
+      await expect(page, path).toHaveURL(/\/$/);
+    }
+    await expect(page.locator('a[href^="/work"]')).toHaveCount(0);
+    await expect(page.getByRole("navigation").first().getByRole("link", { name: "Work", exact: true })).toHaveCount(0);
   });
 });

@@ -43,7 +43,7 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
 | Privacy policy and terms | `legal/privacy-policy.md`, `legal/terms.md` (rendered at `/privacy` and `/terms`) |
 | Page copy | `src/content/home.ts`, `pages.ts`, `about.ts`, `contact.ts`, `watch-it-work.ts` |
 | Insights articles (start empty) | `src/content/insights.ts` |
-| Clients and projects (Work page and the home logo strip) | `src/content/clients.json` (images in `public/clients/case-files/`; founders' case files in `docs/clients/case-files/`; rules in `Blue_Oasis_Clients.md`). `isClient: true` puts an entry in the logo strip; gallery images make it a project. After changing a logo, run `node scripts/make-logo-slides.mjs` to rebuild the Work slider images |
+| Clients and projects (the home logo strip; the Work page is archived in `archive/work-page.md`) | `src/content/clients.json` (images in `public/clients/case-files/`; founders' case files in `docs/clients/case-files/`; rules in `Blue_Oasis_Clients.md`). `isClient: true` puts an entry in the logo strip; gallery images make it a project. The Work slider's image script is in the archive |
 | Hero photos | `public/hero/day/`, `public/hero/night/`, listed in `src/content/hero-images.ts` |
 
 ## How it works

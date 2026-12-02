@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { WORK_PAGES } from "@/content/clients";
 import { POSTS } from "@/content/insights";
 import { readLegalDoc } from "@/lib/legal-doc";
 
@@ -11,7 +10,6 @@ const SITE = "https://blueoasis.me";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/services", "/pricing", "/about", "/contact"];
-  pages.push("/work", ...WORK_PAGES.map((c) => `/work/${c.id}`));
   if (!readLegalDoc("privacy-policy.md").hasTbd) pages.push("/privacy");
   if (!readLegalDoc("terms.md").hasTbd) pages.push("/terms");
   return [

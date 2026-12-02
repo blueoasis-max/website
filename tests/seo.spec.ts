@@ -1,4 +1,3 @@
-import { ALL_CLIENTS, WORK_PAGES } from "../src/content/clients";
 import { expect, test } from "./fixtures";
 
 test.describe("SEO", () => {
@@ -6,12 +5,10 @@ test.describe("SEO", () => {
 
   test("sitemap lists only indexable pages", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    const shown = WORK_PAGES.map((c) => `/work/${c.id}`);
-    for (const path of ["", "/services", "/pricing", "/about", "/contact", "/work", ...shown]) {
+    for (const path of ["", "/services", "/pricing", "/about", "/contact"]) {
       expect(xml).toContain(`<loc>https://blueoasis.me${path}</loc>`);
     }
-    const noPage = ALL_CLIENTS.filter((c) => !WORK_PAGES.includes(c)).map((c) => `/work/${c.id}`);
-    for (const hidden of ["/case-studies", "/privacy", "/terms", "/lab", "/insights", ...noPage]) {
+    for (const hidden of ["/case-studies", "/work", "/privacy", "/terms", "/lab", "/insights"]) {
       expect(xml).not.toContain(`blueoasis.me${hidden}<`);
     }
   });
@@ -41,7 +38,7 @@ test.describe("SEO", () => {
 
   test("indexable pages have unique titles, descriptions, canonicals and sharing tags", async ({ page }) => {
     const seen = new Set<string>();
-    for (const path of ["/", "/services", "/pricing", "/about", "/contact", "/work", `/work/${WORK_PAGES[0].id}`]) {
+    for (const path of ["/", "/services", "/pricing", "/about", "/contact"]) {
       await page.goto(path);
       const title = await page.title();
       const description = await page.locator('meta[name="description"]').getAttribute("content");
