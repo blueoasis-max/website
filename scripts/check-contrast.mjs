@@ -167,30 +167,6 @@ for (const [family, p] of Object.entries(P7)) {
   }
 }
 
-// Ask Oasis chat (globals.css, .bo-chat): the founders' "ai chat 2.md" darks, in every theme.
-console.log("\nAsk Oasis chat (ai chat 2.md: dark in every theme)");
-const W = C.white;
-const CH = { stage: hex("#111113"), input: hex("#1d1d1d"), ink: hex("#e6e7ea"), muted: hex("#a3a6ad"), ph: hex("#8b8e95"), chip: hex("#caccd2"), me: hex("#0f5bc4") };
-const glass = (bg, a) => over("#ffffff", a, bg);
-row("message text on the assistant bubble (5% white over the window)", ratio(CH.ink, glass(CH.stage, 0.05)), 4.5);
-row("white text on the visitor bubble", ratio(W, CH.me), 4.5);
-row("chip label on a chip in the window", ratio(CH.chip, glass(CH.stage, 0.05)), 4.5);
-row("chip label on a chip in the message box", ratio(CH.chip, glass(CH.input, 0.05)), 4.5);
-row("chip label (white) on hover", ratio(W, glass(CH.input, 0.1)), 4.5);
-row("typed text in the message box", ratio(CH.ink, CH.input), 4.5);
-row("placeholder in the message box", ratio(CH.ph, CH.input), 4.5);
-row("notice and muted text on the window", ratio(CH.muted, CH.stage), 4.5);
-row("send arrow when ready (dark on white)", ratio(CH.stage, W), 3);
-row("message box focus ring (white 60%) on the window", ratio(over("#ffffff", 0.6, CH.stage), CH.stage), 3);
-row("white focus ring on the window", ratio(W, CH.stage), 3);
-// Replies inside the chat use the theme roles set on .bo-chat (package cards on 22 22 24).
-const card = [22, 22, 24];
-row("reply card: text on its background", ratio([230, 231, 234], card), 4.5);
-row("reply card: muted text on its background", ratio([163, 166, 173], card), 4.5);
-for (const [n, a, b] of [["purple", "#b164ff", "#ea51ff"], ["blue", "#56ccf2", "#428bef"], ["orange", "#ff9966", "#ff5e62"], ["green", "#80ff72", "#7ee8fa"], ["pink", "#ffa9c6", "#f434e2"]]) {
-  row(`reply card: ${n} gradient price (large text)`, Math.min(ratio(hex(a), card), ratio(hex(b), card)), 3);
-}
-
 const MEADOW = { "brand (day)": FOOTER_DAY, "brand (night)": FOOTER_NIGHT };
 console.log("\nFooter (brand palettes, src/lib/footer-palettes.ts)");
 for (const [name, p] of Object.entries(MEADOW)) {

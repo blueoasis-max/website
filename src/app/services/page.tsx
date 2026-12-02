@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { GrowthCheckPrompt } from "@/components/ask-oasis/growth-check-prompt";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { RevealList } from "@/components/motion/reveal-list";
 import { FollowUpSequence } from "@/components/services/follow-up-sequence";
@@ -152,7 +151,7 @@ export default function ServicesPage() {
             </li>
           ))}
         </RevealList>
-        <GrowthCheckPrompt className="mt-10" />
+        <p className="mt-10 max-w-2xl text-lg">{copy.notSure}</p>
       </Section>
     </main>
   );

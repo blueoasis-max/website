@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/hero/home-hero";
-import { AskBand } from "@/components/home/ask-band";
 import { OffersSection } from "@/components/home/offers-section";
 import { ProblemSection } from "@/components/home/problem-section";
 import { ProofSection } from "@/components/home/proof-and-cta";
@@ -24,7 +23,6 @@ export default function Home() {
       <HomeHero images={HERO_IMAGE_SETS} />
       {/* "Brands we've worked with": the client logo strip (src/content/clients.json). */}
       <LogoLoop clients={CLIENTS} />
-      <AskBand />
       <ProblemSection />
       <WatchItWork />
       <OffersSection />

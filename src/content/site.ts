@@ -21,16 +21,6 @@ export const CONTACT = {
 } as const;
 
 /**
- * Messaging numbers for Ask Oasis handoffs, in international format without
- * spaces (e.g. "2348000000000"). Until a number is set, the handoff offers
- * email and a free strategy call instead.
- */
-export const MESSAGING: { whatsapp: string | null; sms: string | null } = {
-  whatsapp: null, // [[TBD: WhatsApp number (Nigeria)]]
-  sms: null, // [[TBD: SMS number (US)]]
-};
-
-/**
  * Social profiles. Each entry appears in the footer only once it has a URL.
  * Handles are open items in the build document (section 9).
  */
@@ -60,8 +50,7 @@ export const CTA = {
 
 /**
  * Lagos status line (section 8.4). During working hours: the studio message.
- * Outside them the night message needs Ask Oasis live (it opens the assistant),
- * so until then the line shows the current Lagos time.
+ * Outside them, the current Lagos time.
  */
 export const STATUS = {
   /** Monday to Friday, 9:00–17:00 Lagos time (decided). Days: 0 = Sunday … 6 = Saturday. */
@@ -70,8 +59,5 @@ export const STATUS = {
     start: number;
     end: number;
   } | null,
-  /** Set to true once Ask Oasis is configured and tested. */
-  askOasisLive: false,
   inStudio: "We're in the studio in Lagos right now.",
-  outOfHours: "It's night in Lagos — our AI is still answering. Ask Oasis anything.",
 } as const;

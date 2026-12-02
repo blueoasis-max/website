@@ -1,8 +1,8 @@
 # Setting up the integrations
 
-This guide connects the five services the founders chose: **Resend** (form emails), a **Google Sheet** (lead log),
-**Cal.com** (booking), **Google Analytics 4** (analytics with cookie consent) and the **Claude API** from Anthropic
-(the Ask Oasis assistant). The website code is already wired for all five. It reads its keys from a private file called `.env.local`, and anything you haven't set yet shows a
+This guide connects the services the founders chose: **Resend** (form emails), a **Google Sheet** (lead log),
+**Cal.com** (booking) and **Google Analytics 4** (analytics with cookie consent). The website code is already wired
+for all of them. (Ask Oasis, the AI assistant on the Claude API, was removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`; step 5 is kept for when it returns.) It reads its keys from a private file called `.env.local`, and anything you haven't set yet shows a
 safe fallback.
 
 Allow about an hour, plus waiting time for the domain check in step 1.4.
@@ -189,7 +189,10 @@ Events the site sends (only after consent):
 | `cta_click` | A main call-to-action is clicked |
 | `theme_switch` | Auto/Light/Dark chosen |
 
-## 5. Ask Oasis: the AI assistant (Claude API)
+## 5. Ask Oasis: the AI assistant (Claude API) — archived
+
+> Ask Oasis was removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`. Skip this step: the website no longer reads these settings. If `ANTHROPIC_API_KEY`
+> was ever added in Vercel, it can be deleted there.
 
 | Put in `.env.local` | Where you get it |
 | --- | --- |
@@ -250,9 +253,6 @@ or off). Then point the Cal.com webhook at the live address. The full launch ste
 | `GOOGLE_SHEET_WEBHOOK_URL` | Google Sheet | No sheet row. The form still works if Resend is set |
 | `GOOGLE_SHEET_WEBHOOK_SECRET` | Google Sheet | Same as above |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 | No analytics and no cookie banner |
-| `ANTHROPIC_API_KEY` | Claude API | No assistant: "Coming soon" in the hero, written answers on the pricing page |
-| `ASK_OASIS_MODEL` | Claude API | Claude Opus 5.5 |
-| `ASK_OASIS_EFFORT` | Claude API | `low` |
 
 With neither Resend nor the sheet set, the contact form never pretends to send. It says so and offers a pre-filled
 email instead.

@@ -1,7 +1,7 @@
 /**
  * Which of button.md's five gradients each item uses (.bo-tone-0 to .bo-tone-4 in
  * globals.css: 0 purple, 1 blue, 2 orange, 3 green-aqua, 4 pink). A service keeps the
- * same colour wherever it appears (Home, Services, Pricing, Ask Oasis), its packages
+ * same colour wherever it appears (Home, Services, Pricing), its packages
  * share it, and OASIS spells itself out in all five.
  */
 export type Tone = 0 | 1 | 2 | 3 | 4;

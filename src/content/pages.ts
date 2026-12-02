@@ -18,10 +18,7 @@ export const SERVICES_PAGE = {
   channelsHeading: "Channels",
   customHeading: "Custom solutions and strategic projects",
   gettingStartedHeading: "Getting started",
-  growthCheck:
-    "Not sure which service fits? Our 60-second Growth check is coming soon — for now, book a free strategy call and we'll recommend one.",
-  growthCheckLive: "Not sure which service fits? Answer five quick questions and Ask Oasis will recommend one package.",
-  growthCheckButton: "Take the 60-second Growth check",
+  notSure: "Not sure which service fits? Book a free strategy call and we'll recommend one.",
 } as const;
 
 export const PRICING_PAGE = {

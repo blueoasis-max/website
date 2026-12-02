@@ -8,12 +8,6 @@ export const HOME_HERO = {
   scrollHint: "Scroll to explore",
   primaryCta: { label: "Book a free strategy call", href: "/contact" },
   secondaryCta: { label: "See pricing", href: "/pricing" },
-  askOasis: {
-    label: "Ask Oasis",
-    placeholder: "Ask anything about growing your business…",
-    status: "Coming soon",
-    comingSoon: "Soon you can ask about our services, prices and how to get started, right here.",
-  },
 } as const;
 
 export const HOME_SECTIONS = {

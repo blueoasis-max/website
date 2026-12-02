@@ -15,7 +15,7 @@ npm run dev          # http://localhost:3000
 ```
 
 No environment variables are required: without keys, each integration shows a safe fallback. To connect Cal.com,
-Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy `.env.example` to `.env.local` and follow
+Resend, the Google Sheet and Google Analytics, copy `.env.example` to `.env.local` and follow
 [SETUP-INTEGRATIONS.md](SETUP-INTEGRATIONS.md).
 
 ## Scripts
@@ -61,11 +61,8 @@ Resend, the Google Sheet, Google Analytics and the Claude API (Ask Oasis), copy 
   offers a pre-filled email.
 - **Analytics.** Google Analytics 4 loads only after the visitor accepts the cookie banner
   (`src/components/consent/`, `src/lib/analytics.ts`); "Cookie settings" in the footer reopens it.
-- **Ask Oasis** (`src/components/ask-oasis/`, `src/lib/ask-oasis/`, `src/app/api/ask-oasis/route.ts`): the ask
-  bars, chat bubble and "?" prompts share one conversation per visit. The route calls the Claude API on the server
-  (`ANTHROPIC_API_KEY`) and streams the reply as JSON lines; its knowledge is generated from `src/content/`. Without
-  the key the hero shows "Coming soon" and the pricing page keeps its written answers. Tests use a mock API
-  (`tests/mock-anthropic.mjs`) and a second build with the assistant on (see `playwright.config.ts`).
+- **Ask Oasis** (the AI chat on the Claude API): removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`, with restore steps. The pricing "?" prompts and
+  question chips jump to the written answers.
 - **Motion** (the build document's moments only): the scroll-morph hero (`src/components/hero/home-hero.tsx`,
   on the `motion` library), "Watch it work" (`src/components/watch-it-work/`), services switcher
   (`src/components/services/`), ripple page transition (`src/components/motion/ripple-transition.tsx`), the

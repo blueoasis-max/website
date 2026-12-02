@@ -74,10 +74,10 @@ test.describe("services page", () => {
     );
   });
 
-  test("the Growth check is described honestly as coming soon", async ({ page }) => {
+  test("an unsure visitor is pointed to a free strategy call", async ({ page }) => {
     await page.goto("/services");
-    await expect(page.getByText(/60-second Growth check is coming soon/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /Growth check/ })).toHaveCount(0);
+    await expect(page.getByText("Not sure which service fits? Book a free strategy call and we'll recommend one.")).toBeVisible();
+    await expect(page.getByText(/Growth check|Ask Oasis/)).toHaveCount(0);
   });
 
   test("home service cards land on the matching service", async ({ page }) => {

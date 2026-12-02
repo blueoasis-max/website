@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { CUSTOM, formatPackagePrice, SERVICES } from "../src/content/pricing";
-import { PACKAGE_IDS } from "../src/lib/packages";
 
 // Content integrity checks — no browser needed. Run once (desktop project).
 test.describe("content", () => {
@@ -38,7 +37,9 @@ test.describe("content", () => {
   });
 
   test("package ids are unique, and prices are in dollars only", () => {
-    expect(new Set(PACKAGE_IDS).size).toBe(PACKAGE_IDS.length);
+    const ids = SERVICES.flatMap((s) => s.packages.map((p) => p.id));
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
     const json = readFileSync(join(process.cwd(), "src", "content", "services.json"), "utf8");
     expect(json).not.toMatch(/₦|NGN|naira/i);
   });

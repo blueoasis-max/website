@@ -25,11 +25,7 @@ Tick items off as they're done (`[ ]` → `[x]`). Full details are in `TODO.md` 
 - [x] Cal.com: book a test call from a package card on /pricing, check the package answer is filled in, then
       cancel it
 - [x] Google Analytics: accept the cookie banner, click around, and check Reports → Realtime (28 Nov: both work)
-- [ ] Ask Oasis (on hold until you're ready to pay):
-  - [ ] Create the Anthropic account and set a monthly spend limit
-  - [ ] Put the key in `ANTHROPIC_API_KEY` in `.env.local`
-  - [ ] Re-paste the Google Sheet script and publish a new version (adds the Questions tab)
-  - [ ] Try it with the real model and tell Claude how the answers read
+- [x] Ask Oasis: removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md` (nothing to set up)
   - [ ] Claude: switch on the "our AI is still answering" evening message
 
 ## 3. Content still marked TBD (you)

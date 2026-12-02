@@ -74,7 +74,7 @@ function CustomPanel({ source }: { source: string }) {
 
 /**
  * Every service's packages (founders, 1 December 2026), one tab per service, each with its own address
- * (/pricing#automation …) so Home, Services and Ask Oasis can link straight to it. Inside each service,
+ * (/pricing#automation …) so Home and Services can link straight to it. Inside each service,
  * the founders' Pricing 7 switcher (2 December 2026) shows one package at a time. Every panel stays in the
  * HTML (hidden when not chosen), so all prices are readable by search engines.
  */

@@ -82,11 +82,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 
 | Where | Placeholder | Waiting for |
 | --- | --- | --- |
-| Hero Ask Oasis bar, chips, chat bubble | Without a key: disabled bar labelled "Coming soon", no chips, no bubble | `ANTHROPIC_API_KEY` (`SETUP-INTEGRATIONS.md` step 5) |
-| Ask Oasis WhatsApp/SMS handoff | Offers a pre-filled email and a free strategy call | WhatsApp (Nigeria) and SMS (US) numbers in `MESSAGING` (`src/content/site.ts`) |
-| Ask Oasis question log | Skipped until the sheet is set and the Apps Script is updated (Questions tab) | Google Sheet + latest `integrations/google-sheet-apps-script.gs` |
 | Booking dialog (every "Book" button) | Says online booking is being set up; offers email + contact page | `NEXT_PUBLIC_CAL_LINK` (Cal.com) |
-| Footer status line | "We're in the studio…" Mon–Fri 9:00–17:00 Lagos; otherwise the Lagos time | Ask Oasis live (`STATUS.askOasisLive`) for the out-of-hours message. That message says "It's night in Lagos", which is wrong on weekend days: reword it or limit it to night hours when Ask Oasis goes live |
+| Footer status line | "We're in the studio…" Mon–Fri 9:00–17:00 Lagos; otherwise the Lagos time | Nothing (its out-of-hours Ask Oasis message went with the chat, 3 Dec 2026) |
 | Footer socials | Hidden | LinkedIn URL, Instagram and TikTok handles (`SOCIALS` in `src/content/site.ts`) |
 | Contact form | Without keys: says plainly that online sending isn't on yet and offers a pre-filled email | `RESEND_API_KEY` and/or `GOOGLE_SHEET_WEBHOOK_URL` + `_SECRET`; visitor confirmation needs `CONTACT_FROM_EMAIL` on the verified domain |
 | Contact page booking panel | "Online booking is coming soon" + email | `NEXT_PUBLIC_CAL_LINK` → "Show available times" loads the calendar inline |
@@ -94,7 +91,7 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 | `/insights` | Honest empty state, not indexed | First real article (`src/content/insights.ts`; template in `src/components/insights/article-layout.tsx`) |
 | `/work` (archived 2 Dec 2026, `archive/work-page.md`; it redirects to Home) and the home logo strip | The strip is live (plain tiles, no links). Before the archive: every client in the logo strip (logos, or name tiles where no logo file exists); the Work slider shows only the client logo files; projects (entries with pictures) in the cards; The Blue Crimson is a project only | Official logos for the clients with logo files, results, testimonials, a write-up for Eddyliz, better cover photos |
 | Contact form rate limit | Per server instance (best effort) | A shared store if strict limits are needed once sending is live |
-| Pricing "?" prompts and question chips | Without a key: jump to the written answers lower on the page | With `ANTHROPIC_API_KEY` they open the answer in Ask Oasis (built) |
+| Pricing "?" prompts and question chips | Jump to the written answers lower on the page | Nothing (Ask Oasis removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`) |
 | Founding-client counter | Not shown | A real number in `foundingOffer.spotsLeft` (`src/content/pricing.json`) |
 | `/privacy`, `/terms` | Drafts shown with every `[[TBD]]` visible; not indexed | Lawyer review; business registration details |
 | Analytics + cookie banner | Off: no banner, `track()` drops events; "Cookie settings" says no analytics cookies are used | `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
@@ -105,12 +102,15 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   exist: a real end-to-end test of Cal.com and GA4, and the Cal.com webhook on the deployed site. Contact form
   tested end to end on 28 Nov: Resend domain verified (EU region, records added via Namecheap; Zoho MX untouched),
   sender `Blue Oasis <blueoasis@blueoasis.me>`, enquiry email, visitor confirmation and Google Sheet row all arrived.
-- **Phase 11 — Ask Oasis:** built and tested against a mock of the Claude API (`tests/ask-oasis.spec.ts`). Still to
+- **Phase 11 — Ask Oasis:** removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`. Before that: built and tested against a mock of the Claude API. Was still to
   do once a key exists: try it with the real model (answer quality, tone, Growth check recommendations, refusal
   handling), then set `STATUS.askOasisLive` to true. Not yet built: a cross-instance rate limit (the limit is per
   server instance; the Anthropic spend limit is the real cap).
 
-## Ask Oasis notes
+## Ask Oasis notes (archived)
+
+Ask Oasis was removed from the website on 3 December 2026 at the founders' request; saved exactly in `archive/ask-oasis.md`. The notes below describe it as built, for when it returns.
+
 
 - **Model:** Claude Opus 5.5 (`claude-opus-5-5`), effort `low`, replies capped at 3,000 tokens. Server-side
   fallback (`fallbacks: "default"`) re-runs a reply on Anthropic's recommended model if a safety check declines it.
@@ -135,10 +135,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
 - [x] Remove `/lab/styleguide` (removed 28 Nov; `/lab/` stays blocked in `robots.txt`).
 - [ ] Hero photo licences cleared or images replaced.
 - [ ] Approved privacy policy and terms; remove their `noindex`.
-- [ ] Integrations configured and tested end to end with real keys (Cal.com webhook on the deployed site, Ask Oasis
-      with the real model). Done 28 Nov: Resend email + confirmation, Google Sheet rows, Cal.com booking from a
+- [ ] Integrations configured and tested end to end with real keys (Cal.com webhook on the deployed site). Done 28 Nov: Resend email + confirmation, Google Sheet rows, Cal.com booking from a
       package card with the package pre-filled, GA4 Realtime after consent.
-- [ ] Anthropic Console spend limit set before Ask Oasis goes live.
 - [ ] Real-device check: mid-range Android and iPhone (hero smoothness, battery, menus, forms).
 - [ ] Re-measure Lighthouse / PageSpeed Insights on the deployed preview (see results below).
 - [ ] With approval: private GitHub repository under the Blue Oasis organisation; Vercel project (Pro plan before
@@ -185,9 +183,8 @@ Open items, placeholders and decisions. Source of truth for business facts: `Blu
   to a server. (The `bo-country` cookie and the currency choice were removed on 28 Nov with the dollars-only prices.)
 - `bo:consent` in localStorage: the visitor's cookie choice (strictly necessary). GA4 cookies (`_ga`, `_ga_*`) only
   after "Accept analytics"; declining later deletes them. Cal.com loads only when the booking calendar is opened.
-- Ask Oasis: messages are sent to Anthropic to generate replies. The conversation stays in the visitor's browser tab
-  (sessionStorage, cleared when the tab closes). Questions are logged to the Google Sheet with email addresses and
-  phone numbers removed; names may remain. The rate limiter keeps IP addresses in server memory for 10 minutes.
+- Ask Oasis (the AI chat) was removed on 3 December 2026, so no chat messages go to Anthropic. The privacy policy
+  and terms drafts no longer mention it (founders to approve the drafts as a whole).
 - Contact form: validated on the server, emailed via Resend and added to the Google Sheet; not stored on the website
   itself. The rate limiter keeps IP addresses in server memory for 10 minutes (security).
 

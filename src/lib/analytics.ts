@@ -12,9 +12,6 @@ export type AnalyticsEvent =
   | "enquiry_sent"
   | "cta_click"
   | "theme_switch"
-  | "ask_oasis_opened"
-  | "ask_oasis_question"
-  | "ask_oasis_handoff"
   | "growth_check_completed";
 
 type Gtag = (...args: unknown[]) => void;

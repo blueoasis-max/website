@@ -10,8 +10,7 @@ function hhmm(minute: number) {
 
 /**
  * Lagos status line: "We're in the studio" during working hours (Mon–Fri
- * 9:00–17:00 Lagos). Outside them, the Ask Oasis message once the assistant is
- * live; until then, the time in Lagos. See STATUS in src/content/site.ts.
+ * 9:00–17:00 Lagos). Outside them, the time in Lagos. See STATUS in src/content/site.ts.
  */
 export function LagosStatus({ className = "" }: { className?: string }) {
   const minute = useLagosMinute();
@@ -22,7 +21,6 @@ export function LagosStatus({ className = "" }: { className?: string }) {
   if (hours) {
     const open = hours.days.includes(lagosWeekday()) && minute >= hours.start && minute < hours.end;
     if (open) message = STATUS.inStudio;
-    else if (STATUS.askOasisLive) message = STATUS.outOfHours;
   }
 
   return (

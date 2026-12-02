@@ -9,7 +9,7 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
-  // Lets the test suite build a second copy (with Ask Oasis switched on) next to the normal one.
+  // Lets a second build (a local preview or test copy) sit next to the normal one.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // The Work page and client pages were archived (founders, 2 December 2026; archive/work-page.md). Their old

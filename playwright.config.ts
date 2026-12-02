@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-import { ASK_PORT, MOCK_ANTHROPIC_PORT, TEST_ANTHROPIC_KEY, TEST_CAL_SECRET, TEST_GA_ID } from "./tests/test-env";
+import { TEST_CAL_SECRET, TEST_GA_ID } from "./tests/test-env";
 
 const PORT = 3200;
 
@@ -16,8 +16,6 @@ const HERMETIC_ENV = {
   CONTACT_FROM_EMAIL: "",
   GOOGLE_SHEET_WEBHOOK_URL: "",
   GOOGLE_SHEET_WEBHOOK_SECRET: "",
-  ASK_OASIS_MODEL: "",
-  ASK_OASIS_EFFORT: "",
 };
 
 export default defineConfig({
@@ -75,25 +73,7 @@ export default defineConfig({
       url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
-      env: { ...HERMETIC_ENV, ANTHROPIC_API_KEY: "", ANTHROPIC_BASE_URL: "" },
-    },
-    {
-      command: `node tests/mock-anthropic.mjs ${MOCK_ANTHROPIC_PORT}`,
-      url: `http://127.0.0.1:${MOCK_ANTHROPIC_PORT}/health`,
-      reuseExistingServer: false,
-    },
-    {
-      // A second build in its own folder, with Ask Oasis on and pointed at the mock API (tests/ask-oasis.spec.ts).
-      command: `npm run build && npm run start -- -p ${ASK_PORT}`,
-      url: `http://localhost:${ASK_PORT}`,
-      reuseExistingServer: !process.env.CI,
-      timeout: 300_000,
-      env: {
-        ...HERMETIC_ENV,
-        NEXT_DIST_DIR: ".next-ask-test",
-        ANTHROPIC_API_KEY: TEST_ANTHROPIC_KEY,
-        ANTHROPIC_BASE_URL: `http://127.0.0.1:${MOCK_ANTHROPIC_PORT}`,
-      },
+      env: HERMETIC_ENV,
     },
   ],
 });

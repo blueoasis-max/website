@@ -1,6 +1,6 @@
 // AI-powered lead follow-up automation (Services page; founders' copy, 1 December 2026, evergreen version of
 // their December post: the seasonal lines and hashtags are left off so the page stays accurate all year).
-// The four steps live in services.json (automation.howItWorks) so Ask Oasis explains the same sequence.
+// The four steps live in services.json (automation.howItWorks).
 // The phone script is a generic, clearly fictional example: no real business, customer or prices, and the
 // offer shown is an example, not a Blue Oasis offer.
 

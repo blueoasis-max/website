@@ -27,11 +27,10 @@ We are the data controller for the personal information described in this policy
 | --- | --- |
 | You book a free strategy call | Name, email address, phone or WhatsApp number, business name, industry, country, team size, main goal, monthly budget range, the package you're interested in, your chosen call time and any notes you add |
 | You fill in the contact form | The same kinds of details as above, plus your message |
-| You chat with Ask Oasis, our AI assistant | What you type in the chat, and any contact details you choose to share so we can follow up |
 | You use the missed-enquiry calculator | The numbers you enter. These stay in your browser and are not sent to us unless you also book a call or send a message |
 | You email or message us | Your contact details and whatever you include in your message |
 
-Please don't share sensitive information (for example, health details or government ID numbers) in forms or in the chat. We don't need it.
+Please don't share sensitive information (for example, health details or government ID numbers) in forms. We don't need it.
 
 ### Information collected automatically
 
@@ -46,7 +45,6 @@ Please don't share sensitive information (for example, health details or governm
 | --- | --- |
 | To schedule and hold your free strategy call, and reply to your messages | Taking steps at your request before entering into a contract; our legitimate interest in responding to enquiries |
 | To recommend a package and prepare a proposal | Taking steps at your request before entering into a contract |
-| To answer your questions through Ask Oasis | Your consent, given when you start a chat; our legitimate interest in answering enquiries |
 | To understand how the site is used and improve it | Your consent (analytics cookies) |
 | To keep the site secure and prevent spam or abuse | Our legitimate interest in protecting our site and users |
 | To meet legal, tax or accounting obligations | Legal obligation |
@@ -66,7 +64,6 @@ We use trusted service providers to run the website. They process information on
 | Resend | Sends emails from our website forms |
 | Google (Google Workspace / Google Sheets) | Stores enquiry details so we can follow up |
 | Google (Google Analytics 4) | Measures website use, only with your consent |
-| Anthropic | Provides the Claude AI model that powers Ask Oasis. Chat messages are sent to Anthropic to generate replies |
 | [[TBD: email/inbox provider for blueoasis@blueoasis.me]] | Hosts our business email |
 
 We may also share information if the law requires it, to protect our rights or the safety of others, or as part of a sale or reorganisation of our business (in which case we will tell you).
@@ -92,7 +89,6 @@ You can change your cookie choice at any time using the "Cookie settings" link i
 | --- | --- |
 | Enquiries and bookings that don't become clients | [[TBD: suggested 24 months]] after our last contact, then deleted |
 | Client records | For the length of our working relationship, then [[TBD: suggested 6 years]] for legal, tax and accounting reasons |
-| Ask Oasis chat transcripts | [[TBD: suggested 12 months]], then deleted or anonymised |
 | Analytics data | 14 months (Google Analytics retention setting) [[TBD: confirm setting]] |
 
 ## 8. Your rights

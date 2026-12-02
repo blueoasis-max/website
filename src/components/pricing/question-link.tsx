@@ -1,26 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useAskOasis } from "@/components/ask-oasis/ask-oasis-provider";
 import { PRICING_FAQS } from "@/content/faqs";
 
-/**
- * Small "?" prompt beside relevant content. With Ask Oasis configured it opens
- * the answer in the chat (build document, section 8.2); otherwise, and before
- * JavaScript loads, it jumps to the written answer on the pricing page.
- */
+/** Small "?" prompt beside relevant content: jumps to the written answer on the pricing page. */
 export function QuestionLink({ id, className = "" }: { id: string; className?: string }) {
-  const { enabled, busy, send } = useAskOasis();
   const faq = PRICING_FAQS.find((f) => f.id === id);
   if (!faq) return null;
   return (
     <Link
       href={`/pricing#faq-${id}`}
-      onClick={(e) => {
-        if (!enabled || busy || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        e.preventDefault();
-        send(faq.question, { source: "question-prompt", openPanel: true });
-      }}
       className={`inline-flex items-center gap-2 text-sm font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2 ${className}`}
     >
       <span
@@ -34,7 +23,7 @@ export function QuestionLink({ id, className = "" }: { id: string; className?: s
   );
 }
 
-/** Tap-to-read question chips (stand-in for the Ask Oasis chips until it is live). */
+/** Tap-to-read question chips: each jumps to its written answer. */
 export function QuestionChips({ ids, tone = "theme", className = "" }: { ids: string[]; tone?: "theme" | "onDark"; className?: string }) {
   const chip =
     tone === "onDark"

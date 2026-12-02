@@ -1,11 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
-import { AskOasisProvider } from "@/components/ask-oasis/ask-oasis-provider";
-import { ChatLauncher } from "@/components/ask-oasis/chat-launcher";
 import { BookingProvider } from "@/components/booking/booking-provider";
 import { ConsentManager } from "@/components/consent/consent-manager";
 import { RippleTransition } from "@/components/motion/ripple-transition";
-import { askOasisConfigured } from "@/lib/ask-oasis/config";
 import { MobileBookBar } from "@/components/site/mobile-book-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -63,16 +60,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ThemeController />
         <BookingProvider>
-          {/* Only whether the key is set reaches the browser, never the key. */}
-          <AskOasisProvider enabled={askOasisConfigured()}>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-            <MobileBookBar />
-            <ChatLauncher />
-            <RippleTransition />
-            <ConsentManager />
-          </AskOasisProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <MobileBookBar />
+          <RippleTransition />
+          <ConsentManager />
         </BookingProvider>
       </body>
     </html>

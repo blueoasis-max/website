@@ -1,15 +1,12 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AskBar } from "@/components/ask-oasis/ask-bar";
 import { p7Font } from "@/components/pricing/p7-font";
 import { FaqList } from "@/components/pricing/faq-list";
 import { HowWeWork, PriceSummary } from "@/components/pricing/price-summary";
 import { QuestionChips } from "@/components/pricing/question-link";
 import { ServicePackages } from "@/components/pricing/service-packages";
 import { Container, Eyebrow, Heading, Lead, Section } from "@/components/ui/layout";
-import { GROWTH_CHECK_CHIP } from "@/content/ask-oasis";
-import { PRICING_FAQS } from "@/content/faqs";
 import { PRICING_PAGE as copy } from "@/content/pages";
 import { PRICING } from "@/content/pricing";
 
@@ -18,11 +15,6 @@ export const metadata: Metadata = {
   description: copy.metaDescription,
   alternates: { canonical: "/pricing" },
 };
-
-const ASK_CHIPS = copy.questionChips.flatMap((id) => {
-  const faq = PRICING_FAQS.find((f) => f.id === id);
-  return faq ? [{ label: faq.question, question: faq.question }] : [];
-});
 
 export default function PricingPage() {
   return (
@@ -40,17 +32,10 @@ export default function PricingPage() {
           <p className="mt-8 border-t border-line pt-8 text-sm text-muted">
             All prices are in US dollars. {PRICING.disclaimer}
           </p>
-          <AskBar
-            source="pricing"
-            chips={[...ASK_CHIPS, GROWTH_CHECK_CHIP]}
-            className="mt-8 max-w-3xl"
-            fallback={
-              <div className="mt-8">
-                <p className="text-sm font-semibold text-muted">Common questions</p>
-                <QuestionChips ids={[...copy.questionChips]} className="mt-3" />
-              </div>
-            }
-          />
+          <div className="mt-8">
+            <p className="text-sm font-semibold text-muted">Common questions</p>
+            <QuestionChips ids={[...copy.questionChips]} className="mt-3" />
+          </div>
         </Container>
       </section>
 

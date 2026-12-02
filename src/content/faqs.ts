@@ -1,4 +1,4 @@
-// Questions and answers for the pricing page, Ask Oasis chips and FAQPage schema. Answers come only from
+// Questions and answers for the pricing page, its question chips and FAQPage schema. Answers come only from
 // the founders' Blue_Oasis_Services_and_Packages.md (1 December 2026) and Blue_Oasis_Website_Build.md.
 
 export type Faq = { id: string; question: string; answer: string };
