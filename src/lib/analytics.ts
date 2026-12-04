@@ -77,7 +77,20 @@ export function disableAnalytics() {
   }
 }
 
+/**
+ * GA4 reads event parameters named source, medium, campaign, term, content and
+ * campaign_id as traffic-source (campaign) data, so sending { source: "hero" }
+ * overwrites where the visitor really came from (it showed up as "hero / (not set)").
+ * Any such key is renamed here (source becomes cta_location, others get a cta_ prefix).
+ */
+const RESERVED_PARAMS = new Set(["source", "medium", "campaign", "term", "content", "campaign_id"]);
+
 export function track(event: AnalyticsEvent, props: Record<string, string | number | boolean> = {}) {
   if (!active || typeof window === "undefined" || !window.gtag) return;
-  window.gtag("event", event, props);
+  const safe: Record<string, string | number | boolean> = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (!RESERVED_PARAMS.has(key)) safe[key] = value;
+    else safe[key === "source" ? "cta_location" : `cta_${key}`] = value;
+  }
+  window.gtag("event", event, safe);
 }

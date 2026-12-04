@@ -113,7 +113,7 @@ export function ContactForm({ title, intro }: { title: string; intro: string }) 
 
   useEffect(() => {
     if (state.status !== "idle") statusRef.current?.focus();
-    if (state.status === "sent") track("enquiry_sent", { source: "contact-form" });
+    if (state.status === "sent") track("enquiry_sent", { cta_location: "contact-form" });
   }, [state]);
 
   const errorList = state.status === "invalid" ? (Object.entries(state.errors) as [EnquiryField, string][]) : [];

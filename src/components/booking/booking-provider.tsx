@@ -47,7 +47,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const open = useCallback((req: BookingRequest) => {
     setRequest(req);
     setIsOpen(true);
-    track("booking_opened", { source: req.source, package: req.packageName ?? "" });
+    track("booking_opened", { cta_location: req.source, package: req.packageName ?? "" });
     dialogRef.current?.showModal();
   }, []);
 

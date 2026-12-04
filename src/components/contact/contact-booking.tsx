@@ -38,7 +38,7 @@ export function ContactBooking() {
           className="shrink-0"
           onClick={() => {
             setShown(true);
-            track("booking_opened", { source: "contact-page", package: "" });
+            track("booking_opened", { cta_location: "contact-page", package: "" });
           }}
         >
           {copy.bookingShow}

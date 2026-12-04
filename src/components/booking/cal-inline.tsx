@@ -49,7 +49,7 @@ export function CalInline({ namespace, source, packageName, className = "" }: Pr
         setStatus("failed");
       } else if ((type === "bookingSuccessfulV2" || type === "bookingSuccessful") && !booked) {
         booked = true;
-        track("booking_completed", { source, package: packageName ?? "" });
+        track("booking_completed", { cta_location: source, package: packageName ?? "" });
       }
     });
 
