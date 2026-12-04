@@ -13,7 +13,7 @@ import { CUSTOM, GETTING_STARTED, PRICING } from "@/content/pricing";
 import { toneClass, toneFor } from "@/lib/tones";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Digital marketing services for small businesses",
   description: copy.metaDescription,
   alternates: { canonical: "/services" },
 };

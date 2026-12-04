@@ -11,7 +11,7 @@ import { PRICING_PAGE as copy } from "@/content/pages";
 import { PRICING } from "@/content/pricing";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing: digital marketing packages for small businesses",
   description: copy.metaDescription,
   alternates: { canonical: "/pricing" },
 };

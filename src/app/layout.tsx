@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s · Blue Oasis",
   },
   description:
-    "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative.",
+    "Blue Oasis is a digital growth agency helping small businesses in the US, UK, Nigeria and beyond turn attention into revenue with strategy, data, AI and premium creative.",
   applicationName: "Blue Oasis",
   openGraph: {
     type: "website",
