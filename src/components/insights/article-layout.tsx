@@ -3,9 +3,7 @@ import { Container, Eyebrow } from "@/components/ui/layout";
 import type { InsightPost } from "@/content/insights";
 
 /**
- * Template for an Insights article page, ready for the first real post.
- * Usage: create src/app/insights/[slug]/page.tsx that finds the post in
- * POSTS and renders <ArticleLayout post={post}>{body}</ArticleLayout>.
+ * Insights article page layout, used by src/app/insights/[slug]/page.tsx.
  */
 export function ArticleLayout({ post, children }: { post: InsightPost; children: ReactNode }) {
   const date = new Date(`${post.published}T00:00:00Z`);
@@ -30,7 +28,7 @@ export function ArticleLayout({ post, children }: { post: InsightPost; children:
             </p>
           </Container>
         </header>
-        <Container className="max-w-3xl pb-16 text-lg leading-relaxed [&_h2]:mt-10 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-heading [&_p]:mt-5 [&_a]:text-link [&_a]:underline">
+        <Container className="max-w-3xl pb-16 text-lg leading-relaxed [&_h2]:mt-10 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-heading [&_p]:mt-5 [&_a:not([class])]:text-link [&_a:not([class])]:underline [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-2 [&_strong]:text-heading [&_table]:mt-6 [&_table]:w-full [&_table]:text-base [&_th]:border-b [&_th]:border-line [&_th]:py-2 [&_th]:pr-4 [&_th]:text-left [&_th]:font-semibold [&_th]:text-heading [&_td]:border-b [&_td]:border-line [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top">
           {children}
         </Container>
       </article>
