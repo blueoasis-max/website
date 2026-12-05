@@ -10,6 +10,7 @@ import { FOLLOW_UP } from "@/content/follow-up";
 import { AUTOMATION_CHANNELS, AUTOMATION_FIT } from "@/content/offers";
 import { SERVICES_PAGE as copy } from "@/content/pages";
 import { CUSTOM, GETTING_STARTED, PRICING } from "@/content/pricing";
+import { SERVICE_PAGES, serviceFor } from "@/content/service-pages";
 import { toneClass, toneFor } from "@/lib/tones";
 
 export const metadata: Metadata = {
@@ -56,6 +57,18 @@ export default function ServicesPage() {
         <div className="mt-10">
           <ServicesSwitcher />
         </div>
+        <nav aria-labelledby="service-pages-title" className="mt-12 border-t border-line pt-8">
+          <h3 id="service-pages-title" className="font-heading text-lg font-semibold text-heading">
+            Explore each service
+          </h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICE_PAGES.map((p) => (
+              <li key={p.slug}>
+                <TextLink href={`/services/${p.slug}`}>{serviceFor(p).name}</TextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="mt-10 text-sm text-muted">All prices are in US dollars. {PRICING.disclaimer}</p>
       </Section>
 

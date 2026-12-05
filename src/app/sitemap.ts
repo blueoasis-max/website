@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "@/content/insights";
+import { SERVICE_PAGES } from "@/content/service-pages";
 import { readLegalDoc } from "@/lib/legal-doc";
 
 const SITE = "https://blueoasis.me";
@@ -9,7 +10,7 @@ const SITE = "https://blueoasis.me";
  * /insights (until the first real post), and /lab/* (internal).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/services", "/pricing", "/about", "/contact"];
+  const pages = ["", "/services", ...SERVICE_PAGES.map((p) => `/services/${p.slug}`), "/pricing", "/about", "/contact"];
   if (!readLegalDoc("privacy-policy.md").hasTbd) pages.push("/privacy");
   if (!readLegalDoc("terms.md").hasTbd) pages.push("/terms");
   return [

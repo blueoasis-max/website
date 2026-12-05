@@ -5,6 +5,7 @@ import { BookCallButton } from "@/components/booking/book-call-button";
 import { TextLink } from "@/components/ui/text-link";
 import { SERVICES_PAGE as copy } from "@/content/pages";
 import { CUSTOM, formatPackagePrice, SERVICE_TABS, SERVICES } from "@/content/pricing";
+import { servicePageForId } from "@/content/service-pages";
 import { toneClass, toneFor } from "@/lib/tones";
 import { useHashTab } from "@/lib/use-hash-tab";
 import { ServiceIllustration, type Area } from "./service-illustration";
@@ -93,6 +94,9 @@ export function ServicesSwitcher() {
               Book a call to get started
             </BookCallButton>
             <TextLink href={`/pricing#${tab.id}`}>{copy.seePackages}</TextLink>
+            {servicePageForId(tab.id) ? (
+              <TextLink href={`/services/${servicePageForId(tab.id)!.slug}`}>More about {tab.shortName.toLowerCase()}</TextLink>
+            ) : null}
           </div>
         </div>
       </div>
