@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
       { source: "/case-studies", destination: "/", permanent: false },
     ];
   },
+  // The AI Growth Audit is a self-contained page in public/audit (its own design, no site header).
+  async rewrites() {
+    return { beforeFiles: [{ source: "/audit", destination: "/audit/index.html" }] };
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
