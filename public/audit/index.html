@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Growth Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sharp, honest growth partner at night: calm, premium, plain words.
+   IDEA: a night oasis. Leads are water; the pool on the horizon glows brighter as leaks are sealed.
+   PICTURE: glowing oasis horizon under a star field, the quiz in a glass card, live enquiry chips drifting.
+   COLOUR and TYPE: night navy #050f22 to #0b1f3f, Oasis Blue #004aad, one cyan glow #2ec4d6, mist text; Montserrat 800 headlines, Inter text.
+   LAYOUT: hero = headline left, quiz card right (stacked on phones); then demo, proof, founder, FAQ, final call. */
+:root{color-scheme:dark;--night:#050f22;--navy:#0b1f3f;--blue:#004aad;--sky:#4f93ff;--cyan:#2ec4d6;--mist:#e8f0fa;--dim:#9fb3d1;--line:rgba(232,240,250,.14);--glass:rgba(11,31,63,.58)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--mist);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.06;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;white-space:nowrap}
+.pill.cy{background:var(--cyan);color:var(--night)}
+.pill.cy:hover{filter:brightness(1.08)}
+.pill.gh{border:1px solid var(--line);color:var(--mist);background:rgba(232,240,250,.04)}
+.src{font-size:12.5px;color:var(--dim)}
+.src a{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,18px)}
+.logo{font:800 19px Montserrat,sans-serif;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:2px}
+.logo i{display:inline-block;width:.9em;height:.9em;border:3px solid var(--cyan);border-radius:50%;margin:0 2px;transform:translateY(1px)}
+.nav .pill{min-height:42px;padding:10px 18px;font-size:14px}
+
+.hero{--g:.55;position:relative;min-height:min(100svh,920px);display:flex;align-items:center;overflow:hidden;padding-top:96px;background:radial-gradient(120% 80% at 50% 0%,#0d2a55 0%,var(--navy) 35%,var(--night) 75%)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.12}}
+.pool{position:absolute;left:50%;bottom:-36vh;width:min(1500px,170vw);height:48vh;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:calc(.35 + var(--g)*.65);transition:opacity 1.2s ease;background:radial-gradient(closest-side,rgba(120,230,245,.75),rgba(46,196,214,.55) 25%,rgba(0,74,173,.55) 50%,rgba(0,74,173,.15) 68%,transparent 72%)}
+.hero::after{content:"";position:absolute;left:50%;bottom:6vh;width:min(900px,110vw);height:20vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(46,196,214,.28),transparent);filter:blur(30px);opacity:var(--g);transition:opacity 1.2s;pointer-events:none}
+.rim{position:absolute;left:50%;bottom:calc(12vh - 2px);width:min(1100px,130vw);height:4px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(90deg,transparent,var(--cyan) 30%,#bff6ff 50%,var(--cyan) 70%,transparent);filter:blur(1px);opacity:calc(.3 + var(--g)*.7);transition:opacity 1.2s;box-shadow:0 0 40px 8px rgba(46,196,214,.45)}
+.ripple{position:absolute;left:50%;bottom:0;width:min(1100px,130vw);height:12vh;transform:translateX(-50%);pointer-events:none;opacity:calc(.25 + var(--g)*.5);background:repeating-linear-gradient(180deg,rgba(191,246,255,.18) 0 1px,transparent 1px 14px);-webkit-mask:radial-gradient(60% 100% at 50% 0%,#000,transparent 70%);mask:radial-gradient(60% 100% at 50% 0%,#000,transparent 70%);animation:rip 6s linear infinite}
+@keyframes rip{to{background-position:0 28px}}
+.hgrid{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 max(5vw,18px) 9vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--cyan)}
+.lede{font-size:18px;color:#c6d5ea;max-width:46ch;margin:20px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--dim)}
+.trust b{color:var(--mist);font-weight:600}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(11,31,63,.7);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:drift 7s ease-in-out infinite}
+.chip b{display:block;font-weight:600;font-size:13.5px}
+.chip small{color:var(--dim)}
+.chip .d{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none}
+.cwrap{position:relative}.c1{left:-120px;top:24%;animation-delay:-1s}.c2{right:-26px;top:-28px;animation-delay:-3s}.c3{right:24px;bottom:-30px;animation-delay:-5s}
+.card{z-index:2}.chip{z-index:4}
+@keyframes drift{50%{transform:translateY(-10px)}}
+@media(max-width:1180px){.c1{display:none}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;padding-bottom:12vh}.c2{right:12px;top:-24px}.c3{right:12px;bottom:-28px}}
+@media(max-width:480px){.chip{display:none}}
+</style>
+<header class="hero" id="top">
+  <nav class="nav"><a class="logo" href="/" aria-label="Blue Oasis home">BLUE <i></i>ASIS</a><a class="pill gh" href="/contact">Book a call</a></nav>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="pool" aria-hidden="true"></div><div class="rim" aria-hidden="true"></div><div class="ripple" aria-hidden="true"></div>
+
+  <div class="hgrid">
+    <div>
+      <h1>Find where your <span id="hNoun" style="color:inherit">business</span> is <span id="hLeak">leaking leads.</span></h1>
+      <p class="lede">Five quick questions. See your score straight away, then get the three fixes that would bring you the most booked customers.</p>
+      <div class="trust"><span><b>2 minutes</b></span><span><b>Free</b>, no card</span><span>For owners of <b>2–10 person</b> businesses</span></div>
+    </div>
+
+<style>
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.drops{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.drops svg{width:18px;height:22px}
+.drops path{fill:transparent;stroke:var(--dim);stroke-width:1.6;transition:fill .3s,stroke .3s}
+.drops .on path{fill:var(--cyan);stroke:var(--cyan)}
+.drops span{margin-left:auto;font-size:13px;color:var(--dim)}
+.area{font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:6px}
+.q{font-size:clamp(21px,2.4vw,26px);font-weight:700;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(232,240,250,.04);color:var(--mist);transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(46,196,214,.6)}
+.opt[aria-pressed=true]{border-color:var(--cyan);background:rgba(46,196,214,.14)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-content:center;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--dim)}
+.opt[aria-pressed=true] .k{background:var(--cyan);color:var(--night);border-color:var(--cyan)}
+.insight{min-height:3.2em;margin-top:14px;font-size:14.5px;color:#c6d5ea;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.insight.show{opacity:1;transform:none}
+.insight .src{display:block;margin-top:2px}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{min-height:64px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(232,240,250,.04);color:var(--mist);text-align:left;font-weight:600;transition:border-color .2s,background .2s}
+.seg small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:2px}
+.seg:hover,.seg[aria-pressed=true]{border-color:var(--cyan);background:rgba(46,196,214,.12)}
+@media(max-width:380px){.segs{grid-template-columns:1fr}}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.link{background:none;border:0;color:var(--dim);padding:10px 0;min-height:44px}
+.link:disabled{opacity:.35;cursor:default}
+</style>
+    <div class="cwrap">
+      <div class="chip c1" aria-hidden="true"><span class="d"></span><span><b id="ch1b">New enquiry</b><small id="ch1s">11:04 pm · website chat</small></span></div>
+      <div class="chip c2" aria-hidden="true"><span class="d"></span><span><b id="ch2b">Replied in 8 seconds</b><small id="ch2s">AI assistant</small></span></div>
+      <div class="chip c3" aria-hidden="true"><span class="d"></span><span><b id="ch3b">Call booked</b><small id="ch3s">Tue 10:00 · while you slept</small></span></div>
+    <section class="card" id="card" aria-live="polite">
+      <div id="pick">
+        <div class="area">Takes 2 minutes · 5 questions</div>
+        <h2 class="q">First, what kind of business do you run?</h2>
+        <div class="segs" id="segs"></div>
+      </div>
+      <div id="quiz" hidden>
+        <div class="drops" id="drops"></div>
+        <div class="area" id="area"></div>
+        <h2 class="q" id="q"></h2>
+        <div class="opts" id="opts"></div>
+        <p class="insight" id="insight"></p>
+        <div class="qnav"><button class="link" id="back" type="button">← Back</button><span class="src">Your answers stay on this page</span></div>
+      </div>
+
+<style>
+.res{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center}
+.dial{position:relative;width:132px;height:132px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial b{font:800 40px/1 Montserrat,sans-serif}
+.dial small{font-size:12px;color:var(--dim)}
+.bandn{font:700 20px Montserrat,sans-serif}
+.leak{margin-top:18px;padding:16px;border-radius:16px;background:rgba(46,196,214,.08);border:1px solid rgba(46,196,214,.3)}
+.leak small{color:var(--cyan);font-weight:600}
+.leak h3{font-size:18px;margin:4px 0 6px}
+.leak p{margin:0;font-size:14.5px;color:#c6d5ea}
+.gate{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.from{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.from img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
+.from p{margin:0;font-size:14.5px;color:#c6d5ea}
+.from b{color:var(--mist)}
+form{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+input{font:inherit;font-size:16px;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,15,34,.6);color:var(--mist);width:100%}
+input::placeholder{color:#7f93b3}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim)}
+.ok input{width:18px;min-height:18px;height:18px;margin-top:2px;accent-color:var(--cyan)}
+.err{font-size:13.5px;color:#ff9b8a;min-height:1.2em}
+.note{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+.fix{padding:14px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{border-top:0}
+.fix h3{font-size:17px;margin-bottom:4px}
+.fix p{margin:0;font-size:14.5px;color:#c6d5ea}
+.fix em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--cyan)}
+.steps3{margin:14px 0 0;padding-left:20px;color:#c6d5ea;font-size:14.5px}
+.steps3 li{margin:4px 0}
+@media(max-width:420px){.res{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+      <div id="result" hidden>
+        <div class="res">
+          <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(232,240,250,.12)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#004aad"/><stop offset="1" stop-color="#2ec4d6"/></linearGradient></defs></svg>
+            <div class="n"><b id="score">0</b><small>out of 100</small></div></div>
+          <div><div class="bandn" id="bandn"></div><p style="margin:6px 0 0;font-size:14.5px;color:#c6d5ea" id="bandd"></p></div>
+        </div>
+        <div class="leak"><small>Your biggest leak</small><h3 id="leakT"></h3><p id="leakP"></p></div>
+        <div class="gate" id="gate">
+          <div class="from"><img src="wisdom.jpg" alt="Wisdom Olotu, founder of Blue Oasis" width="52" height="52"><p><b>Get all 3 fixes and your 3-step plan<span id="forNoun"></span>.</b> Wisdom Olotu, Founder, will send them to your inbox.</p></div>
+          <form id="form" novalidate>
+            <div class="two"><input id="fname" autocomplete="given-name" placeholder="First name" aria-label="First name"><input id="email" type="email" autocomplete="email" placeholder="Work email" aria-label="Work email"></div>
+            <input id="biz" placeholder="What does your business do?" aria-label="Type of business" hidden>
+            <label class="ok"><input type="checkbox" id="okc"> Send me my plan and a few short emails with practical AI growth tips. Unsubscribe any time.</label>
+            <div class="err" id="err"></div>
+            <button class="pill cy" type="submit">Send me my full plan</button>
+          </form>
+          <p class="note" id="sendnote">We’ll only use your email to send your plan and a few follow-ups. <a href="/privacy" style="color:inherit">Privacy</a>.</p>
+        </div>
+      </div>
+
+      <div id="full" hidden>
+        <h2 class="q" id="fullT" style="margin-bottom:6px"></h2>
+        <p class="src" id="sentmsg" role="status" style="margin:0 0 8px;color:#9fe3ec"></p>
+        <p class="src" style="margin:0 0 6px">Score <b id="fscore" style="color:var(--mist)"></b> · your three biggest fixes</p>
+        <div id="fixes"></div>
+        <h3 style="font-size:17px;margin-top:10px">Your 3-step plan</h3>
+        <ol class="steps3" id="plan"></ol>
+        <a class="pill cy" style="margin-top:18px;width:100%" href="/contact">Book a free strategy call</a>
+        <p class="note">30 minutes, free. You leave with a 3-step AI plan for your business either way.</p>
+      </div>
+    </section>
+    </div>
+  </div>
+</header>
+
+<style>
+.how{background:var(--night);padding-top:clamp(40px,5vw,72px)}
+.how h2,.why h2,.founder h2,.faq h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:20ch}
+.sub{color:#c6d5ea;max-width:56ch;margin:14px 0 0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+.st{position:relative;padding:20px;border-radius:20px;background:linear-gradient(180deg,rgba(11,31,63,.9),rgba(5,15,34,.9));border:1px solid var(--line);opacity:.25;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.st.in{opacity:1;transform:none}
+.st:nth-child(2){transition-delay:.15s}.st:nth-child(3){transition-delay:.3s}.st:nth-child(4){transition-delay:.45s}
+.st .t{font-size:12.5px;color:var(--cyan);font-weight:600}
+.st h3{font-size:18px;margin:6px 0 12px}
+.bub{font-size:13.5px;padding:10px 12px;border-radius:14px;background:rgba(232,240,250,.07);margin-top:8px;max-width:95%}
+.bub.me{background:var(--blue);margin-left:auto}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(46,196,214,.18);color:var(--cyan);font-weight:600}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="how band"><div class="wrap">
+  <h2>What fixing the biggest leak looks like</h2>
+  <p class="sub">Most owners lose leads in the gap between someone asking and someone answering. Here's the same enquiry, handled while you sleep.</p>
+  <div class="flow" id="flow">
+    <div class="st"><span class="t" id="t1">11:04 pm</span><h3 id="d1h">A lead asks a question</h3><div class="bub" id="d1">Hi, can you fit me in this week? Do you take card payments?</div></div>
+    <div class="st"><span class="t" id="t2">11:04 pm · 8 seconds later</span><h3>Your AI assistant replies</h3><div class="bub me" id="d2">Yes to both! I have Tuesday 10:00 or Thursday 3pm. Which suits you?</div></div>
+    <div class="st"><span class="t" id="t3">11:05 pm</span><h3>They book themselves</h3><div class="bub" id="d3">Tuesday 10 please</div><div class="bub me" id="d4">Booked ✓ You'll get a reminder.</div></div>
+    <div class="st"><span class="t">7:30 am</span><h3>You wake up to a booking</h3><div class="row"><span id="d5">Amara N.</span><span class="tag">Booked</span></div><div class="row"><span>Source</span><span id="d6">Website chat</span></div><div class="row"><span>Notes</span><span id="d7">Card payment</span></div></div>
+  </div>
+  <p class="src" style="margin-top:14px">Example conversation; names are made up.</p>
+</div></section>
+
+<style>
+.why{background:linear-gradient(180deg,var(--night),var(--navy))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.stat{padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(5,15,34,.5)}
+.stat b{display:block;font:800 clamp(44px,5vw,60px)/1 Montserrat,sans-serif;color:var(--cyan)}
+.stat p{margin:12px 0 10px;color:#c6d5ea}
+.blabel{font-size:14px;color:var(--dim);margin:56px 0 14px}
+.brands{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.brands p{font-size:14px;color:var(--dim);margin:0 0 14px}
+.track{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite}
+.track span{font:700 18px Montserrat,sans-serif;color:#c6d5ea;white-space:nowrap;opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="why band"><div class="wrap">
+  <h2>Why speed and follow-up decide who wins the customer</h2>
+  <div class="stats">
+    <div class="stat"><b>3%</b><p>of teams respond to new leads within 5 minutes.</p><span class="src">Source: <a href="https://neilpatel.com/marketing-stats/response-time-new-leads/">Neil Patel</a></span></div>
+    <div class="stat"><b>~21×</b><p>more likely to qualify a lead when you respond within 5 minutes instead of 30.</p><span class="src">Source: <a href="https://callingly.com/blog/state-of-speed-to-lead">Callingly</a></span></div>
+    <div class="stat"><b>37.8%</b><p>of calls to small businesses reach a live person.</p><span class="src">Source: <a href="https://dev.to/connor_gallic/how-to-stop-missing-business-calls-7-fixes-that-actually-work-38k1">411 Locals, via dev.to</a></span></div>
+  </div>
+  <p class="blabel">Brands we've worked with</p><div class="brands"><div class="track" id="track"></div></div>
+</div></section>
+
+<style>
+.founder{background:var(--navy)}
+.fgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 0 1px rgba(232,240,250,.15);background:linear-gradient(180deg,transparent 60%,rgba(5,15,34,.55))}
+.ph span{position:absolute;left:16px;bottom:14px;z-index:1;font-size:14px}
+.ph span b{display:block;font:700 17px Montserrat,sans-serif}
+.founder p{color:#c6d5ea;max-width:58ch}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vals span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mist)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}.ph{max-width:300px}}
+</style>
+<section class="founder band"><div class="wrap fgrid">
+  <div class="ph"><img src="wisdom.jpg" alt="Wisdom Olotu, founder of Blue Oasis" width="480" height="480" loading="lazy"><span><b>Wisdom Olotu</b>Founder, Blue Oasis</span></div>
+  <div>
+    <h2>The audit comes from a real team, not a bot</h2>
+    <p>Blue Oasis is a growth agency based in Lagos. We help small businesses in the US, UK, Canada, Europe, the UAE, Singapore and Nigeria get more booked customers with AI automation and websites built to convert.</p>
+    <p>Every project starts with strategy, and we report in leads, bookings and revenue, not likes.</p>
+    <div class="vals"><span>Strategy first</span><span>Reporting in the open</span><span>Your time zone</span></div>
+  </div>
+</div></section>
+
+<style>
+.faq{background:linear-gradient(180deg,var(--navy),var(--night))}
+.qa{max-width:760px;margin-top:28px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:#c6d5ea}
+.end{text-align:center;margin-top:72px}
+.end h2{margin:0 auto;max-width:18ch}
+.end .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.foot{padding:28px max(5vw,18px);text-align:center;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+</style>
+<section class="faq band"><div class="wrap">
+  <h2>Questions owners ask</h2>
+  <div class="qa">
+    <details><summary>Is it really free?</summary><p>Yes. The audit, your score and your plan are free. No card, no catch.</p></details>
+    <details><summary>How long does it take?</summary><p>About two minutes: five questions, one tap each.</p></details>
+    <details><summary>What happens to my email?</summary><p>We send your full plan and a few short emails with practical tips over the next two weeks. You can unsubscribe in one click, and we never sell or share your details.</p></details>
+    <details><summary>Do I have to buy anything?</summary><p>No. Many owners use the plan to fix things themselves. If you want help, you can book a free strategy call.</p></details>
+  </div>
+  <div class="end"><h2>Seal your leaks before your next enquiry comes in</h2><div class="acts"><a class="pill cy" href="#top">Take the audit</a><a class="pill gh" href="/contact">Book a free strategy call</a></div></div>
+</div></section>
+<footer class="foot">Blue Oasis · Lagos, Nigeria · <a href="https://blueoasis.me">blueoasis.me</a> · blueoasis@blueoasis.me</footer>
+
+<script>
+{
+const SEG={
+ salon:{label:'Salon, spa or barber',sub:'Hair, beauty, nails, wellness',noun:'salon',leak:'leaking bookings.',enq:'booking request',lead:'client',cust:'clients',book:'appointment',abk:'an appointment',admin:'reminders, rescheduling and payments',
+  chips:[['New booking request','11:04 pm · Instagram DM'],['Replied in 8 seconds','AI assistant'],['Appointment booked','Sat 10:00 · while you slept']],
+  demo:{h:'A client asks to book',t1:'11:04 pm',q:'Hi, can you fit me in for braids this Saturday?',a:'Yes! I have 10:00 or 2:30 on Saturday. Which suits you?',b:'10 please',c:'Booked ✓ You’ll get a reminder on Friday.',n:'Tolu A.',src:'Instagram DM',note:'Braids, Saturday'},
+  stat:['37% of calls to salons and spas go unanswered.','Zenoti','https://www.zenoti.com/en-uk/thecheckin/how-track-salon-call-conversion-rate']},
+ clinic:{label:'Clinic or dental practice',sub:'Medical, dental, physio, aesthetics',noun:'clinic',leak:'losing patients.',enq:'patient enquiry',lead:'patient',cust:'patients',book:'appointment',abk:'an appointment',admin:'reminders, intake forms and records',
+  chips:[['New patient enquiry','9:47 pm · website'],['Replied in 8 seconds','AI assistant'],['Check-up booked','Thu 9:30 · before you opened']],
+  demo:{h:'A new patient asks',t1:'9:47 pm',q:'Hi, do you have a check-up slot this week? I’m a new patient.',a:'Welcome! Thursday 9:30 or Friday 4pm are free. Which works?',b:'Thursday please',c:'Booked ✓ Your intake form is on its way.',n:'Daniel O.',src:'Website chat',note:'New patient, check-up'}},
+ shortlet:{label:'Shortlet, hotel or rental',sub:'Apartments, guesthouses, Airbnb',noun:'shortlet',leak:'losing guests.',enq:'guest enquiry',lead:'guest',cust:'guests',book:'stay',abk:'a stay',admin:'check-in codes, cleaning schedules and payments',
+  chips:[['Guest can’t get the door code','2:10 am · WhatsApp'],['Code sent in 8 seconds','AI assistant'],['Weekend booked and paid','Fri to Sun · while you slept']],
+  demo:{h:'A guest asks late at night',t1:'11:04 pm',q:'Hi, is the 2-bed free this weekend? Can I pay by card?',a:'Yes, it’s free Friday to Sunday and card works. Here’s your booking link.',b:'Booked and paid',c:'Thank you ✓ Your check-in code arrives on Friday.',n:'Kemi B.',src:'WhatsApp',note:'2 nights, paid'}},
+ restaurant:{label:'Restaurant, café or bar',sub:'Dine-in, takeaway, events',noun:'restaurant',leak:'losing reservations.',enq:'reservation request',lead:'diner',cust:'diners',book:'table',abk:'a table',admin:'reservations, confirmations and orders',
+  chips:[['Table request','10:58 pm · Instagram'],['Replied in 8 seconds','AI assistant'],['Table for 4 booked','Fri 8pm · while you closed up']],
+  demo:{h:'A diner asks for a table',t1:'10:58 pm',q:'Hi, can I get a table for 4 on Friday at 8?',a:'Yes! 8pm on Friday for 4 is free. Shall I book it?',b:'Yes please',c:'Booked ✓ See you Friday at 8.',n:'Sam K.',src:'Instagram DM',note:'Table for 4, Fri 8pm'}},
+ trades:{label:'Trades or home services',sub:'Plumbing, cleaning, repairs, installs',noun:'business',leak:'losing jobs.',enq:'job enquiry',lead:'customer',cust:'customers',book:'visit',abk:'a visit',admin:'quotes, invoices and scheduling',
+  chips:[['Urgent job enquiry','10:32 pm · website'],['Replied in 8 seconds','AI assistant'],['Visit booked','Tomorrow 9 to 11am']],
+  demo:{h:'A customer needs a job done',t1:'10:32 pm',q:'My boiler stopped working. Can someone come tomorrow?',a:'Sorry to hear that! A technician can come 9 to 11am tomorrow. Shall I book it?',b:'Yes, book it',c:'Booked ✓ You’ll get a text when they’re on the way.',n:'Grace M.',src:'Website chat',note:'Boiler repair'}},
+ other:{label:'Another kind of business',sub:'Agencies, shops, coaching, more',noun:'business',leak:'leaking leads.',enq:'enquiry',lead:'lead',cust:'customers',book:'call',abk:'a call',admin:'invoices, reminders and data entry',
+  chips:[['New enquiry','11:04 pm · website chat'],['Replied in 8 seconds','AI assistant'],['Call booked','Tue 10:00 · while you slept']],
+  demo:{h:'A lead asks a question',t1:'11:04 pm',q:'Hi, can you fit me in this week? Do you take card payments?',a:'Yes to both! I have Tuesday 10:00 or Thursday 3pm. Which suits you?',b:'Tuesday 10 please',c:'Booked ✓ You’ll get a reminder.',n:'Amara N.',src:'Website chat',note:'Card payment'}}
+};
+let S=null;
+const t=(str)=>str.replace(/\{(\w+)\}/g,(m,k)=>S&&S[k]!==undefined?S[k]:m);
+const QT=[
+ {a:'speed',area:'Response speed',q:'How fast does a new {enq} get an answer, including at night and weekends?',o:['Within minutes, any time of day','Within an hour, in working hours','Same day, but nights and weekends wait','The next day or later'],i:'Only 3% of teams respond to new leads within 5 minutes.',s:['Neil Patel','https://neilpatel.com/marketing-stats/response-time-new-leads/']},
+ {a:'follow',area:'Follow-up',q:'If a {lead} doesn’t book straight away, what happens next?',o:['We follow up automatically, more than once','Someone follows up by hand','Only if someone remembers','Nothing. They’re gone'],i:'A {lead} who doesn’t book straight away often just needs a reminder at the right moment.'},
+ {a:'booking',area:'Booking',q:'How do {cust} book {abk} with you?',o:['They book online, any time','They message or fill a form, and we reply','Back and forth by phone, WhatsApp or DM','There’s no clear way to book'],i:'Only 37.8% of calls to small businesses reach a live person.',s:['411 Locals, via dev.to','https://dev.to/connor_gallic/how-to-stop-missing-business-calls-7-fixes-that-actually-work-38k1']},
+ {a:'web',area:'Website',q:'How does your website work on a phone?',o:['Fast, clear, with an obvious next step','It works, but it looks dated','It’s slow or confusing','We don’t have a website'],i:'Your website is usually the first place {cust} check after seeing your post or ad.'},
+ {a:'admin',area:'Repetitive tasks',q:'How many hours a week go on admin like {admin}?',o:['Under 2 hours','2 to 5 hours','6 to 10 hours','More than 10 hours'],i:'54% of small business owners manage their marketing on their own.',s:['BrightLocal','https://www.brightlocal.com/research/smb-m']}
+];
+const FIX={
+ speed:{t:'Answer every {enq} in seconds, day or night',s:'A slow or missed reply hands the {lead} to whoever answers first.',p:'An AI assistant on your website, Instagram and WhatsApp replies straight away, answers common questions and books the {book}, even at 11pm.',v:'AI automation'},
+ follow:{t:'Put follow-up on autopilot',s:'{cust} who don’t book straight away are slipping away without a second touch.',p:'Every {lead} goes into one simple list and gets a few friendly, well-timed reminders until they book or say no. Nobody has to remember.',v:'AI automation'},
+ booking:{t:'Let {cust} book themselves',s:'Back-and-forth messages lose people who were ready to book.',p:'One booking link on your site, bio and messages, with automatic reminders that cut no-shows. Fewer messages, more booked {book}s.',v:'AI automation'},
+ web:{t:'Turn your website into a booking machine',s:'{cust} arrive from your posts and leave without a clear next step.',p:'A fast, mobile-first site with one obvious action on every page, built to turn visitors into booked {book}s, not just to look good.',v:'AI web design'},
+ admin:{t:'Hand repetitive admin to AI',s:'Hours of admin every week are hours not spent on paying work.',p:'{admin} can run on their own, giving you time back every week.',v:'AI automation'}
+};
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const ans=new Array(QT.length).fill(null);let i=0,timer=0;
+const $=id=>document.getElementById(id),hero=$('top');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drop='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1.5C9 1.5 2 9.6 2 14a7 7 0 0 0 14 0C16 9.6 9 1.5 9 1.5Z"/></svg>';
+
+$('segs').innerHTML=Object.keys(SEG).map(k=>'<button class="seg" type="button" data-s="'+k+'" aria-pressed="false">'+esc(SEG[k].label)+'<small>'+esc(SEG[k].sub)+'</small></button>').join('');
+$('segs').addEventListener('click',e=>{const b=e.target.closest('.seg');if(b)choose(b.dataset.s)});
+function choose(k){
+ S=SEG[k];S.key=k;
+ [...$('segs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ $('hNoun').textContent=S.noun;$('hLeak').textContent=S.leak;
+ S.chips.forEach((c,n)=>{$('ch'+(n+1)+'b').textContent=c[0];$('ch'+(n+1)+'s').textContent=c[1]});
+ const d=S.demo;$('d1h').textContent=d.h;$('t1').textContent=d.t1;$('t2').textContent=d.t1+' · 8 seconds later';$('t3').textContent='A minute later';
+ $('d1').textContent=d.q;$('d2').textContent=d.a;$('d3').textContent=d.b;$('d4').textContent=d.c;$('d5').textContent=d.n;$('d6').textContent=d.src;$('d7').textContent=d.note;
+ $('forNoun').textContent=k==='other'?'':' for your '+S.noun;$('biz').hidden=k!=='other';
+ setTimeout(()=>{$('pick').hidden=true;$('quiz').hidden=false;i=0;show()},k&&!$('pick').hidden?260:0);
+}
+function glow(){const done=ans.filter(v=>v!==null);const avg=done.length?done.reduce((s,k)=>s+(3-k),0)/(done.length*3):.5;hero.style.setProperty('--g',(.15+avg*.85).toFixed(2))}
+function show(){
+ const x=QT[i];
+ $('drops').innerHTML=QT.map((_,k)=>'<span class="'+(ans[k]!==null&&k<=i?'on':'')+'" style="display:inline-flex">'+drop+'</span>').join('')+'<span>Question '+(i+1)+' of '+QT.length+'</span>';
+ $('area').textContent=x.area;$('q').textContent=t(x.q);
+ $('opts').innerHTML=x.o.map((o,k)=>'<button class="opt" type="button" data-k="'+k+'" aria-pressed="'+(ans[i]===k)+'"><span class="k">'+'ABCD'[k]+'</span><span>'+esc(t(o))+'</span></button>').join('');
+ const ins=$('insight');ins.classList.remove('show');ins.innerHTML='';
+ $('back').disabled=false;
+}
+$('opts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ ans[i]=+b.dataset.k;glow();
+ [...$('opts').children].forEach(o=>o.setAttribute('aria-pressed',o===b));
+ const x=QT[i],st=(x.a==='booking'&&S.stat)?{i:S.stat[0],s:[S.stat[1],S.stat[2]]}:x,ins=$('insight');
+ ins.innerHTML=esc(t(st.i))+(st.s?'<span class="src">Source: <a href="'+st.s[1]+'">'+esc(st.s[0])+'</a></span>':'');
+ ins.classList.add('show');
+ $('drops').children[i].className='on';
+ clearTimeout(timer);
+ timer=setTimeout(()=>{if(i<QT.length-1){i++;show()}else finish()},1700);
+});
+$('back').addEventListener('click',()=>{clearTimeout(timer);if(i>0){i--;show()}else{$('quiz').hidden=true;$('pick').hidden=false}});
+let R;
+function calc(){
+ const pts=ans.map(k=>3-k),total=Math.round(pts.reduce((a,b)=>a+b,0)/(QT.length*3)*100);
+ const order=QT.map((x,k)=>({a:x.a,v:pts[k]})).sort((p,q)=>p.v-q.v);
+ return {total,order};
+}
+const fx=a=>{const f=FIX[a];return {t:cap(t(f.t)),s:cap(t(f.s)),p:cap(t(f.p)),v:f.v}};
+function band(s){return s<=40?['Leaking leads','Enquiries are slipping away before they turn into '+S.cust+'. The good news: these are quick fixes.']:s<=70?['Solid base, costly gaps','You have the basics in place. A few gaps are still costing you '+S.cust+' every week.']:['Ready to scale','Your foundations are strong. Automation can help you grow without adding staff.']}
+function finish(){
+ R=calc();const [n,d]=band(R.total),top1=fx(R.order[0].a);
+ $('quiz').hidden=true;$('result').hidden=false;
+ $('score').textContent=R.total;$('bandn').textContent=n;$('bandd').textContent=d;
+ $('leakT').textContent=top1.t;$('leakP').textContent=top1.s;
+ const arc=$('arc');arc.style.transition='stroke-dashoffset 1.2s ease';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=(326.7*(1-R.total/100)).toFixed(1)}));
+ if(innerWidth<900)$('card').scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const err=$('err');
+ if(!$('fname').value.trim())return err.textContent='Please add your first name.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()))return err.textContent='Please add a valid email address.';
+ if(!$('okc').checked)return err.textContent='Please tick the box so we can send your plan.';
+ err.textContent='';send();
+});
+const BT={salon:'salon',clinic:'clinic',shortlet:'shortlet',restaurant:'restaurant',trades:'trades business'};
+async function send(){
+ const btn=$('form').querySelector('button'),note=$('sendnote');btn.disabled=true;btn.textContent='Sending…';
+ const top3=R.order.slice(0,3).map(o=>fx(o.a)),biz=$('biz').value.trim();
+ const body={firstName:$('fname').value.trim(),email:$('email').value.trim(),consent:true,segment:S.key,
+  businessType:S.key==='other'?biz:BT[S.key]||'',score:R.total,band:band(R.total)[0],fixes:top3.map(f=>f.t),
+  source:location.search.slice(0,300)};
+ let ok=false;
+ try{const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});ok=r.ok}catch(e){}
+ btn.disabled=false;btn.textContent='Send me my full plan';
+ unlock();
+ $('sentmsg').textContent=ok?'Sent. Your plan is on its way to '+body.email+'.':'We couldn’t email your plan just now, but it’s all here. Book a free call and we’ll walk you through it.';
+}
+function unlock(){
+ const nm=$('fname').value.trim(),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ $('result').hidden=true;$('full').hidden=false;
+ $('fullT').textContent=nm+', here’s your plan';$('fscore').textContent=R.total+'/100';
+ const top3=R.order.slice(0,3).map(o=>fx(o.a));
+ $('fixes').innerHTML=top3.map(f=>'<div class="fix"><h3>'+esc(f.t)+'</h3><p>'+esc(f.p)+'</p><em>'+esc(f.v)+'</em></div>').join('');
+ const who='your '+(S.key==='other'&&$('biz').value.trim()?$('biz').value.trim().toLowerCase():S.noun);
+ $('plan').innerHTML=['This week: '+lc(top3[0].t)+'. It’s the leak costing '+who+' the most.','Next: '+lc(top3[1].t)+', so no '+S.lead+' goes cold.','Then: '+lc(top3[2].t)+', and track it monthly in enquiries and booked '+S.book+'s.'].map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('card').scrollIntoView({block:'start',behavior:'smooth'});
+}
+const st=$('stars');let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+st.innerHTML=Array.from({length:70},()=>'<i style="left:'+(rnd()*100).toFixed(1)+'%;top:'+(rnd()*62).toFixed(1)+'%;animation-delay:-'+(rnd()*4).toFixed(1)+'s;transform:scale('+(.5+rnd()).toFixed(2)+')"></i>').join('');
+const B=['Astra Energy','Nexus Global Shelters','Prince7 YDI','Thinkers Hub Africa','Doxnplay','Gift Card Home','AA Wellness & Spa','A.A Hotel','Aridolf','Eddyliz Printz Xpress'];
+$('track').innerHTML=[...B,...B].map(b=>'<span>'+esc(b)+'</span>').join('');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.st').forEach(s=>s.classList.add('in'));io.disconnect()}}),{threshold:.25});
+io.observe($('flow'));
+glow();
+const h=location.hash.slice(1);if(SEG[h])choose(h);
+}
+</script>
+</body>
+</html>

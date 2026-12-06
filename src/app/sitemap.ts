@@ -10,7 +10,7 @@ const SITE = "https://blueoasis.me";
  * /insights (until the first real post), and /lab/* (internal).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/services", ...SERVICE_PAGES.map((p) => `/services/${p.slug}`), "/pricing", "/about", "/contact"];
+  const pages = ["", "/services", ...SERVICE_PAGES.map((p) => `/services/${p.slug}`), "/pricing", "/about", "/contact", "/audit"];
   if (!readLegalDoc("privacy-policy.md").hasTbd) pages.push("/privacy");
   if (!readLegalDoc("terms.md").hasTbd) pages.push("/terms");
   return [
