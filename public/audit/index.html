@@ -58,12 +58,19 @@ button{font:inherit;cursor:pointer}
 .chip b{display:block;font-weight:600;font-size:13.5px}
 .chip small{color:var(--dim)}
 .chip .d{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none}
-.cwrap{position:relative}.c1{left:-120px;top:24%;animation-delay:-1s}.c2{right:-26px;top:-28px;animation-delay:-3s}.c3{right:24px;bottom:-30px;animation-delay:-5s}
+.cwrap{position:relative}.c1{left:-44px;top:-34px;animation-delay:-1s}.c2{right:-26px;top:-28px;animation-delay:-3s}.c3{right:24px;bottom:-30px;animation-delay:-5s}
 .card{z-index:2}.chip{z-index:4}
 @keyframes drift{50%{transform:translateY(-10px)}}
-@media(max-width:1180px){.c1{display:none}}
+@media(max-width:1180px){.c1{left:12px}}
+@media(max-width:900px){.c1{display:none}}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr;padding-bottom:12vh}.c2{right:12px;top:-24px}.c3{right:12px;bottom:-28px}}
 @media(max-width:480px){.chip{display:none}}
+.hero.done{min-height:0;padding-bottom:6vh}
+.hero.done .hgrid{grid-template-columns:minmax(0,760px);justify-content:center}
+.hero.done .hcopy,.hero.done .chip{display:none}
+.hero.done .gate{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(5,15,34,.35)}
+.hero.done .two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hero.done .gate .pill{width:100%;margin-top:4px}
 </style>
 <header class="hero" id="top">
   <nav class="nav"><a class="logo" href="/" aria-label="Blue Oasis home">BLUE <i></i>ASIS</a><a class="pill gh" href="/contact">Book a call</a></nav>
@@ -71,7 +78,7 @@ button{font:inherit;cursor:pointer}
   <div class="pool" aria-hidden="true"></div><div class="rim" aria-hidden="true"></div><div class="ripple" aria-hidden="true"></div>
 
   <div class="hgrid">
-    <div>
+    <div class="hcopy">
       <h1>Find where your <span id="hNoun" style="color:inherit">business</span> is <span id="hLeak">leaking leads.</span></h1>
       <p class="lede">Five quick questions. See your score straight away, then get the three fixes that would bring you the most booked customers.</p>
       <div class="trust"><span><b>2 minutes</b></span><span><b>Free</b>, no card</span><span>For owners of <b>2–10 person</b> businesses</span></div>
@@ -137,7 +144,7 @@ button{font:inherit;cursor:pointer}
 .leak p{margin:0;font-size:14.5px;color:#c6d5ea}
 .gate{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .from{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.from img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
+.from img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
 .from p{margin:0;font-size:14.5px;color:#c6d5ea}
 .from b{color:var(--mist)}
 form{display:grid;gap:10px}
@@ -383,12 +390,12 @@ const fx=a=>{const f=FIX[a];return {t:cap(t(f.t)),s:cap(t(f.s)),p:cap(t(f.p)),v:
 function band(s){return s<=40?['Leaking leads','Enquiries are slipping away before they turn into '+S.cust+'. The good news: these are quick fixes.']:s<=70?['Solid base, costly gaps','You have the basics in place. A few gaps are still costing you '+S.cust+' every week.']:['Ready to scale','Your foundations are strong. Automation can help you grow without adding staff.']}
 function finish(){
  R=calc();const [n,d]=band(R.total),top1=fx(R.order[0].a);
- $('quiz').hidden=true;$('result').hidden=false;
+ $('quiz').hidden=true;$('result').hidden=false;$('top').classList.add('done');
  $('score').textContent=R.total;$('bandn').textContent=n;$('bandd').textContent=d;
  $('leakT').textContent=top1.t;$('leakP').textContent=top1.s;
  const arc=$('arc');arc.style.transition='stroke-dashoffset 1.2s ease';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=(326.7*(1-R.total/100)).toFixed(1)}));
- if(innerWidth<900)$('card').scrollIntoView({block:'start',behavior:'smooth'});
+ $('card').scrollIntoView({block:'start',behavior:'smooth'});
 }
 $('form').addEventListener('submit',e=>{
  e.preventDefault();const err=$('err');
