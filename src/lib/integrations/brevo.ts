@@ -7,6 +7,7 @@ export type AuditContact = {
   score: number;
   band: string;
   fixes: string[];
+  source?: string;
 };
 
 /**
@@ -34,6 +35,7 @@ export async function addAuditContact(c: AuditContact): Promise<BrevoResult> {
           FIX_1: c.fixes[0] ?? "",
           FIX_2: c.fixes[1] ?? "",
           FIX_3: c.fixes[2] ?? "",
+          AUDIT_SOURCE: c.source ?? "",
         },
       }),
       signal: AbortSignal.timeout(10_000),

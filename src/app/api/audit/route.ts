@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     score: a.score,
     band: a.band,
     fixes: a.fixes,
+    source: a.source,
   });
 
   if (result === "ok") return Response.json({ ok: true });
