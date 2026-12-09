@@ -25,6 +25,15 @@ export const INSIGHTS_PAGE = {
 
 export const POSTS: InsightPost[] = [
   {
+    slug: "how-to-choose-an-ai-automation-agency",
+    title: "How to choose an AI automation agency for your small business",
+    metaTitle: "How to Choose an AI Automation Agency: A Buyer's Guide",
+    summary:
+      "Hiring an AI automation agency? What they do, what to automate first, 10 questions to ask, red flags to avoid and how pricing works for small businesses.",
+    published: "2026-12-09",
+    author: "Blue Oasis Team",
+  },
+  {
     slug: "ai-tools-for-small-business",
     title: "AI tools for small business: where they actually save time",
     metaTitle: "AI tools for small business: 6 jobs worth handing to AI",
