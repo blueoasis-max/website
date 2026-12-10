@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
       { source: "/work", destination: "/", permanent: false },
       { source: "/work/:id", destination: "/", permanent: false },
       { source: "/case-studies", destination: "/", permanent: false },
+      // Captions and messages end "...blueoasis.me/audit." and people copy the full stop (or a comma, colon
+      // and so on) with the link. Send those typos to the audit instead of the 404 page.
+      { source: "/:typo(audit[.,;:!?]+)", destination: "/audit", permanent: true },
     ];
   },
   // The AI Growth Audit is a self-contained page in public/audit (its own design, no site header).
