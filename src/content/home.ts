@@ -7,7 +7,7 @@ export const HOME_HERO = {
   sub: "Blue Oasis helps small businesses turn attention into revenue with strategy, data, AI and premium creative.",
   scrollHint: "Scroll to explore",
   primaryCta: { label: "Book a free strategy call", href: "/contact" },
-  secondaryCta: { label: "See pricing", href: "/pricing" },
+  secondaryCta: { label: "Take the free AI Growth Audit", href: "/audit" },
 } as const;
 
 export const HOME_SECTIONS = {

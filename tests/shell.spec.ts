@@ -24,6 +24,7 @@ test("every page ends with the footer call to action", async ({ page }) => {
     await expect(footer.getByRole("heading", { level: 2, name: "Strategy first. Results always." })).toBeAttached();
     await expect(footer.getByRole("link", { name: "Book a free strategy call" })).toBeAttached();
     await expect(footer.getByRole("link", { name: "See pricing" })).toHaveAttribute("href", "/pricing");
+    await expect(footer.getByRole("link", { name: "Free AI Growth Audit" })).toHaveAttribute("href", "/audit");
   }
 });
 
@@ -70,14 +71,15 @@ test("every Book button opens the booking dialog, which says booking isn't live 
   await expect(dialog).toBeHidden();
 });
 
-test("hero Book button opens the dialog; See pricing navigates", async ({ page }) => {
+test("hero Book button opens the dialog; the audit button opens the audit", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("main section").first();
   await hero.getByRole("link", { name: "Book a free strategy call" }).click();
   await expect(page.getByRole("dialog", { name: "Book your free strategy call" })).toBeVisible();
   await page.keyboard.press("Escape");
-  await hero.getByRole("link", { name: "See pricing" }).click();
-  await expect(page).toHaveURL(/\/pricing$/);
+  await hero.getByRole("link", { name: "Take the free AI Growth Audit" }).click();
+  await expect(page).toHaveURL(/\/audit$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test.describe("desktop header", () => {
