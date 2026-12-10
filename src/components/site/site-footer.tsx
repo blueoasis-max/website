@@ -73,6 +73,7 @@ export function SiteFooter() {
           title: "Contact",
           links: [
             { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
+            { label: FOOTER_CTA.audit.label, href: FOOTER_CTA.audit.href },
             { label: FOOTER_CTA.secondary, href: "/pricing" },
           ],
         },

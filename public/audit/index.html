@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI Growth Audit</title>
+<script src="/api/audit/tag" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -326,6 +327,7 @@ const SEG={
   demo:{h:'A lead asks a question',t1:'11:04 pm',q:'Hi, can you fit me in this week? Do you take card payments?',a:'Yes to both! I have Tuesday 10:00 or Thursday 3pm. Which suits you?',b:'Tuesday 10 please',c:'Booked ✓ You’ll get a reminder.',n:'Amara N.',src:'Website chat',note:'Card payment'}}
 };
 let S=null;
+const track=(e,p)=>{try{window.boTrack&&window.boTrack(e,p)}catch(err){}};
 const t=(str)=>str.replace(/\{(\w+)\}/g,(m,k)=>S&&S[k]!==undefined?S[k]:m);
 const QT=[
  {a:'speed',area:'Response speed',q:'How fast does a new {enq} get an answer, including at night and weekends?',o:['Within minutes, any time of day','Within an hour, in working hours','Same day, but nights and weekends wait','The next day or later'],i:'Only 3% of teams respond to new leads within 5 minutes.',s:['Neil Patel','https://neilpatel.com/marketing-stats/response-time-new-leads/']},
@@ -350,7 +352,7 @@ const drop='<svg viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1.5C9 1.5 2 
 $('segs').innerHTML=Object.keys(SEG).map(k=>'<button class="seg" type="button" data-s="'+k+'" aria-pressed="false">'+esc(SEG[k].label)+'<small>'+esc(SEG[k].sub)+'</small></button>').join('');
 $('segs').addEventListener('click',e=>{const b=e.target.closest('.seg');if(b)choose(b.dataset.s)});
 function choose(k){
- S=SEG[k];S.key=k;
+ S=SEG[k];S.key=k;track('audit_started',{segment:k});
  [...$('segs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
  $('hNoun').textContent=S.noun;$('hLeak').textContent=S.leak;
  S.chips.forEach((c,n)=>{$('ch'+(n+1)+'b').textContent=c[0];$('ch'+(n+1)+'s').textContent=c[1]});
@@ -390,6 +392,7 @@ const fx=a=>{const f=FIX[a];return {t:cap(t(f.t)),s:cap(t(f.s)),p:cap(t(f.p)),v:
 function band(s){return s<=40?['Leaking leads','Enquiries are slipping away before they turn into '+S.cust+'. The good news: these are quick fixes.']:s<=70?['Solid base, costly gaps','You have the basics in place. A few gaps are still costing you '+S.cust+' every week.']:['Ready to scale','Your foundations are strong. Automation can help you grow without adding staff.']}
 function finish(){
  R=calc();const [n,d]=band(R.total),top1=fx(R.order[0].a);
+ track('audit_completed',{segment:S.key,score:R.total,band:n});
  $('quiz').hidden=true;$('result').hidden=false;$('top').classList.add('done');
  $('score').textContent=R.total;$('bandn').textContent=n;$('bandd').textContent=d;
  $('leakT').textContent=top1.t;$('leakP').textContent=top1.s;
@@ -414,6 +417,7 @@ async function send(){
  let ok=false;
  try{const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});ok=r.ok}catch(e){}
  btn.disabled=false;btn.textContent='Send me my full plan';
+ track(ok?'audit_submitted':'audit_submit_failed',{segment:S.key,score:R.total});
  unlock();
  $('sentmsg').textContent=ok?'Sent. Your plan is on its way to '+body.email+'.':'We couldn’t email your plan just now, but it’s all here. Book a free call and we’ll walk you through it.';
 }
@@ -433,6 +437,7 @@ const B=['Astra Energy','Nexus Global Shelters','Prince7 YDI','Thinkers Hub Afri
 $('track').innerHTML=[...B,...B].map(b=>'<span>'+esc(b)+'</span>').join('');
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.st').forEach(s=>s.classList.add('in'));io.disconnect()}}),{threshold:.25});
 io.observe($('flow'));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="/contact"]');if(a)track('cta_click',{cta:'audit_book_call'})},true);
 glow();
 const h=location.hash.slice(1);if(SEG[h])choose(h);
 }

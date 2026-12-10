@@ -464,7 +464,7 @@ export function HomeHero({ images }: Props) {
             <p className="max-w-lg text-sm leading-relaxed text-muted md:text-base">{copy.sub}</p>
             <div className={`mt-6 flex flex-col gap-3 sm:flex-row ${contentShown ? "pointer-events-auto" : ""}`}>
               <BookCallButton source="hero">{copy.primaryCta.label}</BookCallButton>
-              <ButtonLink href={copy.secondaryCta.href} variant="secondary" data-cta="hero-see-pricing">
+              <ButtonLink href={copy.secondaryCta.href} prefetch={false} variant="secondary" data-cta="hero-audit">
                 {copy.secondaryCta.label}
               </ButtonLink>
             </div>

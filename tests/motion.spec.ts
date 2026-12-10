@@ -83,7 +83,7 @@ test("the hero headline and buttons fade in as the visitor scrolls", async ({ pa
   await expect.poll(() => content.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.1);
   await page.evaluate(() => window.scrollTo(0, 600));
   await expect.poll(() => content.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 15_000 }).toBeGreaterThan(0.9);
-  await expect(hero.getByRole("link", { name: "See pricing" })).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Take the free AI Growth Audit" })).toBeVisible();
 });
 
 test("the OASIS values play once when scrolled into view", async ({ page }) => {
@@ -218,6 +218,6 @@ test.describe("reduced motion", () => {
     await expect.poll(() => heroIsTrack(page)).toBe(false);
     const hero = page.locator('section[aria-labelledby="hero-title"]');
     await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "See pricing" })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Take the free AI Growth Audit" })).toBeVisible();
   });
 });

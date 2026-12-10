@@ -39,6 +39,8 @@ export const FOOTER_CTA = {
   accentLine: 1,
   body: "Likes don't pay the bills. We focus on the leads and sales that do, and show you the numbers every month.",
   secondary: "See pricing",
+  /** The free lead magnet (public/audit), linked from the footer on every page. */
+  audit: { label: "Free AI Growth Audit", href: "/audit" },
 } as const;
 
 export const POSITIONING_LINE = "We don't operate as content managers. We operate as growth architects.";
