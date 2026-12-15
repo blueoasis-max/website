@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 import { BookCallButton } from "@/components/booking/book-call-button";
 import { ArticleLayout } from "@/components/insights/article-layout";
 import { JsonLd } from "@/components/seo/json-ld";
+import { AiAutomationAgencyDubaiBody } from "@/content/articles/ai-automation-agency-dubai";
+import { AiConsultingSmallBusinessBody } from "@/content/articles/ai-consulting-for-small-business";
 import { AiToolsBody } from "@/content/articles/ai-tools-for-small-business";
 import { ChooseAiAutomationAgencyBody } from "@/content/articles/how-to-choose-an-ai-automation-agency";
 import { LeadFollowUpBody } from "@/content/articles/lead-follow-up-small-business";
@@ -14,6 +16,8 @@ const SITE = "https://blueoasis.me";
 
 /** Article bodies by slug (src/content/articles). A post listed in POSTS without a body here is not rendered. */
 const BODIES: Record<string, ComponentType> = {
+  "ai-automation-agency-dubai": AiAutomationAgencyDubaiBody,
+  "ai-consulting-for-small-business": AiConsultingSmallBusinessBody,
   "how-to-choose-an-ai-automation-agency": ChooseAiAutomationAgencyBody,
   "lead-follow-up-small-business": LeadFollowUpBody,
   "small-business-website-cost": WebsiteCostBody,

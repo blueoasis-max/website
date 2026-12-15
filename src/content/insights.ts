@@ -25,6 +25,24 @@ export const INSIGHTS_PAGE = {
 
 export const POSTS: InsightPost[] = [
   {
+    slug: "ai-automation-agency-dubai",
+    title: "Choosing an AI automation agency in Dubai: a practical guide for small businesses",
+    metaTitle: "AI Automation Agency Dubai: How SMEs Choose the Right One",
+    summary:
+      "Looking for an AI automation agency in Dubai? What to automate first, questions to ask, local vs remote teams and how pricing works for UAE SMEs.",
+    published: "2026-12-15",
+    author: "Blue Oasis Team",
+  },
+  {
+    slug: "ai-consulting-for-small-business",
+    title: "AI consulting for small business: what you get, what it costs and how to start",
+    metaTitle: "AI Consulting for Small Business: Costs and How to Start",
+    summary:
+      "What AI consulting for small business includes, how pricing works, what to automate first and how to spot a useful consultant.",
+    published: "2026-12-15",
+    author: "Blue Oasis Team",
+  },
+  {
     slug: "how-to-choose-an-ai-automation-agency",
     title: "How to choose an AI automation agency for your small business",
     metaTitle: "How to Choose an AI Automation Agency: A Buyer's Guide",
