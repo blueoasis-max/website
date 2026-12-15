@@ -25,6 +25,15 @@ export const INSIGHTS_PAGE = {
 
 export const POSTS: InsightPost[] = [
   {
+    slug: "ai-automation-agency-singapore",
+    title: "AI automation agency in Singapore: how small businesses choose the right partner",
+    metaTitle: "AI Automation Agency Singapore: A Guide for SMEs",
+    summary:
+      "Looking for an AI automation agency in Singapore? What to automate first, PSG grant basics, questions to ask and how pricing works for small teams.",
+    published: "2026-12-15",
+    author: "Blue Oasis Team",
+  },
+  {
     slug: "ai-automation-agency-dubai",
     title: "Choosing an AI automation agency in Dubai: a practical guide for small businesses",
     metaTitle: "AI Automation Agency Dubai: How SMEs Choose the Right One",
