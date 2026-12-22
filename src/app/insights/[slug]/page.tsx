@@ -10,6 +10,7 @@ import { AiConsultingSmallBusinessBody } from "@/content/articles/ai-consulting-
 import { AiToolsBody } from "@/content/articles/ai-tools-for-small-business";
 import { ChooseAiAutomationAgencyBody } from "@/content/articles/how-to-choose-an-ai-automation-agency";
 import { LeadFollowUpBody } from "@/content/articles/lead-follow-up-small-business";
+import { SmallBusinessMarketingAgencyUkBody } from "@/content/articles/small-business-marketing-agency-uk";
 import { WebsiteCostBody } from "@/content/articles/small-business-website-cost";
 import { POSTS } from "@/content/insights";
 
@@ -17,6 +18,7 @@ const SITE = "https://blueoasis.me";
 
 /** Article bodies by slug (src/content/articles). A post listed in POSTS without a body here is not rendered. */
 const BODIES: Record<string, ComponentType> = {
+  "small-business-marketing-agency-uk": SmallBusinessMarketingAgencyUkBody,
   "ai-automation-agency-singapore": AiAutomationAgencySingaporeBody,
   "ai-automation-agency-dubai": AiAutomationAgencyDubaiBody,
   "ai-consulting-for-small-business": AiConsultingSmallBusinessBody,

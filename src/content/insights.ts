@@ -25,6 +25,15 @@ export const INSIGHTS_PAGE = {
 
 export const POSTS: InsightPost[] = [
   {
+    slug: "small-business-marketing-agency-uk",
+    title: "How to choose a small business marketing agency in the UK",
+    metaTitle: "Small Business Marketing Agency UK: How to Choose One",
+    summary:
+      "Hiring a small business marketing agency in the UK? What a good one does, what to ask, UK email rules to know and how pricing works for small teams.",
+    published: "2026-12-22",
+    author: "Blue Oasis Team",
+  },
+  {
     slug: "ai-automation-agency-singapore",
     title: "AI automation agency in Singapore: how small businesses choose the right partner",
     metaTitle: "AI Automation Agency Singapore: A Guide for SMEs",
